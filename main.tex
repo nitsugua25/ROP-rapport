@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Compilation : XeLaTeX + Biber (MiKTeX sous Windows)
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.7cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{siunitx}
+\sisetup{locale=FR}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{codebg}{HTML}{F5F6F8}
+\definecolor{codegreen}{HTML}{287A52}
+\definecolor{codeblue}{HTML}{2457A6}
+\lstdefinestyle{code}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codeblue}\bfseries,
+  commentstyle=\color{codegreen},
+  stringstyle=\color{red!65!black},
+  numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, frame=single, rulecolor=\color{black!15},
+  showstringspaces=false, tabsize=4, captionpos=b
+}
+\lstset{style=code}
+
+\newtheorem{definition}{Définition}[chapter]
+\newtheorem{theorem}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remarque}
+
+\title{\Huge Rapport de recherche opérationnelle\\[1em]
+  \Large Titre du sujet à compléter}
+\author{Prénom NOM\\[0.5em]
+  \normalsize Établissement / formation}
+\date{Année universitaire 20XX--20XX}
+
+\begin{document}
+\pagenumbering{roman}
+\maketitle
+
+\chapter*{Résumé}
+Présentez en quelques lignes le problème étudié, la méthode de recherche opérationnelle mobilisée, les principales données et les résultats obtenus. Ajoutez éventuellement quelques mots-clés : optimisation, modélisation, aide à la décision.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/introduction}
+\input{chapters/modelisation}
+\input{chapters/methodes}
+\input{chapters/resultats}
+\input{chapters/conclusion}
+
+\printbibliography[heading=bibintoc,title={Références bibliographiques}]
+
+\appendix
+\chapter{Annexes}
+Placez ici les démonstrations détaillées, tableaux de données ou éléments complémentaires.
+
+\end{document}

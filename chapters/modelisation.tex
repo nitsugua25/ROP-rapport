@@ -1,0 +1,23 @@
+\chapter{Description et modélisation du problème}
+
+\section{Données et hypothèses}
+Définissez les paramètres, leurs unités, leurs sources et les hypothèses retenues.
+
+\section{Variables de décision}
+Précisez la signification et le domaine des variables. Par exemple, $x_j$ peut représenter la quantité de ressource $j$ affectée à une activité.
+
+\section{Formulation mathématique}
+Un programme linéaire général s'écrit
+\begin{align}
+  \max_{x\in\mathbb{R}^n} \quad & c^\mathsf{T}x \\
+  \text{sous contraintes} \quad & Ax \leq b, \\
+  & x \geq 0.
+\end{align}
+Expliquez chaque terme de la fonction objectif et des contraintes en langage courant. Adaptez le sens de l'optimisation et les domaines de variables à votre problème.
+
+\section{Exemple de contrainte}
+Une contrainte de capacité pour la ressource $i$ peut s'écrire
+\[
+  \sum_{j=1}^{n} a_{ij}x_j \leq b_i,
+\]
+où $a_{ij}$ est la quantité de ressource $i$ consommée par une unité de l'activité $j$ et $b_i$ la capacité disponible.

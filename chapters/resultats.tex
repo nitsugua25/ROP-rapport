@@ -1,0 +1,31 @@
+\chapter{Résultats et discussion}
+
+\section{Résultats numériques}
+Présentez les valeurs obtenues, la qualité des solutions et les indicateurs utiles. Chaque tableau et chaque figure doit être numéroté, légendé et discuté dans le texte.
+
+\begin{table}[H]
+  \centering
+  \caption{Exemple de tableau de résultats à compléter}
+  \label{tab:resultats}
+  \begin{tabular}{lrr}
+    \toprule
+    Scénario & Valeur de l'objectif & Temps (s) \\
+    \midrule
+    Référence & -- & -- \\
+    Variante & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Pour ajouter une image, déposez-la dans \texttt{figures/}, puis utilisez la structure suivante (remplacez le nom du fichier) :
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/nom-du-graphique.png}
+  \caption{Description du graphique.}
+  \label{fig:graphique}
+\end{figure}
+\end{verbatim}
+
+\section{Analyse et limites}
+Interprétez les résultats, comparez-les aux attentes et discutez les limites des données, du modèle et de la méthode.
