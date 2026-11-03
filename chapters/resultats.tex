@@ -1,31 +1,228 @@
-\chapter{Résultats et discussion}
+\chapter{Exercices du polycopié}
 
-\section{Résultats numériques}
-Présentez les valeurs obtenues, la qualité des solutions et les indicateurs utiles. Chaque tableau et chaque figure doit être numéroté, légendé et discuté dans le texte.
+Les exercices ci-dessous reprennent le polycopié de recherche opérationnelle à partir de la page 103 \parencite{polycopieROP2022}. Les énoncés ont été retranscrits et résumés ; les réponses et résultats seront complétés à partir des calculs à fournir. Les scripts MATLAB présents dans le dossier ont été intégrés tels quels et associés lorsqu'une correspondance est identifiable. Les tableaux ou formules illisibles dans l'extraction du document sont signalés.
 
-\begin{table}[H]
-  \centering
-  \caption{Exemple de tableau de résultats à compléter}
-  \label{tab:resultats}
-  \begin{tabular}{lrr}
-    \toprule
-    Scénario & Valeur de l'objectif & Temps (s) \\
-    \midrule
-    Référence & -- & -- \\
-    Variante & -- & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\section{Programmation linéaire}
 
-Pour ajouter une image, déposez-la dans \texttt{figures/}, puis utilisez la structure suivante (remplacez le nom du fichier) :
-\begin{verbatim}
+\subsection{Exercice 1 : planification de la fonderie}
+\paragraph{Problème.} Une fonderie choisit les quantités hebdomadaires de tuyaux et de contrepoids pour maximiser sa marge sous capacités de polissage et de peinture.
+\paragraph{Inconnues.} $T$ désigne les tonnes de tuyaux et $C$ les tonnes de contrepoids produites par semaine ; $T,C\geq 0$.
+\paragraph{Objectif.} Maximiser $z=1000T+1200C$ (marge, unité monétaire à confirmer).
+\paragraph{Contraintes.} Le polissage consomme $8T+4C\leq160$ heures ; la peinture consomme $4T+6C\leq120$ heures.
+\paragraph{Bornes.} Les commandes plafonnent la production à $T\leq34$ tonnes et $C\leq14$ tonnes.
+\paragraph{Script MATLAB.} Le script associé est présenté au listing~\ref{lst:pl0}.
+\lstinputlisting[language=Matlab,caption={Script MATLAB de l'exercice 1},label={lst:pl0}]{scripts/pl0.m}
+La capture GeoGebra de la \cref{fig:geogebra-exercice-1} représente les contraintes de capacité et les bornes de commande. Elle sert à visualiser le domaine admissible ; la solution et son interprétation numérique restent à compléter.
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/nom-du-graphique.png}
-  \caption{Description du graphique.}
-  \label{fig:graphique}
+  \includegraphics[width=0.9\textwidth]{figures/pl1geogebra.png}
+  \caption{Représentation GeoGebra des contraintes de l'exercice 1.}
+  \label{fig:geogebra-exercice-1}
 \end{figure}
-\end{verbatim}
+\paragraph{Résultats et conclusion.} À compléter après résolution : quantités produites, marge optimale et unités.
 
-\section{Analyse et limites}
-Interprétez les résultats, comparez-les aux attentes et discutez les limites des données, du modèle et de la méthode.
+\subsection{Exercice 2 : transport de conteneurs}
+\paragraph{Problème.} Répartir les expéditions de deux dépôts vers trois magasins afin de satisfaire les demandes au coût minimal.
+\paragraph{Inconnues.} $x_{ij}$ est le nombre de conteneurs expédiés du dépôt $i\in\{1,2\}$ au magasin $j\in\{A,B,C\}$ ; $x_{ij}\geq0$.
+\paragraph{Objectif.} Minimiser $3x_{1A}+2{,}2x_{1B}+2{,}9x_{1C}+3{,}4x_{2A}+2{,}4x_{2B}+2{,}5x_{2C}$.
+\paragraph{Contraintes.} Les expéditions de $D1$ et $D2$ ne dépassent respectivement pas 250 et 450 conteneurs. Chaque magasin reçoit 200 conteneurs : $x_{1j}+x_{2j}=200$.
+\paragraph{Bornes.} Toutes les variables sont positives. Les coûts sont repris tels que transcrits dans le script ; leur unité n'est pas précisée dans l'énoncé.
+\paragraph{Script MATLAB.} Listing~\ref{lst:pl1}.
+\lstinputlisting[language=Matlab,caption={Script MATLAB de l'exercice 2},label={lst:pl1}]{scripts/PL1.m}
+\paragraph{Résultats et conclusion.} À compléter : plan d'expédition optimal et coût minimal.
+
+\subsection{Exercice 3 : programme linéaire à deux variables}
+\paragraph{Problème.} Résoudre graphiquement puis avec MATLAB le programme linéaire donné dans le polycopié.
+\paragraph{Inconnues.} $x_1,x_2$ sont les variables de décision, sans unité précisée.
+\paragraph{Objectif.} Minimiser $z=3x_1+4x_2$.
+\paragraph{Contraintes.} D'après le script fourni : $x_1+x_2\geq9$, $x_1-x_2\leq9$ et $x_1+3x_2\geq17$.
+\paragraph{Bornes.} $3\leq x_1$ et $0\leq x_2\leq10$ ; aucune borne supérieure de $x_1$ n'est donnée.
+\paragraph{Script MATLAB.} Listing~\ref{lst:pl2}.
+\lstinputlisting[language=Matlab,caption={Script MATLAB de l'exercice 3},label={lst:pl2}]{scripts/PL2.m}
+\paragraph{Résultats et conclusion.} À compléter : solution et valeur minimale. Ajouter et commenter une capture GeoGebra authentique dans \texttt{figures/} après réalisation.
+
+\subsection{Exercice 4 : approvisionnement électrique}
+\paragraph{Problème.} Déterminer les flux des trois centrales vers quatre villes en minimisant le coût de transport, sous capacités et demandes.
+\paragraph{Inconnues.} $x_{ij}$ représente les GWh fournis par la centrale $i$ à la ville $j$ ; $x_{ij}\geq0$.
+\paragraph{Objectif.} Minimiser la somme des coûts unitaires de transport multipliés par les flux.
+\paragraph{Contraintes.} Respecter les capacités des centrales et satisfaire les demandes des villes.
+\paragraph{Bornes.} Les flux sont non négatifs. Le tableau de coûts/capacités/demandes est mal aligné dans l'extraction du PDF ; ses valeurs doivent être vérifiées sur la page source avant formulation numérique.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié dans les fichiers fournis.
+\paragraph{Résultats et conclusion.} À compléter après vérification du tableau et résolution.
+
+\subsection{Exercice 5 : production de circuits intégrés}
+\paragraph{Problème.} Choisir les quantités de deux circuits pour maximiser le gain sans dépasser les temps disponibles sur trois machines.
+\paragraph{Inconnues.} $x_1,x_2$ sont les nombres de circuits produits ; $x_1,x_2\geq0$.
+\paragraph{Objectif.} Maximiser $100x_1+80x_2$.
+\paragraph{Contraintes.} Les temps machine conduisent à $10x_1+5x_2\leq50$, $5x_1+5x_2\leq35$ et $5x_1+15x_2\leq80$.
+\paragraph{Bornes.} Variables non négatives ; l'énoncé ne précise pas si elles doivent être entières.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié.
+\paragraph{Résultats et conclusion.} À compléter. Une représentation GeoGebra à deux variables est demandée dans l'énoncé ; la capture et son commentaire restent à ajouter.
+
+\subsection{Exercice 6 : fabrication des produits A et B}
+\paragraph{Problème.} Déterminer la production hebdomadaire qui maximise le bénéfice avec des limites de budget, de main-d'œuvre et de ventes.
+\paragraph{Inconnues.} $A,B$ désignent les quantités hebdomadaires des produits A et B ; unités à préciser (produits).
+\paragraph{Objectif.} Maximiser $160A+240B$.
+\paragraph{Contraintes.} Budget : $300A+400B\leq240000$ ; main-d'œuvre : $10A+5B\leq140\times40$ heures ; ventes : $A\leq480$ et $B\leq480$.
+\paragraph{Bornes.} $A,B\geq0$ ; préciser si les quantités sont entières.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié.
+\paragraph{Résultats et conclusion.} À compléter. Capture GeoGebra demandée par l'énoncé, à produire et commenter.
+
+\subsection{Exercice 7 : achat de mobilier de bibliothèque}
+\paragraph{Problème.} Choisir les nombres de meubles de types A et B au coût minimal, en couvrant les besoins de rangement.
+\paragraph{Inconnues.} $A,B$ sont les nombres de meubles de chaque type.
+\paragraph{Objectif.} Minimiser $400A+600B$.
+\paragraph{Contraintes.} Capacité : $110A+220B\geq4400$ livres de petit format et $100A+100B\geq2600$ livres de grand format. Le budget ne doit pas dépasser 9600.
+\paragraph{Bornes.} $A,B\geq0$ ; préciser la condition d'intégralité des nombres de meubles.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié.
+\paragraph{Résultats et conclusion.} À compléter. Capture GeoGebra à ajouter et commenter après réalisation.
+
+\subsection{Exercice 8 : problèmes primal-dual}
+\paragraph{Problème.} Formuler les duaux de deux programmes linéaires, résoudre primal et dual, puis comparer leurs valeurs optimales.
+\paragraph{Inconnues.} Variables primales $x_1,x_2$ et variables duales associées aux contraintes ; elles sont non négatives.
+\paragraph{Objectif.} Les scripts transcrivent les objectifs primaux respectifs $6x_1+4x_2$ et $10x_1+24x_2$, à maximiser, et les objectifs duaux associés à minimiser.
+\paragraph{Contraintes.} Les matrices des deux modèles sont inscrites dans les scripts fournis. Leur transcription doit être confrontée à la mise en page du polycopié, dont les signes sont mal reconnus par l'extraction de texte.
+\paragraph{Bornes.} Variables primales et duales non négatives ; bornes supérieures infinies dans les scripts.
+\paragraph{Scripts MATLAB.} Listings~\ref{lst:pl3} et~\ref{lst:pl8b}.
+\lstinputlisting[language=Matlab,caption={Premier couple primal-dual},label={lst:pl3}]{scripts/PL3.m}
+\lstinputlisting[language=Matlab,caption={Second couple primal-dual},label={lst:pl8b}]{scripts/PL8b.m}
+\paragraph{Résultats et conclusion.} À compléter : solutions primales/duales et vérification de l'égalité des objectifs optimaux.
+
+\subsection{Exercice 9 : mélange de produits pétroliers}
+\paragraph{Problème.} Choisir les quantités journalières de deux pétroles bruts traitées par la raffinerie pour maximiser le profit, en tenant compte des limites de production des produits finis.
+\paragraph{Inconnues.} $x_1$ et $x_2$ sont les nombres de barils par jour de Brut 1 et de Brut 2 traités ; ce sont des entiers non négatifs.
+\paragraph{Objectif.} Maximiser le profit journalier $z=8{,}1x_1+9{,}8x_2$ dollars.
+\paragraph{Contraintes.} Les limites associées aux productions d'essence, de kérosène et de mazout sont respectivement $0{,}80x_1+0{,}44x_2\leq24\,000$, $0{,}05x_1+0{,}10x_2\leq2\,000$ et $0{,}10x_1+0{,}36x_2\leq6\,000$. Le script ne comporte pas de contrainte séparée pour le résidu.
+\paragraph{Bornes.} $x_1,x_2\in\mathbb{Z}_{\geq0}$ ; aucune borne supérieure explicite n'est donnée.
+\paragraph{Script MATLAB.} Le script fourni, qui utilise \texttt{intlinprog} avec \texttt{RelativeGapTolerance} et \texttt{AbsoluteGapTolerance} fixées à zéro, est reproduit au listing~\ref{lst:pl9}.
+\lstinputlisting[language=Matlab,caption={Script MATLAB de l'exercice 9},label={lst:pl9}]{scripts/PL9.m}
+\paragraph{Résultats.} La solution entière optimale fournie est $x_1=26\,206$ barils de Brut 1 par jour et $x_2=6\,897$ barils de Brut 2 par jour, pour un profit de $279\,859{,}2$ dollars par jour. La contrainte de kérosène est saturée : $2\,000$ sur $2\,000$. La production d'essence atteint $23\,999{,}48$ sur $24\,000$, soit une marge de $0{,}52$ sous la limite. Le mazout atteint $5\,103{,}52$ sur $6\,000$ et n'est donc pas saturé.
+\paragraph{Interprétation et conclusion.} Avec les tolérances par défaut, \texttt{intlinprog} s'arrêtait à $(26\,206,6\,896)$, pour un profit de $279\,849{,}4$ dollars par jour. Le réglage des deux tolérances à zéro permet d'obtenir la solution entière optimale communiquée. La raffinerie doit traiter 26\,206 barils de Brut 1 et 6\,897 barils de Brut 2 par jour afin d'atteindre un profit de 279\,859{,}2 dollars par jour. Une capture GeoGebra authentique du domaine admissible et de la solution entière reste à ajouter dans \texttt{figures/}, puis à citer et commenter ici.
+
+\subsection{Exercice 10 : composition de cocktails}
+\paragraph{Problème.} Maximiser le nombre de cocktails préparés à partir des stocks d'alcools, avec une proportion minimale de Molotov par rapport aux Black Russian.
+\paragraph{Inconnues.} $x_1,\ldots,x_5$ sont les nombres entiers de cocktails Chauncy, Black Russian, Sweet Italian, Molotov et Whisky on the rocks.
+\paragraph{Objectif.} Maximiser $x_1+x_2+x_3+x_4+x_5$.
+\paragraph{Contraintes.} Pour chaque alcool, la somme des volumes consommés par les recettes ne dépasse pas le stock donné : whisky 1,2 L, vodka 1,8 L, vermouth blanc 1,6 L, vermouth rouge 1,8 L, cognac 0,6 L et liqueur de café 0,5 L. Chaque cocktail fait 10 cL et $x_4\geq2x_2$.
+\paragraph{Bornes.} $x_i$ entiers non négatifs.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié.
+\paragraph{Résultats et conclusion.} À compléter après résolution.
+
+\subsection{Exercice 11 : production automobile et valorisation des ressources}
+\paragraph{Problème.} Résoudre le problème de production maximisant le chiffre d'affaires, puis le problème dual de valorisation des stocks de caoutchouc et d'acier.
+\paragraph{Inconnues.} $x,y$ sont les nombres de voitures A et B ; $u,v$ sont les prix proposés par unité de caoutchouc et d'acier.
+\paragraph{Objectif.} Primal : maximiser $16000x+10000y$. Dual : minimiser $400u+600v$.
+\paragraph{Contraintes.} Caoutchouc : $x+y\leq400$ ; acier : $2x+y\leq600$. Dans le dual, $u+2v\geq16000$ et $u+v\geq10000$.
+\paragraph{Bornes.} $x,y,u,v\geq0$.
+\paragraph{Script MATLAB.} Le script primal-dual associé est reproduit au listing~\ref{lst:pl11}.
+\lstinputlisting[language=Matlab,caption={Script MATLAB de l'exercice 11 : primal et dual},label={lst:pl11}]{scripts/PL11.m}
+\paragraph{Résultats.} Le primal produit 200 voitures A et 200 voitures B. Les deux ressources sont entièrement utilisées : $200+200=400$ unités de caoutchouc et $2\times200+200=600$ unités d'acier. Le chiffre d'affaires vaut $16000\times200+10000\times200=5\,200\,000$ euros.
+La solution duale est $u=4000$ euros par unité de caoutchouc et $v=6000$ euros par unité d'acier. Sa valeur est $400u+600v=5\,200\,000$ euros, égale à la valeur optimale du primal. Les deux contraintes primales étant saturées, $u,v>0$. Comme $x,y>0$, les contraintes duales sont également saturées : pour A, $u+2v=4000+2\times6000=16000$ ; pour B, $u+v=4000+6000=10000$. Ces égalités vérifient les écarts complémentaires.
+\paragraph{Interprétation et conclusion.} Dans le modèle, une unité supplémentaire de caoutchouc ou d'acier a une valeur marginale respective de 4000 euros et 6000 euros, sous réserve que ces prix duaux restent valides localement. Le fabricant est indifférent entre produire et vendre ses stocks au concurrent pour 5\,200\,000 euros. La production optimale est de 200 voitures A et 200 voitures B, pour un chiffre d'affaires de 5\,200\,000 euros.
+Une capture GeoGebra authentique du domaine admissible et de la solution à deux variables reste à ajouter dans \texttt{figures/}, puis à citer et commenter ici.
+
+\section{Optimisation non linéaire}
+
+\subsection{Exercice 12 : objectif linéaire sur un cercle}
+\paragraph{Problème.} Maximiser une fonction linéaire sous une contrainte quadratique circulaire.
+\paragraph{Inconnues.} $x_1,x_2$ sont des variables réelles positives.
+\paragraph{Objectif.} Maximiser $4x_1+6x_2$.
+\paragraph{Contraintes.} $x_1^2+x_2^2=13$.
+\paragraph{Bornes.} $x_1,x_2>0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; le polycopié propose d'utiliser les multiplicateurs de Lagrange puis \texttt{fmincon}.
+\paragraph{Résultats et conclusion.} À compléter. Joindre une interprétation graphique réalisée et légendée.
+
+\subsection{Exercice 13 : tracé d'une autoroute}
+\paragraph{Problème.} Choisir le point pivot $P$ pour minimiser le coût d'une autoroute reliant A à C, avec B situé 10 km à l'est de A et C 3 km au nord de B.
+\paragraph{Inconnues.} Coordonnées du point pivot $P$ ; préciser la variable scalaire utilisée pour le paramétrage.
+\paragraph{Objectif.} Minimiser le coût : 400000 par km sur le segment AB et 500000 par km ailleurs.
+\paragraph{Contraintes.} Le tracé relie A à P puis P à C ; la formulation exacte dépend de la figure de l'énoncé.
+\paragraph{Bornes.} À préciser selon la position admissible de P sur AB.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; résolution demandée par Lagrange et vérification avec \texttt{fmincon}.
+\paragraph{Résultats et conclusion.} À compléter ; les coordonnées et le coût optimal doivent être indiqués avec leurs unités.
+
+\subsection{Exercice 14 : surface d'une trémie}
+\paragraph{Problème.} Minimiser la surface d'une trémie formée d'un cône surmonté d'un cylindre, de rayon 6 dm et de volume total 3 m$^3$.
+\paragraph{Inconnues.} $h$ et $k$ sont les hauteurs du cylindre et du cône ; harmoniser les unités avant le calcul.
+\paragraph{Objectif.} Minimiser la surface totale de la trémie, en précisant les surfaces incluses à partir de la figure.
+\paragraph{Contraintes.} Le volume du cylindre et du cône est égal à 3 m$^3$.
+\paragraph{Bornes.} $h,k\geq0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; calcul de Lagrange et validation \texttt{fmincon} à réaliser.
+\paragraph{Résultats et conclusion.} À compléter : hauteurs optimales et surface minimale.
+
+\subsection{Exercice 15 : enceinte de réacteur}
+\paragraph{Problème.} Minimiser la surface d'une enceinte formée d'un cylindre et d'un dôme hémisphérique pour un volume fixé.
+\paragraph{Inconnues.} Rayon $R$ et hauteur cylindrique $H$ ; unités en mètres.
+\paragraph{Objectif.} Minimiser la surface totale, base du cylindre comprise.
+\paragraph{Contraintes.} Le volume total est fixé à $V$ ; l'exemple numérique demandé prend $V=100000$ m$^3$.
+\paragraph{Bornes.} $R,H\geq0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; établir la relation entre $R,H,V$ à l'optimum et vérifier avec \texttt{fmincon}.
+\paragraph{Résultats et conclusion.} À compléter : dimensions optimales et surface minimale.
+
+\subsection{Exercice 16 : répartition du gaz entre deux générateurs}
+\paragraph{Problème.} Répartir 19 unités de gaz entre deux générateurs pour maximiser l'énergie totale produite.
+\paragraph{Inconnues.} $x,y$ sont les quantités de gaz brûlées dans les générateurs 1 et 2.
+\paragraph{Objectif.} Maximiser $2\ln(1+x)+4\ln(1+y)$.
+\paragraph{Contraintes.} $x+y=19$.
+\paragraph{Bornes.} $x,y\geq0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; résolution par Lagrange puis vérification \texttt{fmincon}.
+\paragraph{Résultats et conclusion.} À compléter : allocation et énergie optimale.
+
+\subsection{Exercice 17 : dimensions d'une canette}
+\paragraph{Problème.} Minimiser la surface d'une canette cylindrique de volume 128 cm$^3$.
+\paragraph{Inconnues.} Rayon $R$ et hauteur $H$, en centimètres.
+\paragraph{Objectif.} Minimiser la surface d'aluminium ; préciser si les deux bases sont comptées (hypothèse usuelle à confirmer).
+\paragraph{Contraintes.} $\pi R^2H=128$ cm$^3$.
+\paragraph{Bornes.} $R,H>0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; résolution par Lagrange et validation \texttt{fmincon} à réaliser.
+\paragraph{Résultats et conclusion.} À compléter : dimensions optimales et surface minimale.
+
+\subsection{Exercice 18 : parallélépipède}
+\paragraph{Problème.} Maximiser le volume d'un parallélépipède avec 2700 cm$^2$ de matériau et une largeur double de la longueur.
+\paragraph{Inconnues.} Longueur $y$, largeur $x$ et hauteur $z$, en centimètres.
+\paragraph{Objectif.} Maximiser $V=xyz$.
+\paragraph{Contraintes.} $2(xy+xz+yz)=2700$ cm$^2$ et $x=2y$.
+\paragraph{Bornes.} $x,y,z>0$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni ; résoudre par Lagrange et vérifier avec \texttt{fmincon}.
+\paragraph{Résultats et conclusion.} À compléter : dimensions et volume maximal.
+
+\subsection{Exercice 19 : emplacement d'une antenne}
+\paragraph{Problème.} Placer une antenne pour minimiser la somme pondérée des distances aux quatre clients, sans s'approcher à moins de 5 km de deux antennes existantes.
+\paragraph{Inconnues.} $(x,y)$ sont les coordonnées de la nouvelle antenne en kilomètres.
+\paragraph{Objectif.} Minimiser $200d_1+150d_2+200d_3+500d_4$, où les distances sont calculées depuis les clients $(5,10)$, $(10,5)$, $(0,12)$ et $(12,0)$.
+\paragraph{Contraintes.} $\sqrt{(x+5)^2+(y-10)^2}\geq5$ et $\sqrt{(x-5)^2+y^2}\geq5$.
+\paragraph{Bornes.} Aucune borne de coordonnées n'est donnée ; $x,y\in\mathbb{R}$.
+\paragraph{Script MATLAB.} Aucun script correspondant fourni.
+\paragraph{Résultats et conclusion.} À compléter : coordonnées optimales et distances/coût pondéré.
+
+\section{Exercices de préparation et annexes utiles}
+
+\subsection{Préparation : PERT classique}
+\paragraph{Problème.} Construire le graphe PERT à partir des tâches, durées et antériorités du tableau de l'annexe 1.
+\paragraph{Inconnues.} Dates des événements et tâches fictives éventuelles, à définir dans le réseau.
+\paragraph{Objectif.} Déterminer la durée minimale du projet.
+\paragraph{Contraintes.} Respecter les durées et antériorités retranscrites dans le tableau du polycopié.
+\paragraph{Bornes.} Dates de début non négatives ; vérifier les antériorités du tableau source.
+\paragraph{Script MATLAB.} Aucun script explicitement associé à cet exercice ; le fichier \texttt{exempleprimaldual.m} concerne un calcul PERT/PERT-COST distinct et est joint en annexe de scripts.
+\paragraph{Résultats et conclusion.} À compléter après vérification du tableau.
+
+\subsection{Préparation : PERT-COST}
+\paragraph{Problème.} Déterminer une planification accélérée de moindre coût en tenant compte des coûts directs et des frais généraux de 65.
+\paragraph{Inconnues.} Dates des étapes et durées des tâches, comprises entre durées normales et accélérées.
+\paragraph{Objectif.} Minimiser le coût total, frais indirects inclus.
+\paragraph{Contraintes.} Respecter le réseau d'antériorités et les durées limites du tableau.
+\paragraph{Bornes.} Les durées sont entre les bornes normale et accélérée de chaque tâche ; vérifier les données du tableau source.
+\paragraph{Script MATLAB.} Les fichiers \texttt{exempleprimaldual.m} et \texttt{minimum\_script.m} sont conservés comme scripts PERT fournis ; leur adéquation aux données de cette annexe reste à vérifier.
+\paragraph{Résultats et conclusion.} À compléter après vérification des paramètres.
+
+\subsection{Préparation : achat d'électricité renouvelable}
+\paragraph{Problème.} Choisir les quantités d'électricité achetées auprès de trois producteurs pour maximiser la marge, en couvrant un marché de 18 TWh et en garantissant au moins 25\,\% d'électricité renouvelable.
+\paragraph{Inconnues.} $x_i$ est la quantité achetée au producteur $i$, en TWh ; $x_i\geq0$.
+\paragraph{Objectif.} Maximiser la marge totale à partir des marges unitaires du tableau.
+\paragraph{Contraintes.} La somme achetée couvre 18 TWh ; la part renouvelable pondérée atteint au moins 25\,\% ; chaque achat respecte la quantité disponible.
+\paragraph{Bornes.} Les quantités sont non négatives et plafonnées par les disponibilités. L'extraction suggère les lignes $(10\%,25\text{ TWh},900\text{ k/TWh})$, $(46\%,6\text{ TWh},700\text{ k/TWh})$ et $(100\%,4\text{ TWh},500\text{ k/TWh})$ ; vérifier l'alignement dans le tableau PDF.
+\paragraph{Script MATLAB.} Aucun script correspondant identifié.
+\paragraph{Résultats et conclusion.} À compléter après vérification du tableau et résolution.
+
+\subsection{Annexes 2 à 7 : rappels de méthode}
+Le polycopié fournit des rappels sur la dualité, les multiplicateurs de Lagrange, \texttt{linprog}, les problèmes entiers, \texttt{fmincon} et une routine PERT-COST. Ces annexes sont des méthodes et exemples de calcul, pas des exercices supplémentaires à résultats établis dans le présent rapport. Les données exemples des scripts PERT ne sont pas assimilées aux résultats des exercices précédents.

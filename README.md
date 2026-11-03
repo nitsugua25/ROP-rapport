@@ -1,5 +1,17 @@
 # Rapport de recherche opérationnelle
 
+## Exercices du polycopié
+
+Le chapitre `chapters/resultats.tex` retranscrit les exercices repérés à partir de la page 103 du polycopié présent dans le dossier parent. Les scripts MATLAB déjà présents ont été copiés dans `scripts/`. Les résultats et réponses restent à compléter après réception des éléments de correction et vérification des énoncés dont les tableaux ou formules sont mal extraits.
+
+À compléter lors de la prochaine mise à jour :
+
+- renseigner les solutions, valeurs d'objectif et interprétations dans chaque exercice ;
+- vérifier le tableau de données de l'exercice 4 et les formules des exercices 3 et 8 directement dans le PDF ;
+- valider les scripts récupérés et associer tout script supplémentaire à son exercice ;
+- ajouter dans `figures/` les captures GeoGebra manquantes pour les exercices à deux variables qui s'y prêtent, notamment les exercices 9 et 11, puis les citer et les commenter dans le chapitre (la capture existante `figures/pl1geogebra.png` est associée à l'exercice 1) ;
+- remplacer les mentions « à compléter » par des conclusions chiffrées et assorties d'unités.
+
 Modèle de rapport LaTeX prévu pour **MiKTeX sous Windows**. Le document est en français et peut accueillir des démonstrations, des équations, des figures et des scripts.
 
 ## Préparer MiKTeX

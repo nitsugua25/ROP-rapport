@@ -1,16 +1,15 @@
 \chapter{Méthodes de résolution}
 
 \section{Choix de la méthode}
-Présentez l'algorithme, le solveur ou la méthode exacte / heuristique retenue et justifiez ce choix au regard de la taille et de la structure du problème.
+Présentez l'algorithme ou le solveur retenu et justifiez ce choix au regard de la taille et de la structure de chaque problème.
 
-\section{Implémentation}
-Les scripts associés sont stockés dans le répertoire \texttt{scripts/}. Vous pouvez en citer un extrait avec \texttt{listings} :
-\begin{lstlisting}[language=Python,caption={Extrait à remplacer par un code du projet}]
-def objective(solution):
-    # Remplacer par le calcul de l'objectif
-    return sum(solution)
-\end{lstlisting}
-Pour insérer un script entier, utilisez par exemple \texttt{\\lstinputlisting[language=Python]{scripts/mon\_script.py}}.
+\section{Scripts MATLAB}
+Placez les scripts MATLAB dans le répertoire \texttt{scripts/}. Pour intégrer le script complet d'un projet dans le rapport, utilisez par exemple :
+\begin{verbatim}
+\lstinputlisting[language=Matlab,caption={Résolution du projet},label={lst:projet}]
+  {scripts/nom-du-script.m}
+\end{verbatim}
+Expliquez les entrées, la méthode de résolution et les sorties du script. Précisez la version de MATLAB et les toolboxes nécessaires si elles sont utilisées.
 
-\section{Complexité et critères d'arrêt}
-Indiquez le critère de convergence, la tolérance numérique, les limites de temps et, si pertinent, la complexité théorique.
+\section{Critères d'arrêt et vérifications}
+Indiquez les tolérances, les critères de convergence et les vérifications réalisées sur la faisabilité et la valeur de la solution.
