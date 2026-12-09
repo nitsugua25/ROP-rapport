@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=2.09cm,y=1.38cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{0.65,-1.3}{2}{3}{6}
+\jalon{n3}{1.3,0}{3}{6}{6}
+\jalon{n4}{2.4,0}{4}{8}{8}
+\jalon{n5}{3.5,0}{5}{13}{13}
+\jalon{n6}{4.6,1.4}{6}{21}{21}
+\jalon{n7}{5.7,2.1}{7}{23}{25}
+\jalon{n8}{5.4,-1.4}{8}{23}{25}
+\jalon{n9}{6.8,0}{9}{25}{25}
+\jalon{n10}{7.8,0}{10}{27}{27}
+\jalon{n11}{8.8,0}{11}{28}{28}
+\jalon{n12}{9.8,0}{12}{30}{30}
+\jalon{n13}{10.8,0}{13}{32}{32}
+\draw[arc,crit] (n1) -- node[lab]{B\,6} (n3);
+\draw[arc] (n1) -- node[lab]{E\,3} (n2);
+\draw[fict] (n2) --  (n3);
+\draw[arc,crit] (n3) -- node[lab]{A\,2} (n4);
+\draw[arc,crit] (n4) -- node[lab]{J\,5} (n5);
+\draw[arc,crit] (n5) -- node[lab]{D\,8} (n6);
+\draw[arc,crit] (n6) to[bend left=15] node[lab]{I\,4} (n9);
+\draw[arc] (n6) -- node[lab]{L\,2} (n7);
+\draw[fict] (n7) --  (n9);
+\draw[arc] (n5) -- node[lab]{G\,5} (n9);
+\draw[arc] (n5) -- node[lab]{H\,10} (n8);
+\draw[fict] (n8) --  (n9);
+\draw[arc,crit] (n9) -- node[lab]{M\,2} (n10);
+\draw[arc,crit] (n10) -- node[lab]{K\,1} (n11);
+\draw[arc,crit] (n11) -- node[lab]{F\,2} (n12);
+\draw[arc,crit] (n12) -- node[lab]{C\,2} (n13);
+\end{tikzpicture}

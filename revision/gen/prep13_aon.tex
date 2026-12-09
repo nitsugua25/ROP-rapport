@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1.55cm,y=0.95cm]
+\node[aon,fill=black!8] (S) at (0,0) {Début};
+\node[aon,fill=black!8] (E) at (10,0) {Fin};
+\node[aon] (B) at (1,0.5) {B\,6};
+\node[aon] (E) at (1,-0.5) {E\,3};
+\node[aon] (A) at (2,0) {A\,2};
+\node[aon] (J) at (3,0) {J\,5};
+\node[aon] (D) at (4,1) {D\,8};
+\node[aon] (G) at (4,0) {G\,5};
+\node[aon] (H) at (4,-1) {H\,10};
+\node[aon] (I) at (5,0.5) {I\,4};
+\node[aon] (L) at (5,-0.5) {L\,2};
+\node[aon] (M) at (6,0) {M\,2};
+\node[aon] (K) at (7,0) {K\,1};
+\node[aon] (F) at (8,0) {F\,2};
+\node[aon] (C) at (9,0) {C\,2};
+\draw[aonarc] (B) -- (A);
+\draw[aonarc] (E) -- (A);
+\draw[aonarc] (S) -- (B);
+\draw[aonarc] (F) -- (C);
+\draw[aonarc] (C) -- (E);
+\draw[aonarc] (J) -- (D);
+\draw[aonarc] (S) -- (E);
+\draw[aonarc] (K) -- (F);
+\draw[aonarc] (J) -- (G);
+\draw[aonarc] (J) -- (H);
+\draw[aonarc] (D) -- (I);
+\draw[aonarc] (A) -- (J);
+\draw[aonarc] (M) -- (K);
+\draw[aonarc] (D) -- (L);
+\draw[aonarc] (L) -- (M);
+\draw[aonarc] (I) -- (M);
+\draw[aonarc] (H) -- (M);
+\draw[aonarc] (G) -- (M);
+\end{tikzpicture}

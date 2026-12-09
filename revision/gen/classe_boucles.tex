@@ -1,0 +1,20 @@
+{\small\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} r r r@{}}
+\toprule
+$T_{cc}$ & Chemins critiques & Candidates $[\,b_i\,]$ & Réduction & Direct & Indirect & Total \\ \midrule
+20 & ACDE & [ A(800) C(800) D(400) E(1200) ] & D $-1$ : $+400$ & 0 & 900$\times$20$=$18000 & 18000\\
+19 & ACDE & [ A(800) C(800) D(400) E(1200) ] & D $-1$ : $+400$ & 400 & 900$\times$19$=$17100 & 17500\\
+18 & ABE, ACDE & [ A(800) B(200) C(800) D(400) E(1200) ] & B+D $-1$ : $+600$ & 800 & 900$\times$18$=$16200 & 17000\\
+17 & ABE, ACDE & [ A(800) B(200) C(800) E(1200) ] & A $-1$ : $+800$ & 1400 & 900$\times$17$=$15300 & 16700\\
+16 & ABE, ACDE & [ A(800) B(200) C(800) E(1200) ] & A $-1$ : $+800$ & 2200 & 900$\times$16$=$14400 & 16600\\
+15 & ABE, ACDE & [ B(200) C(800) E(1200) ] & B+C $-1$ : $+1000$ $\ge 900$ \textbf{STOP} & 3000 & 900$\times$15$=$13500 & \textbf{\textcolor{crit}{16500}}\\
+\rowcolor{black!5}14 & ABE, ACDE & [ B(200) C(800) E(1200) ] & B+C $-1$ : $+1000$ & 4000 & 900$\times$14$=$12600 & 16600\\
+\rowcolor{black!5}13 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 5000 & 900$\times$13$=$11700 & 16700\\
+\rowcolor{black!5}12 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 6200 & 900$\times$12$=$10800 & 17000\\
+\rowcolor{black!5}11 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 7400 & 900$\times$11$=$9900 & 17300\\
+\rowcolor{black!5}10 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 8600 & 900$\times$10$=$9000 & 17600\\
+\rowcolor{black!5}9 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 9800 & 900$\times$9$=$8100 & 17900\\
+\rowcolor{black!5}8 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 11000 & 900$\times$8$=$7200 & 18200\\
+\rowcolor{black!5}7 & ABE, ACDE & [ B(200) E(1200) ] & E $-1$ : $+1200$ & 12200 & 900$\times$7$=$6300 & 18500\\
+\rowcolor{black!5}6 & ABE, ACDE & [ B(200) ] & aucune possible & 13400 & 900$\times$6$=$5400 & 18800\\
+\bottomrule
+\end{tabularx}}

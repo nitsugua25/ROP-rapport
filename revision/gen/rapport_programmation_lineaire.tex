@@ -1,0 +1,347 @@
+\chapter{Corrigés -- Programmation linéaire (PL1 à PL11)}\label{chap:pl}
+
+%======================================================================
+\section{PL1 -- Planification de la fonderie}
+
+\paragraph{Problème} Une fonderie choisit les tonnages hebdomadaires de tuyaux et de contrepoids qui maximisent sa marge, sans dépasser les heures disponibles en polissage et en peinture ni le carnet de commandes.
+
+\paragraph{Variables} $T$ : tonnes de tuyaux produites par semaine ; $C$ : tonnes de contrepoids produites par semaine.
+
+\paragraph{Modèle}
+\begin{align*}
+\max\ z &= 1000\,T + 1200\,C &&\text{(marge, u.m.)}\\
+\text{SCQ}\quad 8T+4C &\le 160 &&\text{(polissage, h)}\\
+4T+6C &\le 120 &&\text{(peinture, h)}\\
+0\le T\le 34,\quad 0&\le C\le 14 &&\text{(commandes, t)}
+\end{align*}
+
+\paragraph{Résolution graphique} Les sommets du polygone des contraintes et la valeur de $z$ correspondante sont :
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Sommet $(T;C)$ & $(0;0)$ & $(20;0)$ & $(15;10)$ & $(9;14)$ & $(0;14)$\\
+$z$ & 0 & 20\,000 & \textbf{27\,000} & 25\,800 & 16\,800\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le sommet $(15;10)$ est l'intersection des deux contraintes d'atelier : $8T+4C=160$ et $4T+6C=120$ donnent $8C=80$, donc $C=10$ et $T=15$. Les plafonds de commandes ($T\le34$, $C\le14$) ne sont pas atteints (\cref{fig:PL1}).
+
+\ggb{PL1}{PL1 -- Polygone des contraintes (zone bleue) et droite d'iso-marge $z=27\,000$ (en pointillés rouges), qui touche le polygone en $S(15;10)$.}{0.75}
+
+
+\paragraph{Conclusion} La production optimale est de 15 tonnes de tuyaux et 10 tonnes de contrepoids, pour une marge hebdomadaire de 27\,000 u.m. Les deux ateliers sont alors utilisés à 100\,\%.
+
+%======================================================================
+\section{PL2 -- Transport de conteneurs}
+
+\paragraph{Problème} On organise le transport de conteneurs de deux dépôts (250 et 450 conteneurs disponibles) vers trois magasins (200 conteneurs chacun) au coût total minimal.
+
+\paragraph{Variables} $x_{ij}\ge0$ : nombre de conteneurs envoyés du dépôt $i\in\{1,2\}$ au magasin $j\in\{A,B,C\}$.
+
+\paragraph{Modèle}
+\begin{align*}
+\min\ z &= 3x_{1A}+2{,}2x_{1B}+2{,}9x_{1C}+3{,}4x_{2A}+2{,}4x_{2B}+2{,}5x_{2C}\\
+\text{SCQ}\quad & x_{1A}+x_{1B}+x_{1C}\le 250,\qquad x_{2A}+x_{2B}+x_{2C}\le 450 &&\text{(disponibilités)}\\
+& x_{1j}+x_{2j}=200\quad (j=A,B,C) &&\text{(demandes)}\\
+& x_{ij}\ge 0
+\end{align*}
+L'offre (700) dépasse la demande (600), donc les contraintes de disponibilité sont des inégalités.
+
+\paragraph{Raisonnement} L'écart de coût entre D2 et D1 vaut $+0{,}4$ pour A, $+0{,}2$ pour B et $-0{,}4$ pour C. Le dépôt D1, limité à 250 conteneurs, doit donc servir en priorité A (200), puis B (50). D2 complète B (150) et sert tout C (200).
+
+
+\paragraph{Conclusion} Le plan optimal envoie 200 conteneurs de D1 vers A, 50 de D1 vers B, 150 de D2 vers B et 200 de D2 vers C, pour un coût minimal de 1\,570 u.m. 100 conteneurs restent en stock au dépôt D2.
+
+%======================================================================
+\section{PL3 -- Programme linéaire à deux variables}
+
+\paragraph{Modèle}
+\begin{align*}
+\min\ z &= 3x_1+4x_2\\
+\text{SCQ}\quad x_1+x_2&\ge 9,\qquad x_1-x_2\le 9,\qquad x_1+3x_2\ge 17\\
+x_1&\ge 3,\qquad 0\le x_2\le 10
+\end{align*}
+
+\paragraph{Résolution graphique} Le domaine admissible est un polygone borné (\cref{fig:PL3}) dont les sommets sont :
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Sommet $(x_1;x_2)$ & $(3;6)$ & $(5;4)$ & $(11;2)$ & $(19;10)$ & $(3;10)$\\
+$z$ & 33 & \textbf{31} & 41 & 97 & 49\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le minimum est atteint en $(5;4)$, à l'intersection de $x_1+x_2=9$ et de $x_1+3x_2=17$ : la soustraction donne $2x_2=8$, donc $x_2=4$ et $x_1=5$.
+
+\ggb{PL3}{PL3 -- Domaine admissible et droite d'iso-coût $z=31$, qui touche le domaine en $S(5;4)$.}{0.75}
+
+
+\paragraph{Conclusion} L'optimum est $x_1=5$ et $x_2=4$, pour une valeur minimale $z=31$. MATLAB et GeoGebra confirment la résolution graphique.
+
+%======================================================================
+\section{PL4 -- Réseau électrique POWERCO}
+
+\paragraph{Problème} Trois centrales (capacités 35, 50 et 40 GWh) alimentent quatre villes (demandes 45, 20, 30 et 30 GWh). On cherche le plan d'approvisionnement de coût minimal.
+
+\paragraph{Variables} $x_{ij}\ge0$ : énergie (GWh) envoyée de la centrale $i\in\{1,2,3\}$ vers la ville $j\in\{1,\dots,4\}$, soit 12 variables.
+
+\paragraph{Modèle} Avec $c_{ij}$ les coûts du tableau de l'énoncé :
+\begin{align*}
+\min\ z&=\sum_{i=1}^{3}\sum_{j=1}^{4}c_{ij}\,x_{ij}\\
+\text{SCQ}\quad \sum_{j}x_{ij}&\le s_i\quad (s=35;50;40) &&\text{(capacités)}\\
+\sum_{i}x_{ij}&= d_j\quad (d=45;20;30;30) &&\text{(demandes)}\\
+x_{ij}&\ge0
+\end{align*}
+L'offre totale (125 GWh) est égale à la demande totale : le problème est équilibré et toutes les centrales seront utilisées à pleine capacité.
+
+
+\paragraph{Conclusion} Le plan optimal est le suivant : la centrale 1 fournit 10 GWh à la ville 2 et 25 GWh à la ville 3 ; la centrale 2 fournit 45 GWh à la ville 1 et 5 GWh à la ville 3 ; la centrale 3 fournit 10 GWh à la ville 2 et 30 GWh à la ville 4. Le coût minimal est de 1\,020 u.m.
+
+%======================================================================
+\section{PL5 -- Production de circuits intégrés}
+
+\paragraph{Variables} $x_1$, $x_2$ : nombres de circuits de type 1 et de type 2 produits.
+
+\paragraph{Modèle}
+\begin{align*}
+\max\ z&=100x_1+80x_2 &&\text{(gain, u.m.)}\\
+\text{SCQ}\quad 10x_1+5x_2&\le 50 &&\text{(machine A)}\\
+5x_1+5x_2&\le 35 &&\text{(machine B)}\\
+5x_1+15x_2&\le 80 &&\text{(machine C)}\\
+x_1,x_2&\ge0
+\end{align*}
+
+\paragraph{Résolution graphique}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Sommet $(x_1;x_2)$ & $(0;0)$ & $(5;0)$ & $(3;4)$ & $(2{,}5;4{,}5)$ & $(0;16/3)$\\
+$z$ & 0 & 500 & \textbf{620} & 610 & 426{,}7\\
+\bottomrule
+\end{tabular}
+\end{center}
+L'optimum $(3;4)$ est l'intersection des contraintes des machines A et B. La machine C n'est pas saturée : elle est utilisée $75$ unités de temps sur $80$.
+
+\ggb{PL5}{PL5 -- Contraintes des trois machines et droite d'iso-gain $z=620$ passant par $S(3;4)$.}{0.75}
+
+
+\paragraph{Conclusion} L'entreprise doit produire 3 circuits de type 1 et 4 circuits de type 2, pour un gain maximal de 620 u.m. La solution continue est entière, donc directement applicable.
+
+%======================================================================
+\section{PL6 -- Fabrication des produits A et B}
+
+\paragraph{Variables} $A$, $B$ : nombres de produits A et B fabriqués par semaine.
+
+\paragraph{Modèle} La main-d'œuvre disponible est de $140\times40=5\,600$ h par semaine.
+\begin{align*}
+\max\ z&=160A+240B &&\text{(bénéfice, u.m./semaine)}\\
+\text{SCQ}\quad 300A+400B&\le 240\,000 &&\text{(budget pièces et MO)}\\
+10A+5B&\le 5\,600 &&\text{(heures de main-d'œuvre)}\\
+0\le A\le 480,\quad 0&\le B\le 480 &&\text{(ventes maximales)}
+\end{align*}
+
+\paragraph{Résolution graphique}
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Sommet $(A;B)$ & $(0;0)$ & $(480;0)$ & $(480;160)$ & $(416;288)$ & $(160;480)$ & $(0;480)$\\
+$z$ & 0 & 76\,800 & 115\,200 & 135\,680 & \textbf{140\,800} & 115\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+L'optimum se situe à l'intersection du budget et du plafond de ventes de B : avec $B=480$, on obtient $300A=240\,000-192\,000$, donc $A=160$.
+
+\ggb{PL6}{PL6 -- Domaine admissible et droite d'iso-bénéfice $z=140\,800$ passant par $S(160;480)$.}{0.75}
+
+
+\paragraph{Conclusion} L'entreprise doit fabriquer 160 produits A et 480 produits B par semaine, pour un bénéfice maximal de 140\,800 u.m. par semaine. Le budget est entièrement consommé, tandis que 1\,600 heures de main-d'œuvre restent disponibles.
+
+%======================================================================
+\section{PL7 -- Mobilier de bibliothèque}
+
+\paragraph{Variables} $A$, $B$ : nombres de meubles de type A et de type B achetés.
+
+\paragraph{Modèle} La consigne « ne pas dépasser 9\,600~€ chez le même fournisseur » est traduite par un plafond de dépense par fournisseur : $400A\le9\,600$ et $600B\le9\,600$.
+\begin{align*}
+\min\ z&=400A+600B &&\text{(dépense, €)}\\
+\text{SCQ}\quad 110A+220B&\ge 4\,400 &&\text{(livres petit format)}\\
+100A+100B&\ge 2\,600 &&\text{(livres grand format)}\\
+0\le A\le 24,\quad 0&\le B\le 16 &&\text{(plafonds fournisseurs)}
+\end{align*}
+
+\paragraph{Résolution graphique}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Sommet $(A;B)$ & $(12;14)$ & $(10;16)$ & $(24;8)$ & $(24;16)$\\
+$z$ (€) & \textbf{13\,200} & 13\,600 & 14\,400 & 19\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le sommet $(12;14)$ vérifie $A+2B=40$ et $A+B=26$ : les deux besoins de rangement sont couverts exactement.
+
+\ggb{PL7}{PL7 -- Domaine admissible (quadrilatère) et droite d'iso-dépense $z=13\,200$ passant par $S(12;14)$.}{0.75}
+
+
+\paragraph{Conclusion} La bibliothèque doit acheter 12 meubles A (4\,800~€) et 14 meubles B (8\,400~€), soit une dépense minimale de 13\,200~€. Les plafonds de 9\,600~€ par fournisseur sont respectés.
+
+%======================================================================
+\section{PL8 -- Problèmes primal et dual}
+
+\subsection*{Problème (a)}
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+\textbf{Primal}
+\[
+\begin{aligned}
+\max\ z&=10x_1+24x_2\\
+\text{SCQ}\quad x_1+x_2&\le2 \quad(y_1)\\
+x_1+4x_2&\le4 \quad(y_2)\\
+2x_1+4x_2&\le5 \quad(y_3)\\
+x_1,x_2&\ge0
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\textbf{Dual}
+\[
+\begin{aligned}
+\min\ w&=2y_1+4y_2+5y_3\\
+\text{SCQ}\quad y_1+y_2+2y_3&\ge10 \quad(x_1)\\
+y_1+4y_2+4y_3&\ge24 \quad(x_2)\\
+y_1,y_2,y_3&\ge0
+\end{aligned}
+\]
+\end{minipage}
+\end{center}
+Le primal a 2 variables et 3 contraintes, donc le dual a 3 variables et 2 contraintes : la matrice du dual est la transposée de celle du primal. Chaque variable duale est associée à une contrainte primale (indiquée entre parenthèses).
+
+\emph{Primal.} Les sommets $(0;0)$, $(2;0)$, $(1{,}5;0{,}5)$, $(1;0{,}75)$ et $(0;1)$ donnent respectivement $z=0$, 20, 27, \textbf{28} et 24. L'optimum est $x^*=(1;0{,}75)$, avec $z^*=28$.
+
+\emph{Dual.} En $x^*$, la première contrainte n'est pas saturée ($1{,}75<2$), donc $y_1=0$. Comme $x_1^*,x_2^*>0$, les deux contraintes duales sont saturées : $y_2+2y_3=10$ et $4y_2+4y_3=24$. On en tire $y^*=(0;2;4)$ et $w^*=8+20=28$.
+
+\ggb{PL8a}{PL8 (a) -- Domaine admissible du primal ; l'iso-objectif $z=28$ touche le domaine en $S(1;0{,}75)$.}{0.7}
+
+\subsection*{Problème (b)}
+Les contraintes « $\ge$ » sont d'abord multipliées par $-1$ pour obtenir un primal de la forme $\max\{c^{\mathsf T}x : Ax\le b,\ x\ge0\}$.
+\begin{center}
+\begin{minipage}{0.35\textwidth}
+\textbf{Primal}
+\[
+\begin{aligned}
+\max\ z&=6x_1+4x_2\\
+\text{SCQ}\quad 4x_1+5x_2&\le15 \quad(y_1)\\
+-0{,}5x_1-x_2&\le-1 \quad(y_2)\\
+4x_1+x_2&\le12 \quad(y_3)\\
+-2x_1-x_2&\le-2 \quad(y_4)\\
+x_1,x_2&\ge0
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}{0.64\textwidth}
+\textbf{Dual}
+\[
+\begin{aligned}
+\min\ w&=15y_1-y_2+12y_3-2y_4\\
+\text{SCQ}\quad 4y_1-0{,}5y_2+4y_3-2y_4&\ge6 \quad(x_1)\\
+5y_1-y_2+y_3-y_4&\ge4 \quad(x_2)\\
+y_1,\dots,y_4&\ge0
+\end{aligned}
+\]
+\end{minipage}
+\end{center}
+Le primal a 2 inconnues et 4 contraintes, donc le dual a 4 inconnues et 2 contraintes.
+
+\emph{Primal.} Les sommets $(0;2)$, $(\frac23;\frac23)$, $(2;0)$, $(3;0)$, $(2{,}8125;0{,}75)$ et $(0;3)$ donnent respectivement $z=8$ ; 6,67 ; 12 ; 18 ; \textbf{19,875} et 12. L'optimum est l'intersection de $4x_1+5x_2=15$ et de $4x_1+x_2=12$ : $4x_2=3$, donc $x_2=0{,}75$ et $x_1=2{,}8125$.
+
+\emph{Dual.} Les contraintes 2 et 4 ne sont pas saturées, donc $y_2=y_4=0$. Il reste $4y_1+4y_3=6$ et $5y_1+y_3=4$, d'où $y^*=(0{,}625;0;0{,}875;0)$ et $w^*=9{,}375+10{,}5=19{,}875$.
+
+\ggb{PL8b}{PL8 (b) -- Domaine admissible du primal ; l'iso-objectif $z=19{,}875$ touche le domaine en $S(2{,}8125;0{,}75)$.}{0.7}
+
+
+\paragraph{Conclusion} Pour les deux problèmes, le primal et le dual ont la même valeur optimale : $z^*=w^*=28$ pour (a) et $z^*=w^*=19{,}875$ pour (b). C'est le théorème de dualité forte. On vérifie aussi les écarts complémentaires : chaque contrainte primale non saturée a une variable duale nulle. Les $y_i^*$ non nuls sont les prix marginaux des ressources saturées : dans (a), une unité supplémentaire de la ressource 3 augmenterait $z$ de 4.
+
+%======================================================================
+\section{PL9 -- Raffinerie (programme en nombres entiers)}
+
+\paragraph{Variables} $x_1$, $x_2$ : nombres de barils de Brut~1 et de Brut~2 traités par jour (entiers positifs).
+
+\paragraph{Marges unitaires} La marge d'un baril est égale à la valeur des produits obtenus, moins le prix d'achat et le coût de production :
+\begin{align*}
+m_1 &= 0{,}80\cdot36+0{,}05\cdot24+0{,}10\cdot21+0{,}05\cdot10-24-0{,}5 = 8{,}1\ \$/\text{baril},\\
+m_2 &= 0{,}44\cdot36+0{,}10\cdot24+0{,}36\cdot21+0{,}10\cdot10-16-1 = 9{,}8\ \$/\text{baril}.
+\end{align*}
+
+\paragraph{Modèle}
+\begin{align*}
+\max\ z&=8{,}1x_1+9{,}8x_2 &&\text{(profit, \$/jour)}\\
+\text{SCQ}\quad 0{,}80x_1+0{,}44x_2&\le 24\,000 &&\text{(essence)}\\
+0{,}05x_1+0{,}10x_2&\le 2\,000 &&\text{(kérosène)}\\
+0{,}10x_1+0{,}36x_2&\le 6\,000 &&\text{(mazout)}\\
+x_1,x_2&\in\mathbb N
+\end{align*}
+Le résidu n'a pas de production maximale : il n'apporte donc pas de contrainte.
+
+\paragraph{Résolution} La relaxation continue a son optimum à l'intersection des contraintes essence et kérosène, en $(26\,206{,}9;\ 6\,896{,}55)$, avec $z=279\,862{,}07$~\$. Ce point n'est pas entier. \texttt{intlinprog} (qui remplace \texttt{IP1}) donne l'optimum entier $(26\,206;\ 6\,897)$. Pour l'obtenir, les tolérances d'écart doivent être mises à zéro : avec les tolérances par défaut, le solveur s'arrête sur $(26\,206;\ 6\,896)$, moins bon de 9,8~\$.
+
+\ggb{PL9}{PL9 -- Domaine de la relaxation continue et droite d'iso-profit. L'optimum entier $S(26\,206;6\,897)$ est situé au voisinage immédiat du sommet essence/kérosène.}{0.75}
+
+
+\paragraph{Conclusion} La raffinerie doit traiter 26\,206 barils de Brut~1 et 6\,897 barils de Brut~2 par jour, pour un profit maximal de 279\,859,20~\$ par jour. Le kérosène est à sa limite (2\,000 barils/jour) et l'essence à 0,52 baril près.
+
+%======================================================================
+\section{PL10 -- Cocktails (nombres entiers)}
+
+\paragraph{Variables} $x_1,\dots,x_5\in\mathbb N$ : nombres de Chauncy, Black Russian, Sweet Italian, Molotov et Whisky on the rocks servis.
+
+\paragraph{Modèle} Chaque cocktail fait 10~cl. Les volumes sont donc, en cl par cocktail : Chauncy $= 6{,}67$ whisky $+\,3{,}33$ vermouth rouge ; Black Russian $= 7{,}5$ vodka $+\,2{,}5$ liqueur ; Sweet Italian $= 5$ cognac $+\,2{,}5$ vermouth rouge $+\,2{,}5$ vermouth blanc ; Molotov $= 6{,}67$ vodka $+\,3{,}33$ vermouth blanc ; Whisky $= 10$ whisky.
+\begin{align*}
+\max\ z&=x_1+x_2+x_3+x_4+x_5\\
+\text{SCQ}\quad \tfrac{20}{3}x_1+10x_5&\le120 &&\text{(whisky, cl)}\\
+7{,}5x_2+\tfrac{20}{3}x_4&\le180 &&\text{(vodka)}\\
+2{,}5x_3+\tfrac{10}{3}x_4&\le160 &&\text{(vermouth blanc)}\\
+\tfrac{10}{3}x_1+2{,}5x_3&\le180 &&\text{(vermouth rouge)}\\
+5x_3&\le60 &&\text{(cognac)}\\
+2{,}5x_2&\le50 &&\text{(liqueur de café)}\\
+x_4&\ge2x_2 &&\text{(au moins deux fois plus de Molotov)}\\
+x_i&\in\mathbb N &&\text{(contrainte d'intégralité)}
+\end{align*}
+
+\paragraph{Borne supérieure} Le whisky permet au plus $120/6{,}67=18$ cocktails à base de whisky, car le Chauncy en consomme moins que le Whisky on the rocks. La vodka permet au plus $180/6{,}67=27$ cocktails à base de vodka, car le Molotov en consomme moins que le Black Russian. Le cognac limite le Sweet Italian à 12. On a donc $z\le18+27+12=57$, et la solution trouvée atteint cette borne : elle est optimale.
+
+
+\paragraph{Conclusion} L'organisateur peut servir au maximum 57 cocktails : 18 Chauncy, 12 Sweet Italian et 27 Molotov. Il ne prépare ni Black Russian ni Whisky on the rocks. La contrainte $x_4\ge2x_2$ est respectée ($27\ge0$). Le whisky, la vodka et le cognac sont entièrement utilisés.
+
+%======================================================================
+\section{PL11 -- Constructeur automobile et valorisation des stocks}
+
+\paragraph{Primal} $x$, $y$ : nombres de voitures A et B produites.
+\[
+\max\ z=16\,000x+10\,000y\quad\text{SCQ}\quad
+\begin{cases}x+y\le400 & \text{(caoutchouc)}\\ 2x+y\le600 & \text{(acier)}\\ x,y\ge0\end{cases}
+\]
+Les sommets $(0;0)$, $(300;0)$, $(200;200)$ et $(0;400)$ donnent respectivement $z=0$ ; 4\,800\,000 ; \textbf{5\,200\,000} et 4\,000\,000~€.
+
+\paragraph{Dual} Le concurrent propose un prix $u$ par unité de caoutchouc et $v$ par unité d'acier. Il veut minimiser le prix total payé, mais son offre n'est acceptée que si chaque voiture « démontée » rapporte au moins son prix catalogue :
+\[
+\min\ w=400u+600v\quad\text{SCQ}\quad
+\begin{cases}u+2v\ge16\,000 & \text{(voiture A)}\\ u+v\ge10\,000 & \text{(voiture B)}\\ u,v\ge0\end{cases}
+\]
+Comme $x^*,y^*>0$, les deux contraintes duales sont saturées. On en tire $v=6\,000$ et $u=4\,000$, puis $w^*=400\cdot4\,000+600\cdot6\,000=5\,200\,000$~€.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/geogebra/PL11p.png}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/geogebra/PL11d.png}
+\end{minipage}
+\caption{PL11 -- À gauche, le primal : l'optimum est $S(200;200)$. À droite, le dual, dont le domaine n'est pas borné : l'optimum est $S(4\,000;6\,000)$.}
+\label{fig:PL11}
+\end{figure}
+
+
+\paragraph{Interprétation} Les deux valeurs optimales sont égales (dualité forte). $u^*=4\,000$~€ et $v^*=6\,000$~€ sont les valeurs marginales du caoutchouc et de l'acier : une unité d'acier supplémentaire rapporterait 6\,000~€ de chiffre d'affaires. Le constructeur est donc indifférent entre produire et vendre ses stocks au concurrent à ces prix.
+
+\paragraph{Conclusion} Le constructeur doit produire 200 voitures A et 200 voitures B, ce qui épuise ses stocks, pour un chiffre d'affaires de 5\,200\,000~€. Le concurrent doit proposer au minimum 4\,000~€ par unité de caoutchouc et 6\,000~€ par unité d'acier, soit 5\,200\,000~€ au total.

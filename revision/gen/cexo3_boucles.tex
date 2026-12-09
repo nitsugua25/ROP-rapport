@@ -1,0 +1,22 @@
+{\small\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} r r r@{}}
+\toprule
+$T_{cc}$ & Chemins critiques & Candidates $[\,b_i\,]$ & Réduction & Direct & Indirect & Total \\ \midrule
+44 & ABCEFJLN & [ A(100) B(50) C(80) E(160) F(40) J(30) L(50) N(60) ] & J $-1$ : $+30$ & 0 & 70$\times$44$=$3080 & 3080\\
+43 & ABCEFJLN & [ A(100) B(50) C(80) E(160) F(40) J(30) L(50) N(60) ] & J $-1$ : $+30$ & 30 & 70$\times$43$=$3010 & 3040\\
+42 & ABCEFJLN & [ A(100) B(50) C(80) E(160) F(40) L(50) N(60) ] & F $-1$ : $+40$ & 60 & 70$\times$42$=$2940 & 3000\\
+41 & ABCEFJLN & [ A(100) B(50) C(80) E(160) F(40) L(50) N(60) ] & F $-1$ : $+40$ & 100 & 70$\times$41$=$2870 & 2970\\
+40 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) B(50) C(80) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & B $-1$ : $+50$ & 140 & 70$\times$40$=$2800 & 2940\\
+39 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) B(50) C(80) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & B $-1$ : $+50$ & 190 & 70$\times$39$=$2730 & 2920\\
+38 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) C(80) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & C $-1$ : $+80$ $\ge 70$ \textbf{STOP} & 240 & 70$\times$38$=$2660 & \textbf{\textcolor{crit}{2900}}\\
+\rowcolor{black!5}37 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) C(80) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & C $-1$ : $+80$ & 320 & 70$\times$37$=$2590 & 2910\\
+\rowcolor{black!5}36 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) C(80) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & C $-1$ : $+80$ & 400 & 70$\times$36$=$2520 & 2920\\
+\rowcolor{black!5}35 & ABCDGHM, ABCEFJLN, ABCIJLN & [ A(100) D(40) E(160) G(40) H(60) I(30) L(50) M(100) N(60) ] & D+L $-1$ : $+90$ & 480 & 70$\times$35$=$2450 & 2930\\
+\rowcolor{black!5}34 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ A(100) D(40) E(160) G(40) H(60) I(30) K(40) L(50) M(100) N(60) ] & A $-1$ : $+100$ & 570 & 70$\times$34$=$2380 & 2950\\
+\rowcolor{black!5}33 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ D(40) E(160) G(40) H(60) I(30) K(40) L(50) M(100) N(60) ] & D+N $-1$ : $+100$ & 670 & 70$\times$33$=$2310 & 2980\\
+\rowcolor{black!5}32 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ E(160) G(40) H(60) I(30) K(40) L(50) M(100) N(60) ] & G+N $-1$ : $+100$ & 770 & 70$\times$32$=$2240 & 3010\\
+\rowcolor{black!5}31 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ E(160) G(40) H(60) I(30) K(40) L(50) M(100) N(60) ] & G+N $-1$ : $+100$ & 870 & 70$\times$31$=$2170 & 3040\\
+\rowcolor{black!5}30 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ E(160) G(40) H(60) I(30) K(40) L(50) M(100) ] & G+K+L $-1$ : $+130$ & 970 & 70$\times$30$=$2100 & 3070\\
+\rowcolor{black!5}29 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ E(160) H(60) I(30) M(100) ] & E+H+I $-1$ : $+250$ & 1100 & 70$\times$29$=$2030 & 3130\\
+\rowcolor{black!5}28 & ABCDGHM, ABCEFJKN, ABCEFJLN, ABCIJKN, ABCIJLN & [ H(60) I(30) M(100) ] & aucune possible & 1350 & 70$\times$28$=$1960 & 3310\\
+\bottomrule
+\end{tabularx}}

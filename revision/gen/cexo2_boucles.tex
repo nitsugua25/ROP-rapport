@@ -1,0 +1,10 @@
+{\small\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} r r r@{}}
+\toprule
+$T_{cc}$ & Chemins critiques & Candidates $[\,b_i\,]$ & Réduction & Direct & Indirect & Total \\ \midrule
+17 & ACEG & [ A(10) C(20) G(40) ] & A $-1$ : $+10$ & 0 & 100$\times$17$=$1700 & 1700\\
+16 & ACEG & [ C(20) G(40) ] & C $-1$ : $+20$ & 10 & 100$\times$16$=$1600 & 1610\\
+15 & ABDEG, ACEG & [ C(20) D(30) G(40) ] & G $-1$ : $+40$ & 30 & 100$\times$15$=$1500 & 1530\\
+14 & ABDEG, ACEG & [ C(20) D(30) ] & C+D $-1$ : $+50$ & 70 & 100$\times$14$=$1400 & 1470\\
+13 & ABDEG, ACEG & [ C(20) ] & aucune possible & 120 & 100$\times$13$=$1300 & \textbf{\textcolor{crit}{1420}}\\
+\bottomrule
+\end{tabularx}}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.90cm,y=1.25cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{1,0}{2}{1}{1}
+\jalon{n3}{2.6,1.3}{3}{5}{6}
+\jalon{n4}{2.3,-1}{4}{3}{3}
+\jalon{n5}{3.6,-0.4}{5}{7}{7}
+\jalon{n6}{4.6,-1.4}{6}{7}{7}
+\jalon{n7}{5.6,0.6}{7}{12}{12}
+\jalon{n8}{6.8,0.6}{8}{20}{20}
+\draw[arc,crit] (n1) -- node[lab]{A\,1} (n2);
+\draw[arc] (n2) -- node[lab]{B\,4} (n3);
+\draw[arc,crit] (n2) -- node[lab]{C\,2} (n4);
+\draw[fict] (n4) --  (n3);
+\draw[arc] (n3) -- node[lab]{D\,6} (n7);
+\draw[arc,crit] (n4) -- node[lab]{E\,4} (n5);
+\draw[arc] (n4) -- node[lab]{F\,3} (n6);
+\draw[fict,crit] (n5) --  (n6);
+\draw[arc,crit] (n5) -- node[lab]{G\,5} (n7);
+\draw[arc,crit] (n6) -- node[lab]{H\,5} (n7);
+\draw[arc,crit] (n7) -- node[lab]{I\,8} (n8);
+\end{tikzpicture}

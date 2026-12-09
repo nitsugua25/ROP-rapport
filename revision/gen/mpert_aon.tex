@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.55cm,y=0.95cm]
+\node[aon,fill=black!8] (S) at (0,0) {Début};
+\node[aon,fill=black!8] (E) at (4,0) {Fin};
+\node[aon] (A) at (1,0.5) {A\,3};
+\node[aon] (B) at (1,-0.5) {B\,2};
+\node[aon] (C) at (2,0.5) {C\,4};
+\node[aon] (D) at (2,-0.5) {D\,2};
+\node[aon] (E) at (3,0.5) {E\,3};
+\node[aon] (F) at (3,-0.5) {F\,1};
+\draw[aonarc] (S) -- (A);
+\draw[aonarc] (S) -- (B);
+\draw[aonarc] (A) -- (C);
+\draw[aonarc] (A) -- (D);
+\draw[aonarc] (B) -- (D);
+\draw[aonarc] (C) -- (E);
+\draw[aonarc] (E) -- (E);
+\draw[aonarc] (C) -- (F);
+\draw[aonarc] (D) -- (F);
+\draw[aonarc] (F) -- (E);
+\end{tikzpicture}

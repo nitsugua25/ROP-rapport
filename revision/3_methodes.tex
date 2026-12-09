@@ -1,0 +1,411 @@
+% Document 3 : méthodes générales, un exemple résolu par méthode, exercices d'entraînement
+% Compilation : latexmk -xelatex 3_methodes.tex   (après python outils/gen_methodes.py)
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{ro-revision}
+\hypersetup{pdftitle={RO - Méthodes générales et exemples}}
+
+\begin{document}
+\pagetitre{Méthodes générales\\[0.2em]\large Une méthode, un exemple résolu, des exercices}{%
+Pour chaque type de problème : comment le reconnaître, la méthode pas à pas,\\
+les formules, les pièges, un exemple résolu entièrement et des exercices d'entraînement\\
+(solutions à la fin). Les numéros renvoient aux exercices des documents 1 et 2.}
+
+\tableofcontents
+
+% =====================================================================
+\chapter{Reconnaître le problème}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Famille & On la reconnaît à\dots & Méthode à la main & Ce qu'on rend\\ \midrule
+PERT & tâches, durées, antériorités & matrice, niveaux, AON, AOA ($X|Y$), Gantt & durée minimale, slack, chemin critique\\
+PERT-COST & durées normales/accélérées, coûts, frais généraux $C$ & CPM : réduire la tâche critique la moins chère tant que $b<C$ & durée et coût optimaux, bilan, courbe\\
+PL à 2 variables & objectif et contraintes linéaires, 2 inconnues & polygone, sommets, droite d'iso-objectif & optimum, valeur, contraintes saturées\\
+PL à 3 variables, 2 contraintes & 3 inconnues & dual (2 variables) graphique, ou simplexe & $x^*$, $z^*=w^*$, prix duaux\\
+Transport & dépôts $\to$ clients, offres, demandes & variables $x_{ij}$ ; réduire à 2 variables si $2\times3$ & plan d'expédition, coût\\
+PL en nombres entiers & objets indivisibles & relaxation puis séparation et évaluation & optimum entier\\
+Lagrange & objectif non linéaire, contrainte(s) d'égalité & $\mathcal L=f+\lambda g$, dérivées nulles & optimum, $\lambda$, nature, interprétation\\
+Inégalités (PNL) & « au plus », « au moins », zones interdites & tester l'optimum libre, sinon contrainte active & optimum global\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{prof}
+Le prof modélise toujours avec la grille \textbf{IOCB} (cours du 13/10) : \textbf{I}nconnues (dimension du problème, avec unités), \textbf{O}bjectif (fonction à maximiser ou minimiser : linéaire $\Rightarrow$ PL, non linéaire $\Rightarrow$ PNL), \textbf{C}ontraintes (ensemble des solutions possibles), \textbf{B}ornes ($lb\le x\le ub$). Il écrit « SCQ » (sous contrainte que) devant les contraintes.
+\end{prof}
+
+% =====================================================================
+\chapter{PERT : planifier au plus court}
+
+\begin{methode}[-- les 4 étapes du cours]
+\begin{enumerate}
+\item \textbf{Matrice des antériorités} : une ligne par tâche, une croix dans la colonne de chaque tâche qui doit être finie avant. \textbf{Niveaux} : niveau 0 = tâches sans antécédent ; on les raye ; les tâches qui n'ont plus d'antécédent forment le niveau suivant, etc.
+\item \textbf{Réseau AON} (tâches sur les nœuds) : Début $\to$ tâches $\to$ Fin, sans flèche redondante.
+\item \textbf{Graphe AOA} (tâches sur les arcs, étapes numérotées). Ajouter une \textbf{tâche fictive} (durée 0, pointillés) quand deux tâches n'ont qu'une partie de leurs antécédents en commun, ou pour éviter deux arcs entre les deux mêmes étapes. Paramètres : $n$ tâches réelles, $n_f$ fictives, $k=n+n_f$ arcs, $m$ étapes.
+\item \textbf{Jalonnements} : au plus tôt, de gauche à droite, $X_j=\max(X_i+t_{ij})$ ; au plus tard, de droite à gauche, $Y_i=\min(Y_j-t_{ij})$ en partant de $Y_m=X_m$.
+\item \textbf{Tableau} ES, EF, LS, LF, $S=LS-ES=LF-EF$ ; \textbf{chemin critique} = tâches de slack nul ; \textbf{Gantt} au plus tôt avec les marges.
+\end{enumerate}
+\end{methode}
+
+\begin{piege}
+Une tâche fictive ne sert qu'à respecter les antériorités : ne pas en mettre partout. Vérifier à la fin que $X_m$ (durée du projet) est la longueur du plus long chemin, et que le chemin critique va du premier au dernier jalon.
+\end{piege}
+
+\section{Exemple résolu}
+\begin{enonce}
+A (3, --), B (2, --), C (4, A), D (2, A et B), E (3, C), F (1, C et D). Planifier le projet.
+\end{enonce}
+\paragraph{Matrice et niveaux} \begin{center}\gen{mpert_matrice}\end{center} Niveaux : \gen{mpert_niveaux}.
+\paragraph{AOA} \gen{mpert_params} Il faut deux fictives : D attend A et B alors que C n'attend que A (fictive $2\to3$) ; F attend C et D alors que E n'attend que C (fictive $4\to5$).
+\graphe[0.75]{mpert_aoa}
+\textbf{Au plus tôt :} \gen{mpert_calcx}
+\textbf{Au plus tard :} \gen{mpert_calcy}
+\begin{center}\gen{mpert_dates}\end{center}
+\gen{mpert_crit}
+\begin{center}\gen{mpert_gantt}\end{center}
+
+% =====================================================================
+\chapter{PERT-COST : algorithme CPM}
+
+\begin{methode}[-- CPM (Critical Path Method)]
+\begin{enumerate}
+\item Coût marginal direct de chaque tâche : $b_i=\dfrac{C_A-C_N}{t_N-t_A}$ (surcoût par unité de temps gagnée). Coûts directs : $a_i-b_i\,t_i$ ; coûts indirects : $C\cdot T_{cc}$.
+\item Graphe PERT en durées normales : $T_{cc}$, chemin(s) critique(s). Bilan de départ : Direct 0, Indirect $C\,T_{cc}$.
+\item \textbf{Boucle} : liste des tâches critiques candidates (on écarte celles qui sont à leur durée accélérée). S'il y a plusieurs chemins critiques, il faut une \emph{combinaison} de tâches qui les raccourcit tous : on prend la moins chère.
+\item Si ce coût est $<C$ : on réduit d'une unité, on refait le graphe (de nouveaux chemins peuvent devenir critiques) et on écrit le bilan (Direct cumulé, Indirect, Total). Sinon : \textbf{STOP}.
+\item Conclusion : graphe optimal, bilan $=\sum$ surcoûts $-\,C\times$(gain de temps), et courbe Total en fonction de la durée.
+\end{enumerate}
+\end{methode}
+
+\begin{piege}
+\begin{itemize}
+\item Ne pas tout accélérer (« mauvaise méthode ») : seules les tâches critiques raccourcissent le projet.
+\item Avec des coûts par paliers (35 le 1\textsuperscript{er} jour, 80 le 2\textsuperscript{e}), $b_i$ change après chaque jour gagné.
+\item Une tâche commune à tous les chemins critiques est souvent la meilleure affaire : un seul surcoût raccourcit tout.
+\end{itemize}
+\end{piege}
+
+\section{Exemple résolu}
+\begin{enonce}
+A (5 $\to$ 3, $b=30$), B (4 $\to$ 2, $b=25$), C (3 $\to$ 2, $b=50$, après A), D (3 $\to$ 1, $b=20$, après B). Frais généraux $C=60$ par jour.
+\end{enonce}
+\graphe[0.5]{mcost_aoa0}
+\begin{center}\gen{mcost_boucles}\end{center}
+\textbf{Lecture :} à 8 jours, seul A--C est critique, A est la moins chère (30). À 7 jours, A--C et B--D sont critiques : la combinaison la moins chère est A+D ($30+20=50<60$). À 6 jours, A est à son minimum ; il faut C+B ou C+D, au moins $50+20=70\ge60$ : stop.
+\graphe[0.5]{mcost_aoaopt}
+\gen{mcost_bilan}
+\begin{center}\gen{mcost_courbe}\end{center}
+
+% =====================================================================
+\chapter{Écrire un PERT en programmation linéaire}
+
+\begin{methode}[-- PL1, PL2, PL3 du cours (annexe 7)]
+\begin{itemize}
+\item \textbf{Au plus tôt} : inconnues $x_1..x_m$ (dates des étapes) ; $\min\sum x_i$ ; pour chaque arc $i\to j$ : $x_i-x_j\le-t_{ij}$ ; $x\ge0$. Matrice $A$ [$k\times m$] : $+1$ en colonne $i$, $-1$ en colonne $j$ ; $b=-t$.
+\item \textbf{Au plus tard} : mêmes $A$, $b$, bornes ; objectif $\min\sum_{i<m}(y_m-y_i)$, soit \texttt{g = [-1 ... -1 (m-1)]}.
+\item \textbf{PERT-COST} : inconnues $x_1..x_m$ et $t_1..t_n$ ; $\min\ C\,x_m-\sum b_i t_i$ ; contraintes $[A_r\ \ I;\ A_f\ \ 0]\cdot(x;t)\le0$ ; bornes $t_A\le t\le t_N$.
+\end{itemize}
+\end{methode}
+\paragraph{Exemple} Corrigé complet dans le document 2, chapitre 3 (projet à 4 tâches : 12 jours, puis 7 jours en PERT-COST pour un bilan de $-1\,500$ €).
+
+% =====================================================================
+\chapter{Programmation linéaire : méthode graphique}
+
+\begin{methode}[-- PL à deux variables]
+\begin{enumerate}
+\item IOCB : variables avec unités, objectif, contraintes (chacune justifiée en une phrase), bornes.
+\item Tracer chaque droite par ses intersections avec les axes ; garder le côté admissible (tester l'origine).
+\item Le polygone des contraintes est l'intersection des demi-plans. L'optimum est \textbf{en un sommet} (ou sur toute une arête).
+\item Calculer les sommets (système $2\times2$ des deux droites qui se coupent) et $z$ à chaque sommet, dans un tableau ; ou faire glisser la droite d'iso-objectif (pente $-c_1/c_2$).
+\item Conclure : solution, valeur, contraintes saturées (ressources épuisées) et marges.
+\end{enumerate}
+\end{methode}
+
+\section{Exemple résolu}
+\begin{enonce}
+$\max\ z=5x+4y$ \quad SCQ \quad $6x+4y\le24$,\quad $x+2y\le6$,\quad $-x+y\le1$,\quad $y\le2$,\quad $x,y\ge0$.
+\end{enonce}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=6.5cm,axis lines=middle,xmin=-0.3,xmax=6.5,ymin=-0.3,ymax=4.2,xlabel=$x$,ylabel=$y$,
+  tick label style={font=\scriptsize},legend style={font=\scriptsize,at={(1.02,1)},anchor=north west}]
+\addplot[fill=encre!15,draw=none] coordinates {(0,0) (4,0) (3,1.5) (2,2) (1,2) (0,1)} --cycle;
+\addplot[domain=0:4.5,thick,encre] {(24-6*x)/4}; \addlegendentry{$6x+4y=24$}
+\addplot[domain=0:6.5,thick,vert] {(6-x)/2}; \addlegendentry{$x+2y=6$}
+\addplot[domain=0:3.2,thick,black!50] {1+x}; \addlegendentry{$-x+y=1$}
+\addplot[domain=0:6.5,thick,black!30] {2}; \addlegendentry{$y=2$}
+\addplot[domain=1:5.2,dashed,crit] {(21-5*x)/4}; \addlegendentry{$z=21$}
+\addplot[only marks,mark=*,crit] coordinates {(3,1.5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{center}\small
+\begin{tabular}{lcccccc}\toprule
+Sommet & $(0;0)$ & $(4;0)$ & $(3;1{,}5)$ & $(2;2)$ & $(1;2)$ & $(0;1)$\\
+$z$ & 0 & 20 & \textbf{21} & 18 & 13 & 4\\ \bottomrule
+\end{tabular}
+\end{center}
+$(3;1{,}5)$ est l'intersection de $6x+4y=24$ et $x+2y=6$ : on multiplie la 2\textsuperscript{e} par 2 et on soustrait, $4x=12$.
+\res{Optimum $x=3$, $y=1{,}5$, $z=21$. Les deux premières contraintes sont saturées ; $-x+y\le1$ et $y\le2$ ont du jeu.}
+
+% =====================================================================
+\chapter{La méthode du simplexe}
+
+\begin{methode}[-- simplexe (forme standard, maximisation)]
+\begin{enumerate}
+\item Ajouter une variable d'écart $s_i\ge0$ par contrainte « $\le$ » : $a_ix+s_i=b_i$. Base de départ : les $s_i$ ($x=0$).
+\item Ligne $z$ : coefficients $-c_j$. \textbf{Variable entrante} : coefficient le plus négatif de la ligne $z$.
+\item \textbf{Variable sortante} : plus petit rapport $b_i/a_{ie}$ avec $a_{ie}>0$. L'élément $a_{ie}$ est le pivot.
+\item Diviser la ligne du pivot par le pivot, puis annuler la colonne entrante dans les autres lignes (y compris $z$).
+\item Recommencer tant qu'il reste un coefficient négatif dans la ligne $z$. Sinon : optimum. Les coefficients de la ligne $z$ sous les $s_i$ sont les \textbf{prix duaux} $y_i$.
+\end{enumerate}
+\end{methode}
+
+\section{Exemple résolu}
+\begin{enonce}
+$\max\ z=3x+5y$ \quad SCQ \quad $x\le4$,\quad $2y\le12$,\quad $3x+2y\le18$,\quad $x,y\ge0$.
+\end{enonce}
+\begin{center}\small
+\begin{tabular}{c|ccccc|c}
+\multicolumn{7}{l}{\textit{Tableau 0} -- entre $y$ ($-5$) ; rapports $12/2=6$ et $18/2=9$ : sort $s_2$}\\ \toprule
+Base & $x$ & $y$ & $s_1$ & $s_2$ & $s_3$ & $b$\\ \midrule
+$s_1$ & 1 & 0 & 1 & 0 & 0 & 4\\ $s_2$ & 0 & \textbf{2} & 0 & 1 & 0 & 12\\ $s_3$ & 3 & 2 & 0 & 0 & 1 & 18\\ \midrule
+$z$ & $-3$ & $-5$ & 0 & 0 & 0 & 0\\ \bottomrule
+\multicolumn{7}{l}{}\\
+\multicolumn{7}{l}{\textit{Tableau 1} -- entre $x$ ($-3$) ; rapports $4/1=4$ et $6/3=2$ : sort $s_3$}\\ \toprule
+$s_1$ & 1 & 0 & 1 & 0 & 0 & 4\\ $y$ & 0 & 1 & 0 & 0,5 & 0 & 6\\ $s_3$ & \textbf{3} & 0 & 0 & $-1$ & 1 & 6\\ \midrule
+$z$ & $-3$ & 0 & 0 & 2,5 & 0 & 30\\ \bottomrule
+\multicolumn{7}{l}{}\\
+\multicolumn{7}{l}{\textit{Tableau 2} -- ligne $z$ positive : optimum}\\ \toprule
+$s_1$ & 0 & 0 & 1 & 1/3 & $-1/3$ & 2\\ $y$ & 0 & 1 & 0 & 0,5 & 0 & 6\\ $x$ & 1 & 0 & 0 & $-1/3$ & 1/3 & 2\\ \midrule
+$z$ & 0 & 0 & 0 & \textbf{1,5} & \textbf{1} & \textbf{36}\\ \bottomrule
+\end{tabular}
+\end{center}
+\res{$x=2$, $y=6$, $z=36$. Prix duaux : $y_1=0$ (contrainte non saturée, $s_1=2$), $y_2=1{,}5$, $y_3=1$.}
+
+% =====================================================================
+\chapter{Dualité}
+
+\begin{methode}[-- écrire et exploiter le dual]
+\begin{center}\small
+\begin{tabular}{ll}\toprule Primal (max) & Dual (min)\\ \midrule
+$n$ variables $x_j\ge0$ & $n$ contraintes $\ge$\\
+$m$ contraintes $\le$ & $m$ variables $y_i\ge0$\\
+coefficients de l'objectif $c$ & seconds membres\\
+seconds membres $b$ & coefficients de l'objectif\\
+matrice $A$ & matrice $A^{\mathsf T}$\\
+contrainte $=$ & variable libre\\
+contrainte $\ge$ & multiplier par $-1$ avant de transposer\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Dualité forte : $z^*=w^*$.
+\item Écarts complémentaires : une contrainte primale non saturée a un $y_i=0$ ; si $x_j>0$, la contrainte duale $j$ est saturée.
+\item $y_i$ = \textbf{prix marginal} de la ressource $i$ (gain pour une unité de plus).
+\end{enumerate}
+\end{methode}
+
+\section{Exemple résolu}
+\begin{enonce}
+$\max\ z=3x+2y$ \quad SCQ \quad $x+y\le4\ (y_1)$,\quad $x+3y\le6\ (y_2)$,\quad $x\le3{,}5\ (y_3)$,\quad $x,y\ge0$.
+\end{enonce}
+Primal (graphique) : sommets $(0;0)$, $(3{,}5;0)\to10{,}5$, $\mathbf{(3{,}5;0{,}5)\to11{,}5}$, $(3;1)\to11$, $(0;2)\to4$.
+Dual : $\min\ w=4y_1+6y_2+3{,}5y_3$ SCQ $y_1+y_2+y_3\ge3$, $y_1+3y_2\ge2$, $y\ge0$.
+Écarts complémentaires : $x+3y=5<6$ donc $y_2=0$ ; $x,y>0$ donc $y_1+y_3=3$ et $y_1=2$, d'où $y_3=1$.
+\res{$z^*=w^*=11{,}5$ ; $y_1=2$ (une unité de la ressource 1 rapporte 2), $y_2=0$, $y_3=1$.}
+
+\section{PL à 3 variables : passer au dual}
+\begin{methode}[-- primal à 3 variables et 2 contraintes]
+Le dual n'a que 2 variables : on le résout graphiquement (sommets), puis on revient au primal par les écarts complémentaires (variables nulles, contraintes saturées) et on résout le petit système qui reste.
+\end{methode}
+\paragraph{Exemple} Prépa 2024 : $\max\ 3x_1+5x_2+4x_3$ SCQ $2x_1+2x_2+x_3\le3$, $x_1+2x_2+4x_3\le5$. Dual : $\min\ 3y_1+5y_2$ SCQ $2y_1+y_2\ge3$, $2y_1+2y_2\ge5$, $y_1+4y_2\ge4$. Sommet optimal $(2;0{,}5)$, $w=8{,}5$ ; la 1\textsuperscript{re} contrainte duale n'est pas saturée, donc $x_1=0$, puis $x_2=7/6$ et $x_3=2/3$, $z=8{,}5$. Corrigé complet (avec le simplexe) : document 2.
+
+% =====================================================================
+\chapter{Problème de transport}
+
+\begin{methode}[-- transport]
+\begin{enumerate}
+\item Variables $x_{ij}\ge0$ = quantité du dépôt $i$ vers le client $j$ ($m\times n$ variables).
+\item $\min\sum c_{ij}x_{ij}$ ; offres $\sum_j x_{ij}\le s_i$ (ou $=$ si le problème est équilibré) ; demandes $\sum_i x_{ij}=d_j$.
+\item Avec 2 dépôts et un problème équilibré : exprimer toutes les variables en fonction de 2 d'entre elles, puis méthode graphique.
+\item Contrôle par les \textbf{écarts de coût} : le dépôt limité sert en priorité les clients où il fait gagner le plus.
+\end{enumerate}
+\end{methode}
+\section{Exemple résolu}
+\begin{enonce}
+Dépôts S1 (30) et S2 (20) ; clients D1 (25) et D2 (25) ; coûts : S1 $\to$ (4 ; 6), S2 $\to$ (5 ; 3).
+\end{enonce}
+Équilibré ($50=50$). Avec $a=x_{11}$ : $x_{12}=30-a$, $x_{21}=25-a$, $x_{22}=a-5$, et le coût vaut $4a+6(30-a)+5(25-a)+3(a-5)=290-4a$, avec $5\le a\le25$. On prend $a$ maximal.
+\res{$x_{11}=25$, $x_{12}=5$, $x_{21}=0$, $x_{22}=20$ ; coût minimal $290-100=190$.}
+
+% =====================================================================
+\chapter{Programmation en nombres entiers}
+
+\begin{methode}[-- séparation et évaluation]
+\begin{enumerate}
+\item Résoudre la relaxation continue : sa valeur est une borne ($z_{\text{entier}}\le z_{\text{continu}}$ pour un max).
+\item Si une variable est fractionnaire, \textbf{brancher} : $x_j\le\lfloor x_j^*\rfloor$ ou $x_j\ge\lceil x_j^*\rceil$ ; résoudre les deux sous-problèmes.
+\item \textbf{Élaguer} une branche impossible, ou dont la borne est moins bonne que la meilleure solution entière connue.
+\end{enumerate}
+\end{methode}
+\begin{piege}Arrondir la solution continue ne suffit pas : le point arrondi peut être interdit, ou pas optimal.\end{piege}
+\section{Exemple résolu}
+\begin{enonce}$\max\ z=5x+4y$ SCQ $6x+4y\le24$, $x+2y\le6$, $x,y\in\mathbb N$.\end{enonce}
+\begin{itemize}
+\item Racine : $(3;1{,}5)$, $z=21$. On branche sur $y$.
+\item $y\ge2$ : $(2;2)$, $z=18$, entier : première solution.
+\item $y\le1$ : $(3{,}33;1)$, $z=20{,}67$. On branche sur $x$ : $x\le3$ donne $(3;1)$, $z=19$ ; $x\ge4$ donne $(4;0)$, $z=20$.
+\end{itemize}
+\res{Optimum entier $(4;0)$, $z=20$. L'arrondi « naturel » $(3;1)$ ne donne que 19, et $(3;2)$ est interdit ($6\cdot3+4\cdot2=26>24$).}
+
+% =====================================================================
+\chapter{Lagrange : une contrainte d'égalité}
+
+\begin{methode}[-- multiplicateurs de Lagrange]
+\begin{enumerate}
+\item Modéliser : variables (unités), $f$ à optimiser, contrainte sous la forme $g(x)=0$.
+\item $\mathcal L=f+\lambda\,g$.
+\item $\partial\mathcal L/\partial x_i=0$ pour chaque variable, et $g=0$.
+\item \textbf{Éliminer $\lambda$} : isoler $\lambda$ dans deux équations et les égaler $\Rightarrow$ relation simple entre les variables ($y=0{,}8x$, $H=2R$, \dots).
+\item Injecter la relation dans la contrainte : variables, $\lambda$, $f^*$.
+\item Vérifier la nature (se ramener à une variable et étudier $f''$, ou comparer avec d'autres points) et interpréter : la courbe de niveau de $f$ est \textbf{tangente} à la contrainte, $\nabla f=-\lambda\nabla g$.
+\end{enumerate}
+\end{methode}
+\section{Exemple résolu : boîte ouverte de volume 32}
+\begin{enonce}Boîte sans couvercle, base carrée de côté $x$, hauteur $h$, volume 32. Minimiser la surface.\end{enonce}
+$S=x^2+4xh$, $g=x^2h-32$. $\mathcal L=x^2+4xh+\lambda(x^2h-32)$ :
+\[\frac{\partial\mathcal L}{\partial h}=4x+\lambda x^2=0\Rightarrow\lambda=-\frac4x,\qquad \frac{\partial\mathcal L}{\partial x}=2x+4h+2\lambda xh=0\Rightarrow 2x+4h-8h=0\Rightarrow x=2h.\]
+Contrainte : $4h^2\cdot h=32\Rightarrow h=2$, $x=4$.
+\res{$x=4$, $h=2$, $S=16+32=48$ ; $\lambda=-1$.}
+
+\section{Formulaire et résultats types}
+\begin{center}\small
+\begin{tabular}{lll}\toprule Solide & Volume & Surface\\ \midrule
+Cylindre $(r,h)$ & $\pi r^2h$ & paroi $2\pi rh$, fond $\pi r^2$\\
+Cône $(r,k)$ & $\frac13\pi r^2k$ & paroi $\pi r\sqrt{r^2+k^2}$\\
+Sphère $(R)$ & $\frac43\pi R^3$ & $4\pi R^2$\\
+Demi-sphère & $\frac23\pi R^3$ & $2\pi R^2$\\
+Boîte $(x,y,z)$ & $xyz$ & $2(xy+xz+yz)$ si fermée\\ \bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{ll}\toprule Problème & À l'optimum\\ \midrule
+Canette fermée (PL17) & $H=2R$\\
+Cylindre ouvert en haut & $H=R$\\
+Base + dôme (PL15) & $H=R$\\
+Trémie (PL14) & $k=2r/\sqrt5$\\
+Autoroute (PL13) & $PB/PC=0{,}8$\\
+Poutre (RDM) & $h/b=\sqrt2$\\ \bottomrule
+\end{tabular}
+\end{center}
+Dérivées utiles : $(\ln(1+x))'=\frac1{1+x}$ ; $(\sqrt u)'=\frac{u'}{2\sqrt u}$ ; $(x^n)'=nx^{n-1}$.
+
+% =====================================================================
+\chapter{Lagrange : deux contraintes et contraintes d'inégalité}
+
+\begin{methode}[-- deux contraintes]
+$\mathcal L=f+\lambda g_1+\mu g_2$ : une équation par variable, plus $g_1=0$ et $g_2=0$. Souvent, une contrainte simple ($x=2y$) se substitue directement : on retombe sur un problème à une contrainte (PL18 : $x=30$, $y=15$, $z=20$, $V=9\,000$ cm³).
+\end{methode}
+
+\begin{methode}[-- contraintes d'inégalité]
+\begin{enumerate}
+\item Chercher l'optimum \textbf{sans contrainte} ($\nabla f=0$).
+\item S'il respecte les inégalités : c'est la solution (contraintes inactives, multiplicateurs nuls) -- cas de PL19 et du profit agricole.
+\item Sinon, la contrainte est \textbf{active} : on la traite comme une égalité avec Lagrange, puis on vérifie le signe de $\lambda$.
+\end{enumerate}
+\end{methode}
+\section{Exemple résolu}
+\begin{enonce}$\min\ f=(x-4)^2+(y-3)^2$ SCQ $x+y\le5$.\end{enonce}
+Sans contrainte : $(4;3)$, mais $4+3=7>5$ : interdit, donc la contrainte est active. $\mathcal L=f+\lambda(x+y-5)$ : $2(x-4)+\lambda=0$ et $2(y-3)+\lambda=0$, donc $x-4=y-3$ ; avec $x+y=5$ : $x=3$, $y=2$, $\lambda=2$.
+\res{$(3;2)$, $f=2$ : c'est la projection du point $(4;3)$ sur la droite $x+y=5$.}
+
+% =====================================================================
+\chapter{MATLAB : les modèles du cours}
+\begin{lstlisting}
+% PL (annexe 4) : linprog minimise.  max c'x  ->  f = -c, puis z = -fval
+[x, fval] = linprog(f, A, b, Aeq, beq, lb, ub);      % A*x <= b ; une contrainte >= : ligne * (-1)
+% Dual (annexe 2)
+[y, w] = linprog(bP, -AP', -OP, [], [], zeros(m,1), []);
+% Nombres entiers (IP1 -> intlinprog)
+[x, fval] = intlinprog(f, intcon, A, b, Aeq, beq, lb, ub);
+% PERT au plus tot / au plus tard / PERT-COST (annexe 7)
+[X, fval] = linprog(ones(1,m), A, b, [], [], zeros(1,m), []);
+[Z, hval] = linprog(h, [A eye(n)], zeros(k,1), [], [], lbc, ubc);
+% Non lineaire (annexe 6)
+obj = @(x) -(4*x(1) + 6*x(2));                         % max -> min de -f
+[x, fval] = fmincon(obj, x0, [], [], [], [], lb, ub, @OPTcontNL);
+function [c, ceq] = OPTcontNL(x)
+ceq = x(1)^2 + x(2)^2 - 13;                            % egalites ceq(x) = 0
+c   = [];                                              % inegalites c(x) <= 0
+end
+\end{lstlisting}
+
+% =====================================================================
+\chapter{Exercices d'entraînement}
+
+\begin{enonce}[E1 -- PERT]
+A (2, --), B (4, --), C (3, A), D (2, A et B), E (5, C), F (3, D), G (2, E et F). Graphe AOA, dates, chemin critique, marges.
+\end{enonce}
+\begin{enonce}[E2 -- PERT-COST]
+A (6 $\to$ 4, $b=40$), B (5 $\to$ 3, $b=30$), C (4 $\to$ 3, $b=70$, après A), D (3 $\to$ 2, $b=20$, après B). Frais généraux $C=50$ par jour. Appliquer le CPM, faire le bilan à chaque étape.
+\end{enonce}
+\begin{enonce}[E3 -- PL graphique]
+$\max\ 2x+3y$ SCQ $x+y\le6$, $x+3y\le12$, $2x+y\le10$, $x,y\ge0$.
+\end{enonce}
+\begin{enonce}[E4 -- PL à 3 variables par le dual]
+$\max\ 4x_1+6x_2+5x_3$ SCQ $x_1+2x_2+x_3\le8$, $2x_1+x_2+3x_3\le9$, $x\ge0$.
+\end{enonce}
+\begin{enonce}[E5 -- Transport]
+Dépôts S1 (40) et S2 (30) ; clients D1 (20), D2 (25), D3 (25). Coûts : S1 $\to$ (5 ; 3 ; 6), S2 $\to$ (4 ; 7 ; 2). Plan de coût minimal.
+\end{enonce}
+\begin{enonce}[E6 -- Lagrange]
+$\max\ xy$ SCQ $x+2y=20$.
+\end{enonce}
+\begin{enonce}[E7 -- Lagrange géométrique]
+Réservoir cylindrique sans couvercle de volume $V$ : quel rapport entre $h$ et $r$ minimise la surface ? Application : $V=1\,000$.
+\end{enonce}
+\begin{enonce}[E8 -- Inégalité]
+$\min\ (x-4)^2+(y-3)^2$ SCQ $x+y\le5$ (refaire sans regarder l'exemple).
+\end{enonce}
+
+\section*{Solutions}
+\begin{enumerate}[label=\textbf{E\arabic*}]
+\item $T=12$ ; chemin critique A--C--E--G ; marges B, D, F : 1. (Fictive : D attend A et B, C seulement A.)
+\item Chemins A--C (10) et B--D (8). A $-1$ (40) : 9 j ; A $-1$ (40) : 8 j, les deux chemins sont critiques ; ensuite C+B ou C+D coûtent au moins 90 $\ge50$ : stop. Optimum 8 j, Direct $+80$, Indirect $-100$, bilan $-20$.
+\item Sommets $(0;0)$, $(5;0)\to10$, $(4;2)\to14$, $\mathbf{(3;3)\to15}$, $(0;4)\to12$ : optimum $(3;3)$, $z=15$.
+\item Dual : $\min\ 8y_1+9y_2$ SCQ $y_1+2y_2\ge4$, $2y_1+y_2\ge6$, $y_1+3y_2\ge5$ ; optimum $(13/5;4/5)$, $w=28$. La 1\textsuperscript{re} contrainte duale n'est pas saturée ($4{,}2>4$) : $x_1=0$ ; $2x_2+x_3=8$ et $x_2+3x_3=9$ donnent $x_2=3$, $x_3=2$, $z=28$.
+\item S1 $\to$ D1 : 15, S1 $\to$ D2 : 25, S2 $\to$ D1 : 5, S2 $\to$ D3 : 25 ; coût 220.
+\item $\mathcal L=xy+\lambda(x+2y-20)$ : $y+\lambda=0$ et $x+2\lambda=0$, donc $x=2y$ ; $4y=20$ : $x=10$, $y=5$, $\max=50$ ($\lambda=-5$).
+\item $S=\pi r^2+2\pi rh$, $V=\pi r^2h$ : Lagrange donne $h=r$ ; pour $V=1\,000$, $r=h=(1\,000/\pi)^{1/3}\approx6{,}83$.
+\item $(3;2)$, $f=2$.
+\end{enumerate}
+
+% =====================================================================
+\chapter{Avant l'examen}
+\section*{Check-list de copie}
+\begin{multicols}{2}
+\begin{itemize}
+\item Variables définies avec leur unité ; max ou min écrit.
+\item Chaque contrainte justifiée en une phrase ; bornes, intégralité.
+\item PL : tableau des sommets avec $z$ ; contraintes saturées.
+\item Solution vérifiée dans toutes les contraintes.
+\item Dual : $z^*=w^*$, écarts complémentaires.
+\item Lagrange : $\lambda$ calculé, nature justifiée, interprétation.
+\item PERT : jalons $X|Y$, tâches fictives, chemin critique surligné, Gantt.
+\item PERT-COST : candidates et $b_i$ à chaque boucle, bilan à chaque étape, arrêt justifié ($b\ge C$), courbe.
+\item Phrase de conclusion chiffrée avec unités.
+\end{itemize}
+\end{multicols}
+\section*{Plan de révision jusqu'au test (mardi 15/12)}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+Jeudi 10/12 & PERT : exemple du cours, exercices 1 à 4, prépa 13 tâches ; les 5 cas de tâches fictives ; E1.\\
+Vendredi 11/12 & PERT-COST : exemple du cours, COST90, exercices 2 et 3, annexe 1, prépa 2022 ; E2.\\
+Samedi 12/12 & PL : IOCB, méthode graphique, simplexe, dualité (PL8, PL11, PL à 3 variables), transport, PLNE ; E3 à E5 ; PERT écrit en PL.\\
+Dimanche 13/12 & Lagrange : PL12 à PL19, réseau électrique, poutre, profit agricole, profit de production, $\max x+y$ ; E6 à E8.\\
+Lundi 14/12 & Feuilles de prépa 2022 et 2024 en conditions d'examen (chronométré, sans corrigé), puis correction avec le document 2.\\ \bottomrule
+\end{tabularx}
+\end{center}
+Règle : refaire chaque exercice sur feuille blanche \emph{avant} d'ouvrir le corrigé.
+
+\end{document}

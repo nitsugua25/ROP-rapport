@@ -1,0 +1,5 @@
+\begin{tikzpicture}\begin{axis}[width=0.62\linewidth,height=5.2cm,xlabel={Durée $T_{cc}$},ylabel={Total (direct ajouté + indirect)},xtick={6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},grid=major,grid style={black!10},tick label style={font=\scriptsize},label style={font=\small},yticklabel style={/pgf/number format/fixed,/pgf/number format/use comma,/pgf/number format/1000 sep={\,}}]
+\addplot[mark=*,thick,color=black!70] coordinates {(20,18000) (19,17500) (18,17000) (17,16700) (16,16600) (15,16500) (14,16600) (13,16700) (12,17000) (11,17300) (10,17600) (9,17900) (8,18200) (7,18500) (6,18800)};
+\addplot[only marks,mark=*,mark size=3.2pt,color=crit] coordinates {(15,16500)};
+\node[anchor=south west,font=\scriptsize,text=crit] at (axis cs:15,16500) {optimum};
+\end{axis}\end{tikzpicture}

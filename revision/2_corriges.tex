@@ -1,0 +1,344 @@
+% Document 2 : corrigés rédigés comme le prof les attend
+% Compilation : latexmk -xelatex 2_corriges.tex   (après python outils/gen.py et python outils/extrait_rapport.py)
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{ro-revision}
+\graphicspath{{../}}
+\hypersetup{pdftitle={RO - Exercices du cours (corrigés)}}
+% macro des figures GeoGebra du rapport (chapitres PL1-PL19 repris du rapport)
+\newcommand{\ggb}[3]{\begin{figure}[H]\centering
+  \includegraphics[width=0.85\dimexpr#3\textwidth\relax]{figures/geogebra/#1.png}
+  \caption{#2}\label{fig:#1}\end{figure}}
+
+\newcommand{\pertcorrige}[2]{% #1 = clé, #2 = graphe AOA en paysage (1) ou non (0)
+  \paragraph{Étape 1 -- Matrice des antériorités et niveaux}
+  Pour chaque tâche (ligne), on met une croix dans la colonne de chaque tâche qui doit être terminée avant elle. Niveau 0 : tâches sans antécédent ; on les raye, et les tâches qui n'ont plus d'antécédent forment le niveau suivant.
+  \begin{center}\gen{#1_matrice}\end{center}
+  Niveaux : \gen{#1_niveaux}.
+  \paragraph{Étape 2 -- Réseau des tâches (AON)}
+  \graphe{#1_aon}
+  \paragraph{Étape 3 -- Graphe de PERT (AOA)} \gen{#1_params}
+  \ifnum#2=0 \graphe{#1_aoa}\legendeaoa\fi
+  \ifnum#2=1 Le graphe est donné en page paysage ci-après.\fi
+  \par\smallskip\textbf{Jalonnement au plus tôt} (de gauche à droite, $X_j=\max\{X_i+t_{ij}\}$ sur les arcs entrants) :
+  \gen{#1_calcx}
+  \textbf{Jalonnement au plus tard} (de droite à gauche, $Y_i=\min\{Y_j-t_{ij}\}$ sur les arcs sortants) :
+  \gen{#1_calcy}
+  \textbf{Tableau récapitulatif} ($S=LS-ES=LF-EF$) :
+  \begin{center}\gen{#1_dates}\end{center}
+  \paragraph{Étape 4 -- Chemin critique et diagramme de GANTT} \gen{#1_crit}
+  \begin{center}\gen{#1_gantt}\end{center}
+  {\small Gantt au plus tôt : barres rouges = tâches critiques (slack nul) ; pointillés = marge jusqu'à la fin au plus tard.}
+  \ifnum#2=1
+    \begin{landscape}\begin{center}\adjustbox{max width=\linewidth}{\input{gen/#1_aoa}}\end{center}\legendeaoa\end{landscape}
+  \fi}
+
+\newcommand{\costcorrige}[2]{% #1 = clé, #2 = paysage pour les graphes
+  \paragraph{Données et coûts marginaux} $b_i=\dfrac{C_A-C_N}{t_N-t_A}$ (surcoût d'une unité de temps gagnée).
+  \begin{center}\gen{#1_donnees}\end{center}
+  \paragraph{Graphe PERT en durées normales}
+  \ifnum#2=0 \graphe{#1_aoa0}\fi
+  \ifnum#2=1 Les graphes en durées normales et optimales sont en page paysage à la fin de la section.\fi
+  \paragraph{Algorithme CPM, boucle par boucle} À chaque boucle : mise à jour des tâches critiques candidates (on écarte les tâches déjà à leur durée accélérée), réduction de la combinaison la moins chère qui raccourcit \emph{tous} les chemins critiques, puis bilan. On s'arrête quand ce coût atteint ou dépasse $C$. Les lignes grisées vont au-delà de l'optimum (courbe du prof).
+  \begin{center}\gen{#1_boucles}\end{center}
+  \paragraph{PERT-COST optimal} Durées retenues : \gen{#1_durees}.
+  \ifnum#2=0 \graphe{#1_aoaopt}\fi
+  \paragraph{Bilan économique} \gen{#1_bilan}
+  \begin{center}\gen{#1_courbe}\end{center}
+  \ifnum#2=1 \begin{landscape}\textbf{Durées normales}\begin{center}\adjustbox{max width=\linewidth}{\input{gen/#1_aoa0}}\end{center}
+    \textbf{PERT-COST optimal}\begin{center}\adjustbox{max width=\linewidth}{\input{gen/#1_aoaopt}}\end{center}\legendeaoa\end{landscape}\fi}
+
+\begin{document}
+\pagetitre{Exercices du cours\\[0.2em]\large Corrigés rédigés comme le prof les attend}{%
+Même numérotation que le document 1 (énoncés).\\
+PERT : les 4 étapes du cours (matrice, AON, AOA avec jalons $X|Y$, Gantt).\\
+PERT-COST : boucles du CPM avec bilan à chaque étape et courbe coût--durée (format COST90).\\
+PL et PNL : inconnues, objectif, contraintes, bornes, résolution à la main, conclusion chiffrée.\\[0.8em]
+Toutes les valeurs ont été vérifiées : MATLAB (\texttt{linprog}, \texttt{intlinprog}, \texttt{fmincon})\\
+et, pour le PERT-COST, comparaison de l'algorithme CPM avec l'optimum exact.}
+
+\tableofcontents
+
+% =====================================================================
+\chapter{Corrigés -- PERT}
+
+\begin{prof}
+Les 4 étapes, dans l'ordre : (1) matrice des antériorités et niveaux, (2) réseau AON, (3) graphe AOA avec les jalons notés $N$ / $X$ / $Y$ et les tâches fictives en pointillés, (4) chemin critique et Gantt. Toujours écrire le calcul des $X$ (max) et des $Y$ (min), et le tableau ES, EF, LS, LF, S.
+\end{prof}
+
+\section{Exemple du cours : ACEGI 25}
+\pertcorrige{acegi}{0}
+\res{Le projet dure au minimum \textbf{25 unités de temps} ; chemin critique \textbf{A--C--E--G--I}. Marges : B, D et F 4 ; H 2.}
+
+\section{Exercice 1}
+\pertcorrige{exo1}{0}
+\res{Durée minimale \textbf{23} ; chemin critique \textbf{A--D}. Marges : B, C et G 3 ; F 4 ; E 13.}
+
+\section{Exercice 2}
+\pertcorrige{exo2}{0}
+\res{Durée minimale \textbf{32} ; chemin critique \textbf{H--I--D--E--G}.}
+
+\section{Exercice 3 : rénovation du chauffage}
+\pertcorrige{exo3}{1}
+\res{Durée minimale \textbf{41} ; chemin critique \textbf{A--B--I--J--M--N--P--O--Q}. Il faut 3 tâches fictives ($n=18$, $n_f=3$, $k=21$, $m=15$).}
+
+\section{Exercice 4 : scooter}
+\textit{Hypothèse de lecture de l'arbre : C après B, E et H ; E après A ; D après C ; F après B ; G après D et F.}
+\pertcorrige{exo4}{0}
+\res{Durée minimale \textbf{7} ; deux chemins critiques : \textbf{A--E--C--D--G} et \textbf{H--C--D--G}. B a 2 de marge, F en a 3.}
+
+\section{Préparation : PERT classique à 13 tâches}
+\pertcorrige{prep13}{1}
+\res{Durée minimale \textbf{32} ; chemin critique \textbf{B--A--J--D--I--M--K--F--C}. Marges : E 3 ; H et L 2 ; G 7.}
+
+\section{Tâches fictives : les 5 cas types}
+Une tâche fictive (durée nulle, en pointillés) est nécessaire quand deux tâches partagent une partie seulement de leurs antécédents, ou pour éviter deux arcs entre les deux mêmes étapes.
+\begin{center}\adjustbox{max width=\linewidth}{%
+\begin{tikzpicture}[x=1.25cm,y=1cm,nd/.style={circle,draw=encre,thick,minimum size=6mm,inner sep=0,font=\scriptsize\sffamily}]
+\begin{scope}
+\node[font=\small\bfseries] at (1,1.4) {Cas 1};
+\node[nd] (a) at (0,0) {1}; \node[nd] (b) at (1,0.7) {2}; \node[nd] (c) at (1,-0.7) {3}; \node[nd] (d) at (2,0) {4};
+\draw[arc] (a)--node[lab]{A}(b); \draw[arc] (a)--node[lab]{B}(c); \draw[fict] (b)--(c); \draw[arc] (c)--node[lab]{C}(d);
+\end{scope}
+\begin{scope}[xshift=3.3cm]
+\node[font=\small\bfseries] at (1,1.4) {Cas 2};
+\node[nd] (a) at (0,0) {1}; \node[nd] (b) at (0.9,0) {2}; \node[nd] (c) at (1.8,0.7) {3}; \node[nd] (d) at (2.4,-0.4) {4};
+\draw[arc] (a)--node[lab]{A}(b); \draw[arc] (b)--node[lab]{C}(c); \draw[arc] (b)--node[lab]{D}(d); \draw[fict] (c)--(d);
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\node[font=\small\bfseries] at (1,1.4) {Cas 3};
+\node[nd] (a) at (0,0) {1}; \node[nd] (b) at (1,0.7) {2}; \node[nd] (c) at (1,-0.7) {3}; \node[nd] (d) at (2,0) {4};
+\draw[arc] (a)--node[lab]{A}(b); \draw[arc] (a)--node[lab]{B}(c); \draw[fict] (c)--(b); \draw[arc] (b)--node[lab]{C}(d); \draw[arc] (c)--node[lab]{D}(d);
+\end{scope}
+\begin{scope}[xshift=10.3cm]
+\node[font=\small\bfseries] at (1,1.4) {Cas 4};
+\node[nd] (a) at (0,0) {1}; \node[nd] (b) at (1,0.9) {2}; \node[nd] (c) at (1,0) {3}; \node[nd] (e) at (1,-0.9) {4}; \node[nd] (d) at (2,0) {5};
+\draw[arc] (a)--node[lab]{A}(b); \draw[arc] (a)--node[lab]{C}(c); \draw[arc] (a)--node[lab]{D}(e); \draw[fict] (c)--(b); \draw[fict] (c)--(e);
+\draw[arc] (b)--node[lab]{B}(d); \draw[arc] (e)--node[lab]{E}(d);
+\end{scope}
+\begin{scope}[xshift=13.9cm]
+\node[font=\small\bfseries] at (1,1.4) {Cas 5};
+\node[nd] (a) at (0,0) {1}; \node[nd] (b) at (0.8,0) {2}; \node[nd] (c) at (1.6,0.7) {3}; \node[nd] (e) at (1.6,-0.7) {4}; \node[nd] (d) at (2.4,0) {5};
+\draw[arc] (a)--node[lab]{A}(b); \draw[arc] (b)--node[lab]{B}(c); \draw[arc] (b)--node[lab]{D}(e); \draw[fict] (e)--(c); \draw[arc] (c)--node[lab]{C}(d);
+\end{scope}
+\end{tikzpicture}}
+\end{center}
+{\small Cas 1 : A et B finissent au même jalon (sinon deux arcs 1$\to$2). Cas 2 : C et D finissent au jalon final (même raison). Cas 3 : C attend A et B, mais D n'attend que B. Cas 4 : C est commun à B et à E, mais A ne concerne que B et D que E. Cas 5 : C attend B et D, qui partent tous deux du jalon 2.}
+
+% =====================================================================
+\chapter{Corrigés -- PERT-COST (méthode CPM)}
+
+\begin{prof}
+Format du corrigé COST90 : graphe à chaque boucle, liste des tâches candidates avec leur $b_i$, choix justifié, puis \emph{bilan à chaque étape} (Direct = surcoûts cumulés, Indirect $=C\times T_{cc}$, Total) et courbe coût--durée qui montre l'optimum. Règle d'arrêt : on n'accélère plus quand le coût de la réduction est supérieur ou égal à $C$, ou quand un chemin critique n'a plus de tâche réductible.
+\end{prof}
+
+\section{Exemple du polycopié : ACEGI 25 ($C=1{,}5$)}
+\costcorrige{cacegi}{0}
+\begin{remark}
+C'est le déroulement du polycopié : passe 1, A $-2$ ; passe 2, G $-2$ seulement, car H devient critique (son slack était de 2) ; passe 3, G+H coûterait $1{,}2+0{,}6=1{,}8>1{,}5$, donc on réduit E ($1{,}3$). I n'est jamais intéressante ($1{,}6>1{,}5$). La « mauvaise méthode » (tout accélérer) gagne 9 unités de temps mais coûte $+5{,}3$ au bilan.
+\end{remark}
+
+\section{Exemple vu au cours (06/10, $C=900$ €/jour)}
+\costcorrige{classe}{0}
+\begin{remark}
+\textbf{Mauvaise méthode} (tout en durée accélérée) : 6 jours, coûts directs $+1\,600+800+1\,600+1\,200+8\,400=+13\,600$ €, frais indirects $-14\times900=-12\,600$ €, bilan \textbf{$+1\,000$ €} : plus rapide mais plus cher. Le CPM gagne 5 jours \emph{et} 1\,500 €. À la boucle 3, B devient critique : on compare B+C ($1\,000>900$) et B+D ($600<900$), on réduit B et D.
+\end{remark}
+
+\section{Exercice 1 ($C=90$, coûts par paliers) -- corrigé COST90}
+\costcorrige{cexo1}{0}
+\begin{remark}
+Avec des coûts par paliers, le $b_i$ d'une tâche change après chaque jour gagné : B coûte 35 le premier jour puis 80, D coûte 45 puis 110. Résultat du prof : \textbf{optimum en 8 jours et 840}, soit $-2$ jours et $-60$ par rapport au planning normal (900).
+\end{remark}
+
+\section{Exercice 2 ($C=100$)}
+\costcorrige{cexo2}{0}
+\begin{remark}
+B et E ne sont pas compressibles ($t_N=t_A$). À 15 jours, deux chemins sont critiques (A--C--E--G et A--B--D--E--G) : réduire G (commune aux deux) coûte 40, moins que C+D (50). À 13 jours, le chemin A--B--D--E--G n'a plus aucune tâche réductible : on s'arrête.
+\end{remark}
+
+\section{Exercice 3 ($C=70$)}
+\costcorrige{cexo3}{1}
+\begin{remark}
+À 40 jours, trois chemins sont critiques ; B est commune aux trois et coûte 50 : on la réduit de 2 jours. À 38 jours, C (commune, 80) et toutes les combinaisons (par exemple L+D $=90$) coûtent plus que 70 : c'est l'optimum.
+\end{remark}
+
+\section{Préparation 2022 : projet de 13 tâches ($C=100$)}
+\costcorrige{cprep13}{1}
+\begin{remark}
+Après deux jours gagnés sur I, trois chemins sont critiques (par I, par L et par H). D est commune aux deux premiers : D+H coûte $60+10=70$. Quand D est à sa durée accélérée, il faut H+I+L ($10+50+30=90<100$). À 27 jours, le chemin par D--I n'a plus de tâche réductible : stop.
+\end{remark}
+
+\section{Préparation (annexe 1) : frais généraux de 65}
+\costcorrige{annexe}{0}
+
+% =====================================================================
+\chapter{Corrigé -- Le PERT écrit en programmation linéaire}
+
+\paragraph{Graphe et paramètres} A : 1$\to$2, B : 2$\to$4, C : 2$\to$3, D : 3$\to$4. Donc $n=4$ tâches réelles, $n_f=0$, $k=4$ arcs, $m=4$ étapes.
+
+\paragraph{PL1 -- Jalonnement au plus tôt (modélisation IOCB)}
+\begin{itemize}
+\item \textbf{I}nconnues : $x_1,\dots,x_4$, dates au plus tôt des étapes [$m$ variables].
+\item \textbf{O}bjectif : $\min\ x_1+x_2+x_3+x_4$.
+\item \textbf{C}ontraintes de type « arc » : pour chaque tâche $i\to j$ de durée $t_{ij}$, $x_j-x_i\ge t_{ij}$, écrite au format MATLAB $x_i-x_j\le-t_{ij}$ [$k$ contraintes].
+\item \textbf{B}ornes : $0\le x_i<\infty$.
+\end{itemize}
+\[
+\underbrace{\begin{pmatrix}1&-1&0&0\\0&1&0&-1\\0&1&-1&0\\0&0&1&-1\end{pmatrix}}_{A\ [k\times m]}
+\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}\le
+\underbrace{\begin{pmatrix}-3\\-7\\-4\\-5\end{pmatrix}}_{b}
+\qquad\begin{array}{l}\text{A}\\\text{B}\\\text{C}\\\text{D}\end{array}
+\]
+\begin{lstlisting}
+f = ones(1,4);  A = [1 -1 0 0; 0 1 0 -1; 0 1 -1 0; 0 0 1 -1];  b = [-3 -7 -4 -5];
+lb = zeros(1,4);  ub = inf(1,4);
+[X, fval] = linprog(f, A, b, [], [], lb, ub)     % X = [0 3 7 12]
+\end{lstlisting}
+\res{$X=(0;3;7;12)$ : le projet dure 12 jours, chemin critique A--C--D.}
+
+\paragraph{PL2 -- Jalonnement au plus tard} Même graphe, donc mêmes $A$, $b$, \texttt{lb}, \texttt{ub}. Seul l'objectif change : on minimise la somme des écarts à la date de fin, $\min\ \sum_{i<m}(y_m-y_i)$, soit \texttt{g = [-1 -1 -1 3]}.
+\res{$Y=(0;3;7;12)$. B ($2\to4$) a une marge de $Y_4-X_2-7=12-3-7=2$.}
+
+\paragraph{PL3 -- PERT-COST}
+\begin{itemize}
+\item Inconnues : les dates $x_1,\dots,x_4$ \emph{et} les durées $t_A,\dots,t_D$, soit $m+n=8$ variables.
+\item Objectif : $\min$ (coûts directs + indirects) $=\sum_i(a_i-b_it_i)+C\,x_m$, soit $\min\ 900\,x_4-800t_A-200t_B-800t_C-400t_D$ (la constante $\sum a_i$ ne change pas l'optimum).
+\item Contraintes : $x_j-x_i-t_{ij}\ge0$, soit $x_i-x_j+t_{ij}\le0$ pour chaque arc.
+\item Bornes : $x_i\ge0$ et $t_A\le t_i\le t_N$.
+\end{itemize}
+\begin{lstlisting}
+f   = [0 0 0 900  -800 -200 -800 -400];
+Ac  = [A eye(4)];  bc = zeros(4,1);           % concatenation [A | I]
+lbc = [0 0 0 0  1 3 2 2];   ubc = [inf inf inf inf  3 7 4 5];
+[Z, hval] = linprog(f, Ac, bc, [], [], lbc, ubc)
+\end{lstlisting}
+\res{Optimum : $t_A=1$, $t_B=6$, $t_C=4$, $t_D=2$, projet en \textbf{7 jours}. Surcoût direct $400+400+600+1\,600=3\,000$ €, économie indirecte $5\times900=4\,500$ €, bilan \textbf{$-1\,500$ €} (même résultat que le CPM).}
+
+% =====================================================================
+\input{gen/rapport_programmation_lineaire}
+
+% =====================================================================
+\chapter{Corrigés -- Exercices de préparation en PL}
+
+\section{« Green » : électricité renouvelable}
+\paragraph{Inconnues} $x_1,x_2,x_3\ge0$ : TWh achetés aux producteurs 1, 2 et 3.
+\paragraph{Objectif} $\max\ z=900x_1+700x_2+500x_3$ [k€].
+\paragraph{Contraintes} marché : $x_1+x_2+x_3=18$ ; renouvelable : $0{,}10x_1+0{,}46x_2+x_3\ge0{,}25\times18=4{,}5$.
+\paragraph{Bornes} $x_1\le25$, $x_2\le6$, $x_3\le4$.
+\paragraph{Réduction à deux variables} Avec $x_1=18-x_2-x_3$ :
+\[z=16\,200-200x_2-400x_3\qquad\SCQ 0{,}36x_2+0{,}9x_3\ge2{,}7,\quad x_2\le6,\quad x_3\le4.\]
+Chaque TWh renouvelable « coûte » $200/0{,}36=556$ k€ avec P2 et $400/0{,}9=444$ k€ avec P3 : on prend P3, et \emph{juste ce qu'il faut} : $0{,}9x_3=2{,}7$, soit $x_3=3$.
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+Sommet $(x_2;x_3)$ & $(0;3)$ & $(6;0{,}6)$ & $(0;4)$ & $(6;4)$\\
+$x_1$ & 15 & 11,4 & 14 & 8\\
+$z$ [k€] & \textbf{15\,000} & 14\,760 & 14\,600 & 13\,400\\ \bottomrule
+\end{tabular}
+\end{center}
+\res{Acheter \textbf{15 TWh à P1 et 3 TWh à P3} (rien chez P2) : marge maximale \textbf{15\,000 k€}. Marché et contrainte renouvelable saturés. Prix dual du renouvelable : 444 k€ par TWh exigé en plus.}
+\begin{piege}
+Prendre $x_3=4$ (tout le stock de P3) respecte les contraintes mais ne donne que 14\,600 k€ : la contrainte est « au moins 25 % », il ne faut pas acheter plus de renouvelable que nécessaire.
+\end{piege}
+
+\section{« Fuel » : transport entre dépôts et stations}
+\paragraph{Inconnues} $x_{ij}\ge0$ : litres livrés du dépôt $i\in\{X,Y\}$ à la station $j\in\{A,B,C\}$ (6 variables).
+\paragraph{Objectif} coût $=\frac1{10}\sum d_{ij}x_{ij}$ : $\min\ \frac1{10}(7x_{XA}+6x_{XB}+3x_{XC}+3x_{YA}+4x_{YB}+2x_{YC})$.
+\paragraph{Contraintes} offres $x_{XA}+x_{XB}+x_{XC}=7\,000$, $x_{YA}+x_{YB}+x_{YC}=4\,000$ ; demandes $x_{XA}+x_{YA}=4\,500$, $x_{XB}+x_{YB}=3\,000$, $x_{XC}+x_{YC}=3\,500$. Le problème est équilibré ($11\,000=11\,000$).
+\paragraph{Réduction à deux variables} Avec $a=x_{XA}$ et $b=x_{XB}$ : $x_{XC}=7\,000-a-b$, $x_{YA}=4\,500-a$, $x_{YB}=3\,000-b$, $x_{YC}=a+b-3\,500$, et
+\[\textstyle\sum d_{ij}x_{ij}=3a+b+39\,500\quad\SCQ 0\le a\le4\,500,\ 0\le b\le3\,000,\ 3\,500\le a+b\le7\,000.\]
+Sommets : $(3\,500;0)\to50\,000$ ; $\mathbf{(500;3\,000)\to44\,000}$ ; $(4\,000;3\,000)\to54\,500$ ; $(4\,500;2\,500)\to56\,000$ ; $(4\,500;0)\to53\,000$.
+\paragraph{Raisonnement direct} Y est plus proche de toutes les stations ; l'économie qu'il apporte vaut $7-3=4$ pour A, $6-4=2$ pour B, $3-2=1$ pour C : ses 4\,000 L vont donc à A.
+\res{Y $\to$ A : 4\,000 L ; X $\to$ A : 500 L, X $\to$ B : 3\,000 L, X $\to$ C : 3\,500 L. Coût minimal $(7\cdot500+6\cdot3\,000+3\cdot3\,500+3\cdot4\,000)/10=\mathbf{4\,400}$ unités.}
+
+\section{PL à trois variables : passer au dual, puis le simplexe}
+\paragraph{Pourquoi le dual} Le primal a 3 variables (pas de graphique), mais seulement 2 contraintes : son dual a donc 2 variables et se résout graphiquement.
+\[\text{Primal : }\max\ 3x_1+5x_2+4x_3\ \SCQ\begin{cases}2x_1+2x_2+x_3\le3&(y_1)\\x_1+2x_2+4x_3\le5&(y_2)\end{cases}\quad x\ge0\]
+\[\text{Dual : }\min\ 3y_1+5y_2\ \SCQ\begin{cases}2y_1+y_2\ge3&(x_1)\\2y_1+2y_2\ge5&(x_2)\\y_1+4y_2\ge4&(x_3)\end{cases}\quad y\ge0\]
+\paragraph{Résolution graphique du dual} Sommets du domaine (non borné vers le haut) : $(0;3)\to15$ ; $(0{,}5;2)\to11{,}5$ ; $\mathbf{(2;0{,}5)\to8{,}5}$ ; $(4;0)\to12$. Le minimum est en $(2;0{,}5)$, intersection de $2y_1+2y_2=5$ et $y_1+4y_2=4$.
+\paragraph{Retour au primal (écarts complémentaires)} $y_1,y_2>0$ : les deux contraintes primales sont saturées. La 1\textsuperscript{re} contrainte duale n'est pas saturée ($2\cdot2+0{,}5=4{,}5>3$) : $x_1=0$. Il reste $2x_2+x_3=3$ et $2x_2+4x_3=5$, d'où $3x_3=2$.
+\res{$x_1=0$, $x_2=7/6$, $x_3=2/3$ ; $z^*=w^*=\mathbf{8{,}5}$. Prix marginaux : $y_1=2$, $y_2=0{,}5$.}
+\paragraph{Même problème par le simplexe} On ajoute les variables d'écart $s_1,s_2$ ; à chaque itération, on fait entrer la variable de coefficient le plus négatif dans la ligne $z$ et sortir celle du plus petit rapport $b_i/a_{ie}>0$.
+\begin{center}\small
+\begin{tabular}{c|ccccc|c}
+\multicolumn{7}{l}{\textit{Tableau 0} -- entre $x_2$ ($-5$), sort $s_1$ (rapports $3/2=1{,}5$ et $5/2=2{,}5$)}\\ \toprule
+Base & $x_1$ & $x_2$ & $x_3$ & $s_1$ & $s_2$ & $b$\\ \midrule
+$s_1$ & 2 & \textbf{2} & 1 & 1 & 0 & 3\\
+$s_2$ & 1 & 2 & 4 & 0 & 1 & 5\\ \midrule
+$z$ & $-3$ & $-5$ & $-4$ & 0 & 0 & 0\\ \bottomrule
+\multicolumn{7}{l}{}\\
+\multicolumn{7}{l}{\textit{Tableau 1} -- entre $x_3$ ($-1{,}5$), sort $s_2$ (rapports $1{,}5/0{,}5=3$ et $2/3$)}\\ \toprule
+$x_2$ & 1 & 1 & 0,5 & 0,5 & 0 & 1,5\\
+$s_2$ & $-1$ & 0 & \textbf{3} & $-1$ & 1 & 2\\ \midrule
+$z$ & 2 & 0 & $-1{,}5$ & 2,5 & 0 & 7,5\\ \bottomrule
+\multicolumn{7}{l}{}\\
+\multicolumn{7}{l}{\textit{Tableau 2} -- plus de coefficient négatif : optimum}\\ \toprule
+$x_2$ & 7/6 & 1 & 0 & 2/3 & $-1/6$ & 7/6\\
+$x_3$ & $-1/3$ & 0 & 1 & $-1/3$ & 1/3 & 2/3\\ \midrule
+$z$ & 1,5 & 0 & 0 & \textbf{2} & \textbf{0,5} & \textbf{8,5}\\ \bottomrule
+\end{tabular}
+\end{center}
+La ligne $z$ finale donne aussi la solution duale sous les variables d'écart : $y_1=2$, $y_2=0{,}5$.
+
+% =====================================================================
+\input{gen/rapport_programmation_non_lineaire}
+
+% =====================================================================
+\chapter{Corrigés -- Exercices de préparation en PNL}
+
+\section{Réseau électrique : répartition des courants}
+\paragraph{Données} Courants demandés au poste : $I_1=P_1/U$ $=4\,000\,000/20\,000$ $=200$ A et $I_2=1\,000\,000/20\,000$ $=50$ A, soit 250 A au total. Résistances : $R_C=1\ \Omega$ (charbon), $R_H=2\ \Omega$ (hydro, ligne deux fois plus longue).
+\paragraph{Inconnues} $I_H$, $I_C\ge0$ : courants hydro$\to$poste et charbon$\to$poste [A].
+\paragraph{Objectif} pertes Joule $\min\ P=2I_H^2+I_C^2$ [W].
+\paragraph{Contrainte} loi des nœuds au poste : $I_H+I_C=250$.
+\paragraph{Lagrange} $\mathcal L=2I_H^2+I_C^2+\lambda(I_H+I_C-250)$.
+\[\frac{\partial\mathcal L}{\partial I_H}=4I_H+\lambda=0,\qquad\frac{\partial\mathcal L}{\partial I_C}=2I_C+\lambda=0\ \Rightarrow\ 4I_H=2I_C\ \Rightarrow\ I_C=2I_H.\]
+Dans la contrainte : $3I_H=250$.
+\res{$I_H=83{,}3$ A (hydro), $I_C=166{,}7$ A (charbon), $I_1=200$ A, $I_2=50$ A. Pertes minimales $2\cdot83{,}3^2+166{,}7^2=\mathbf{41{,}7}$ kW ; $\lambda=-333$ W/A. La ligne la plus résistante porte le moins de courant.}
+\begin{piege}
+Ne pas inverser : $4I_H=2I_C$ donne $I_C=2I_H$, donc c'est le \emph{charbon} (ligne courte, $R=1$) qui fournit 167 A.
+\end{piege}
+
+\section{RDM : poutre la plus résistante}
+\paragraph{Inconnues} $x$ (largeur) et $y$ (hauteur) de la section rectangulaire.
+\paragraph{Objectif} $\max\ f=x\,y^2$ (résistance à une constante près).
+\paragraph{Contrainte} la section est inscrite dans le cercle de rayon $r$ : sa diagonale vaut $2r$, donc $x^2+y^2=4r^2$.
+\paragraph{Lagrange} $\mathcal L=xy^2+\lambda(x^2+y^2-4r^2)$.
+\[y^2+2\lambda x=0,\qquad 2xy+2\lambda y=0\ \Rightarrow\ \lambda=-x\ \Rightarrow\ y^2=2x^2.\]
+Dans la contrainte : $3x^2=4r^2$.
+\res{$x=\dfrac{2r}{\sqrt3}\approx1{,}155\,r$, $y=2r\sqrt{\dfrac23}\approx1{,}633\,r$, soit $\dfrac yx=\sqrt2$. Résistance maximale $\dfrac{16r^3}{3\sqrt3}\approx3{,}08\,r^3$.}
+
+\section{Profit agricole}
+\paragraph{Inconnues} $x$, $y\ge0$ : acres plantés en céréale 1 et 2. \paragraph{Objectif} $\max\ P=600x+800y-x^2-2y^2-2xy$ [\$].
+\paragraph{Contrainte} toute la terre : $x+y=500$.
+\paragraph{Lagrange} $\mathcal L=P+\lambda(x+y-500)$ :
+\[600-2x-2y+\lambda=0,\qquad800-4y-2x+\lambda=0\ \Rightarrow\ 200-2y=0\ \Rightarrow\ y=100,\ x=400,\ \lambda=400.\]
+On obtient $P=60\,000$ \$. Mais $\lambda>0$ signifie que la contrainte \emph{coûte} : chaque acre planté en plus fait perdre de l'argent. Sans contrainte ($\nabla P=0$) : $600-2x-2y=0$ et $800-4y-2x=0$ donnent $(200;100)$ et $P=100\,000$ \$. Ce point respecte $x+y\le500$ et $P$ est concave (hessienne $\begin{psmallmatrix}-2&-2\\-2&-4\end{psmallmatrix}$, déterminant $4>0$, trace $<0$) : c'est le maximum global.
+\res{Si la terre doit être entièrement plantée : $x=400$, $y=100$, profit \textbf{60\,000 \$}. Si l'on peut laisser des terres en friche ($x+y\le500$) : planter \textbf{200 acres de céréale 1 et 100 de céréale 2}, profit maximal \textbf{100\,000 \$}.}
+
+\section{Profit de production}
+\paragraph{Objectif} profit $=$ recettes $-$ coût $=x+3y-(5x^2+5y^2-2xy-2x-1000)=3x+3y-5x^2-5y^2+2xy+1000$.
+\paragraph{Contrainte} plein régime : $x+y=20$.
+\paragraph{Lagrange}
+\[3-10x+2y+\lambda=0,\qquad 3-10y+2x+\lambda=0\ \Rightarrow\ -12x+12y=0\ \Rightarrow\ x=y=10,\ \lambda=77.\]
+Vérification : avec $y=20-x$, le profit vaut $-12x^2+240x-940$, parabole de sommet $x=10$ : c'est bien un maximum.
+\res{Produire \textbf{10 articles $x$ et 10 articles $y$} par jour ; profit maximal \textbf{260 €} (avec le coût tel qu'il est écrit dans l'énoncé).}
+
+\section{$\max\ x+y$ sur un cercle}
+La contrainte s'écrit $(x-1)^2+(y-1)^2=1$ : cercle de centre $(1;1)$ et de rayon 1, tangent aux deux axes.
+\[\mathcal L=x+y+\lambda(x^2+y^2-2x-2y+1):\quad 1+\lambda(2x-2)=0,\quad 1+\lambda(2y-2)=0\ \Rightarrow\ x=y.\]
+Dans la contrainte : $2(x-1)^2=1$, donc $x-1=\pm\frac1{\sqrt2}$. Le maximum correspond au signe $+$.
+\res{$x=y=1+\frac{\sqrt2}2\approx1{,}707$, $\max(x+y)=2+\sqrt2\approx3{,}414$, $\lambda=-\frac{1}{\sqrt2}$. (L'autre point, $x=y=1-\frac{\sqrt2}2$, donne le minimum $2-\sqrt2$.)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=7cm,axis lines=middle,xmin=-0.2,xmax=3.6,ymin=-0.2,ymax=3.6,xlabel=$x$,ylabel=$y$,
+  tick label style={font=\scriptsize},axis equal image]
+\addplot[domain=0:360,samples=120,thick,encre] ({1+cos(x)},{1+sin(x)});
+\addplot[domain=-0.2:3.6,dashed,black!50] {3.4142-x};
+\addplot[domain=-0.2:3.6,dashed,black!30] {2-x};
+\addplot[only marks,mark=*,crit] coordinates {(1.7071,1.7071)};
+\node[font=\scriptsize,text=crit,anchor=south west] at (axis cs:1.75,1.75) {$(1{,}71;1{,}71)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small Interprétation graphique (figure tracée avec pgfplots) : les droites $x+y=k$ glissent vers le haut ; la dernière qui touche le cercle lui est tangente en $(1{,}71;1{,}71)$, où le gradient de l'objectif $(1;1)$ est colinéaire au rayon du cercle.}
+
+\end{document}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1.90cm,y=1.25cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{1.4,0}{2}{15}{15}
+\jalon{n3}{2.6,1.2}{3}{17}{20}
+\jalon{n4}{2.8,-0.9}{4}{17}{20}
+\jalon{n5}{4.2,0}{5}{23}{23}
+\draw[arc,crit] (n1) -- node[lab]{A\,15} (n2);
+\draw[arc] (n1) to[bend left=25] node[lab]{E\,7} (n3);
+\draw[arc] (n2) -- node[lab]{C\,2} (n3);
+\draw[arc] (n2) -- node[lab]{F\,1} (n4);
+\draw[fict] (n3) --  (n4);
+\draw[arc,crit] (n2) -- node[lab]{D\,8} (n5);
+\draw[arc] (n3) -- node[lab]{G\,3} (n5);
+\draw[arc] (n4) -- node[lab]{B\,3} (n5);
+\end{tikzpicture}

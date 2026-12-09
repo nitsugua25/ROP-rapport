@@ -1,0 +1,9 @@
+{\small\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} r r r@{}}
+\toprule
+$T_{cc}$ & Chemins critiques & Candidates $[\,b_i\,]$ & Réduction & Direct & Indirect & Total \\ \midrule
+8 & AC & [ A(30) C(50) ] & A $-1$ : $+30$ & 0 & 60$\times$8$=$480 & 480\\
+7 & AC, BD & [ A(30) B(25) C(50) D(20) ] & A+D $-1$ : $+50$ & 30 & 60$\times$7$=$420 & 450\\
+6 & AC, BD & [ B(25) C(50) D(20) ] & C+D $-1$ : $+70$ $\ge 60$ \textbf{STOP} & 80 & 60$\times$6$=$360 & \textbf{\textcolor{crit}{440}}\\
+\rowcolor{black!5}5 & AC, BD & [ B(25) ] & aucune possible & 150 & 60$\times$5$=$300 & 450\\
+\bottomrule
+\end{tabularx}}

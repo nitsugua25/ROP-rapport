@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1.90cm,y=1.25cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{1.4,0.9}{2}{4}{4}
+\jalon{n3}{1.4,-0.9}{3}{3}{3}
+\jalon{n4}{2.8,0}{4}{8}{8}
+\draw[arc,crit] (n1) -- node[lab]{A\,4} (n2);
+\draw[arc,crit] (n2) -- node[lab]{C\,4} (n4);
+\draw[arc,crit] (n1) -- node[lab]{B\,3} (n3);
+\draw[arc,crit] (n3) -- node[lab]{D\,5} (n4);
+\end{tikzpicture}

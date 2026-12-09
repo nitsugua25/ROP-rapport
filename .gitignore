@@ -44,3 +44,7 @@ Desktop.ini
 # Site GitHub Pages : le PDF du rapport est publie
 !docs/*.pdf
 *-SAVE-ERROR
+
+# Documents de revision : les PDF sont publies a cote des sources
+!revision/*.pdf
+__pycache__/

@@ -1,0 +1,10 @@
+{\small\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} r r r@{}}
+\toprule
+$T_{cc}$ & Chemins critiques & Candidates $[\,b_i\,]$ & Réduction & Direct & Indirect & Total \\ \midrule
+11 & BDG & [ B(60) D(40) G(70) ] & D $-1$ : $+40$ & 0 & 65$\times$11$=$715 & 715\\
+10 & BDG, BF & [ B(60) F(30) G(70) ] & B $-1$ : $+60$ & 40 & 65$\times$10$=$650 & 690\\
+9 & BDG, BF, CH & [ B(60) C(25) F(30) G(70) H(20) ] & B+H $-1$ : $+80$ $\ge 65$ \textbf{STOP} & 100 & 65$\times$9$=$585 & \textbf{\textcolor{crit}{685}}\\
+\rowcolor{black!5}8 & BDG, BF, CH & [ C(25) F(30) G(70) ] & C+F+G $-1$ : $+125$ & 180 & 65$\times$8$=$520 & 700\\
+\rowcolor{black!5}7 & BDG, BF, CH & [ -- ] & aucune possible & 305 & 65$\times$7$=$455 & 760\\
+\bottomrule
+\end{tabularx}}

@@ -1,0 +1,491 @@
+% Document 1 : énoncés des exercices du cours de recherche opérationnelle
+% Compilation : latexmk -xelatex 1_enonces.tex
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{ro-revision}
+\hypersetup{pdftitle={RO - Exercices du cours (énoncés)}}
+
+\begin{document}
+\pagetitre{Exercices du cours\\[0.2em]\large Énoncés}{%
+Tous les exercices vus au cours et aux TD, dans l'ordre du cours :\\
+PERT, PERT-COST, PERT écrit en programmation linéaire,\\
+programmation linéaire et non linéaire, exercices de préparation 2022 et 2024.\\[0.8em]
+Les corrigés rédigés « comme le prof » sont dans le document 2,\\
+les méthodes générales avec un exemple par méthode dans le document 3.}
+
+\tableofcontents
+
+% =====================================================================
+\chapter{Planification de projet : PERT}
+
+\begin{prof}
+Pour chaque cas, déterminer la planification optimale : matrice des antériorités, niveaux de priorité, réseau des tâches (AON), graphe de PERT (AOA), jalonnements au plus tôt et au plus tard, slack, diagramme de GANTT et chemin critique.
+\end{prof}
+
+\section{Exemple du cours (22/09)}
+\begin{enonce}[Projet de 9 tâches]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+Tâche & A & B & C & D & E & F & G & H & I\\
+Durée & 3 & 4 & 2 & 6 & 5 & 3 & 7 & 5 & 8\\
+Antériorités & -- & A & A & B, C & C & C & E & E, F & D, G, H\\
+\bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Exercice 1}
+\begin{enonce}[Partie 1 -- Exercice 1]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+Tâche & A & B & C & D & E & F & G\\
+Durée & 15 & 3 & 2 & 8 & 7 & 1 & 3\\
+Antériorités & -- & A, C, E, F & A & A & -- & A & A, C, E\\
+\bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Exercice 2}
+\begin{enonce}[Partie 1 -- Exercice 2]
+\centering
+\begin{tabular}{lcccccccccccc}
+\toprule
+Tâche & A & B & C & D & E & F & G & H & I & J & K & L\\
+Durée & 3 & 1 & 5 & 6 & 4 & 2 & 9 & 5 & 8 & 2 & 3 & 7\\
+Antériorités & -- & A & A & C, I & B, D & C, I & E, F & -- & H & H & I & J, K\\
+\bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Exercice 3 : rénovation d'un chauffage}
+\begin{enonce}[Partie 1 -- Exercice 3]
+\small
+\begin{tabularx}{\linewidth}{@{}c c X c@{}}
+\toprule
+Tâche & Durée & Description & Antériorités\\ \midrule
+A & 5 & Étude générale : puissance générateur, capacité citerne, calcul conduits air chaud & --\\
+B & 4 & Étude de l'exécution des conduits d'air chaud & A\\
+C & 3 & Étude de la citerne et de son ancrage & A\\
+D & 3 & Étude du renforcement de la charpente & A\\
+E & 15 & Commande et approvisionnement du générateur & A\\
+F & 8 & Exécution de la citerne métallique & C\\
+G & 7 & Exécution de la fosse et du massif d'ancrage & C\\
+H & 10 & Commande et approvisionnement de l'appareillage électrique & A\\
+I & 12 & Renforcement de la charpente, exécution et mise en place des conduits & B, D\\
+J & 3 & Mise en place du générateur et raccordement aux conduits & E, I\\
+K & 4 & Mise en place de la citerne, fermeture de la fosse & F, G\\
+L & 4 & Terrassement pour tranchée de canalisation et maçonnerie des regards & A\\
+M & 4 & Mise en place de la tuyauterie, raccordements au générateur et à la citerne & L, J, K\\
+N & 3 & Mise en place de l'appareillage électrique & M, H\\
+O & 4 & Peinture et signalisation & P\\
+P & 4 & Réglages et essais & N\\
+Q & 2 & Réception des travaux & O, R\\
+R & 6 & Enlèvement de l'ancien dispositif de chauffage et réfection de la toiture & I\\
+\bottomrule
+\end{tabularx}
+\end{enonce}
+
+\section{Exercice 4 : fabrication d'un scooter}
+\begin{enonce}[Partie 1 -- Exercice 4]
+L'énoncé donne l'arbre de fabrication ci-dessous : une tâche ne peut commencer que lorsque les tâches situées sous elle sont terminées.
+\begin{center}
+\begin{tikzpicture}[box/.style={draw,minimum width=3.6cm,minimum height=8mm,align=center,font=\small},x=1.3cm,y=1.05cm]
+\node[box] (G) at (4,4.2) {G -- Essai du scooter (1)};
+\node[box] (F) at (0.5,2.8) {F -- Vérification\\du fonctionnement (2)};
+\node[box] (D) at (7.5,2.8) {D -- Pose pare-brise, guidon,\\manettes, siège, courroie (2)};
+\node[box] (C) at (7.5,1.3) {C -- Montage du châssis,\\du moteur et de la cabine (1)};
+\node[box] (E) at (4,0) {E -- Perçage et soudage\\des éléments du châssis (1)};
+\node[box] (B) at (0.5,-1.4) {B -- Assemblage\\mécanique du moteur (1)};
+\node[box] (A) at (4,-1.4) {A -- Découpage des\\éléments du châssis (2)};
+\node[box] (H) at (7.5,-1.4) {H -- Préparation de la\\cabine et des accessoires (3)};
+\draw (G.south) -- ++(0,-0.35) -| (F.north); \draw (G.south) ++(0,-0.35) -| (D.north);
+\draw (D) -- (C); \draw (F.south) -- (B.north);
+\draw (C.south) -- ++(0,-0.35) coordinate (c1) -- (c1 -| B.north); \draw (E.north) -- (E.north |- c1);
+\draw (c1) -- (H.north); \draw (A) -- (E);
+\end{tikzpicture}
+\end{center}
+{\small Durées entre parenthèses. Lecture retenue : C après B, E et H ; E après A ; D après C ; F après B ; G après D et F.}
+\end{enonce}
+
+\section{Préparation (annexe 1 et prépa 2022) : PERT classique}
+\begin{enonce}[Projet de 13 tâches]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Tâche & A & B & C & D & E & F & G & H & I & J & K & L & M\\
+Durée & 2 & 6 & 2 & 8 & 3 & 2 & 5 & 10 & 4 & 5 & 1 & 2 & 2\\
+Antér. & B, E & -- & F & J & -- & K & J & J & D & A & M & D & L, I, H, G\\
+\bottomrule
+\end{tabular}
+
+\raggedright Déterminer le graphe de PERT et vérifier avec les outils d'optimisation de MATLAB.
+\end{enonce}
+
+\section{Tâches fictives : les 5 cas types (correction du 29/09)}
+\begin{enonce}[Dessiner le graphe AOA de chaque cas]
+\begin{multicols}{5}\centering
+\textbf{Cas 1}\\ A : --\\ B : --\\ C : A, B
+\columnbreak
+
+\textbf{Cas 2}\\ A : --\\ C : A\\ D : A
+\columnbreak
+
+\textbf{Cas 3}\\ A : --\\ B : --\\ C : A, B\\ D : B
+\columnbreak
+
+\textbf{Cas 4}\\ A : --\\ B : A, C\\ C : --\\ D : --\\ E : C, D
+\columnbreak
+
+\textbf{Cas 5}\\ A : --\\ B : A\\ C : B, D\\ D : A
+\end{multicols}
+\end{enonce}
+
+% =====================================================================
+\chapter{PERT-COST : optimisation temps et coût}
+
+\begin{prof}
+Déterminer la planification optimale en tenant compte de l'aspect rentabilité : méthode CPM, graphe PERT-COST optimal, bilan économique. Le coût marginal direct $b_i$ est le surcoût d'une unité de temps gagnée sur la tâche $i$ ; le coût marginal indirect $C$ est le coût des frais généraux par unité de temps de projet.
+\end{prof}
+
+\section{Exemple du polycopié : ACEGI 25}
+\begin{enonce}[Même projet que l'exemple du cours de PERT, coût indirect $C=1{,}5$ k\$/jour]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+Tâche & A & B & C & D & E & F & G & H & I\\
+Durée normale & 3 & 4 & 2 & 6 & 5 & 3 & 7 & 5 & 8\\
+Durée accélérée & 1 & 3 & 2 & 4 & 4 & 2 & 4 & 4 & 5\\
+$b_i$ [k\$/jour] & 1 & 2 & -- & 1,5 & 1,3 & 1,5 & 1,2 & 0,6 & 1,6\\
+\bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Exemple vu au cours (06/10)}
+\begin{enonce}[Coût indirect $C=900$ €/jour]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Tâche & Antériorités & $t_N$ & $t_A$ & $C_N$ [€] & $C_A$ [€]\\ \midrule
+A & -- & 3 & 1 & 400 & 2\,000\\
+B & A & 7 & 3 & 200 & 1\,000\\
+C & A & 4 & 2 & 500 & 2\,100\\
+D & C & 5 & 2 & 300 & 1\,500\\
+E & B, D & 8 & 1 & 600 & 9\,000\\
+\bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Exercice 1}
+\begin{enonce}[Partie 1 -- PERT-COST -- Exercice 1 (corrigé du prof : COST90)]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Tâche & Durée normale & Durée accélérée & Coût marginal direct & Antériorités\\ \midrule
+A & 5 & 2 & 40 & --\\
+B & 4 & 2 & 35 (jour 1) et 80 (jour 2) & --\\
+C & 4 & 4 & -- & A\\
+D & 6 & 3 & 45 (jour 1) et 110 (suivants) & B\\
+\bottomrule
+\end{tabular}
+
+Coût marginal indirect : 90
+\end{enonce}
+
+\section{Exercice 2}
+\begin{enonce}[Partie 1 -- PERT-COST -- Exercice 2]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Tâche & Durée normale & Durée accélérée & Coût normal & Coût accéléré & Antériorités\\ \midrule
+A & 3 & 2 & 190 & 200 & --\\
+B & 2 & 2 & 120 & 120 & A\\
+C & 7 & 4 & 90 & 150 & A\\
+D & 4 & 3 & 120 & 150 & B\\
+E & 3 & 3 & 100 & 100 & C, D\\
+F & 6 & 4 & 60 & 70 & --\\
+G & 4 & 3 & 100 & 140 & E, F\\
+\bottomrule
+\end{tabular}
+
+Coût marginal indirect : 100
+\end{enonce}
+
+\section{Exercice 3}
+\begin{enonce}[Partie 1 -- PERT-COST -- Exercice 3]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Tâche & Durée normale & Durée accélérée & Coût normal & Coût accéléré & Antériorités\\ \midrule
+A & 2 & 1 & 180 & 280 & --\\
+B & 4 & 2 & 320 & 420 & A\\
+C & 10 & 7 & 620 & 860 & B\\
+D & 6 & 4 & 260 & 340 & C\\
+E & 4 & 3 & 410 & 570 & C\\
+F & 5 & 3 & 180 & 260 & E\\
+G & 7 & 4 & 900 & 1\,020 & D\\
+H & 9 & 6 & 200 & 380 & E, G\\
+I & 7 & 5 & 210 & 270 & C\\
+J & 8 & 6 & 430 & 490 & F, I\\
+K & 4 & 3 & 160 & 200 & J\\
+L & 5 & 3 & 250 & 350 & J\\
+M & 2 & 1 & 100 & 200 & H\\
+N & 6 & 3 & 330 & 510 & K, L\\
+\bottomrule
+\end{tabular}
+
+\normalsize Coût marginal indirect : 70
+\end{enonce}
+
+\section{Préparation 2022 : PERT-COST sur le projet de 13 tâches}
+\begin{enonce}[Prépa 2022]
+On reprend le projet de 13 tâches de la section 1.6. On peut accélérer certaines tâches selon le tableau suivant, avec un coût indirect de 100 :
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Tâche & Durée normale & Durée accélérée & Coût marginal direct\\ \midrule
+D & 8 & 6 & 60\\
+G & 5 & 3 & 80\\
+H & 10 & 6 & 10\\
+I & 4 & 1 & 50\\
+L & 2 & 1 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+Déterminer la solution optimale (graphe de PERT et bilan économique).
+\end{enonce}
+
+\section{Préparation (annexe 1 et prépa 2022) : frais généraux de 65}
+\begin{enonce}[Annexe 1]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Tâche & Durée normale & Coût normal & Durée accélérée & Coût accéléré & Antériorités\\ \midrule
+A & 2 & 80 & 1 & 130 & --\\
+B & 3 & 70 & 1 & 190 & --\\
+C & 6 & 110 & 5 & 135 & --\\
+D & 4 & 60 & 3 & 100 & B\\
+E & 2 & 90 & 1 & 100 & B\\
+F & 7 & 85 & 6 & 115 & B\\
+G & 4 & 105 & 3 & 175 & A, D\\
+H & 3 & 50 & 2 & 70 & E, C\\
+\bottomrule
+\end{tabular}
+
+\raggedright Déterminer la planification optimale à moindre coût si les frais généraux se montent à 65. Valider avec MATLAB (annexe 7).
+\end{enonce}
+
+% =====================================================================
+\chapter{Le PERT écrit en programmation linéaire (13/10)}
+
+\begin{enonce}[Exemple du cours : 4 tâches]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Tâche & Antériorités & $t_N$ & $t_A$ & $b_i$ [€/jour]\\ \midrule
+A & -- & 3 & 1 & 800\\
+B & A & 7 & 3 & 200\\
+C & A & 4 & 2 & 800\\
+D & C & 5 & 2 & 400\\
+\bottomrule
+\end{tabular}
+
+\raggedright
+Coût indirect : $C=900$ €/jour.
+\begin{enumerate}
+\item Dessiner le graphe AOA et donner ses paramètres $n$, $n_f$, $k$, $m$.
+\item \textbf{PL1} -- Écrire le programme linéaire du jalonnement au plus tôt (inconnues, objectif, contraintes, bornes), puis sa forme matricielle $A\,x\le b$ et la commande \texttt{linprog}.
+\item \textbf{PL2} -- Même question pour le jalonnement au plus tard.
+\item \textbf{PL3} -- Écrire le PERT-COST sous forme de programme linéaire (inconnues : dates et durées) et préparer \texttt{f}, \texttt{Ac}, \texttt{lbc}, \texttt{ubc}.
+\end{enumerate}
+\end{enonce}
+
+% =====================================================================
+\chapter{Programmation linéaire}
+
+\begin{prof}
+Formuler le problème (inconnues, objectif, contraintes, bornes), le résoudre graphiquement quand il a deux variables (polygone des contraintes, sommets, droite d'iso-objectif), puis valider avec MATLAB et GeoGebra.
+\end{prof}
+
+\section{PL1 -- Fonderie}
+\begin{enonce}
+Une fonderie fabrique des tuyaux (T) et des contrepoids (C). Le carnet de commandes indique 34 t de tuyaux et 14 t de contrepoids, mais la fonderie n'est pas tenue de tout honorer cette semaine. Elle dispose de 160 h de polissage et 120 h de peinture. Polir une tonne demande 8 h (tuyaux) et 4 h (contrepoids) ; peindre une tonne demande 4 h (tuyaux) et 6 h (contrepoids). La marge est de 1\,000 par tonne de tuyaux et 1\,200 par tonne de contrepoids. Quelle production maximise le profit ?
+\end{enonce}
+
+\section{PL2 -- Transport de conteneurs}
+\begin{enonce}
+250 conteneurs sont disponibles au dépôt D1 et 450 au dépôt D2. Les magasins A, B et C en ont commandé 200 chacun. Coûts de transport par conteneur :
+\begin{center}
+\begin{tabular}{lccc}\toprule & A & B & C\\ \midrule D1 & 3 & 2,2 & 2,9\\ D2 & 3,4 & 2,4 & 2,5\\ \bottomrule\end{tabular}
+\end{center}
+Organiser les déplacements au coût total minimal.
+\end{enonce}
+
+\section{PL3 -- Programme à deux variables}
+\begin{enonce}
+\[\min\ z=3x_1+4x_2\quad\SCQ x_1+x_2\ge9,\quad x_1-x_2\le9,\quad x_1+3x_2\ge17,\quad x_1\ge3,\quad 0\le x_2\le10.\]
+Résoudre graphiquement à partir du polygone des contraintes.
+\end{enonce}
+
+\section{PL4 -- POWERCO}
+\begin{enonce}
+Trois centrales alimentent quatre villes. Coûts de transport, capacités et demandes (GWh) :
+\begin{center}
+\begin{tabular}{lccccc}\toprule & Ville 1 & Ville 2 & Ville 3 & Ville 4 & Capacité\\ \midrule
+Centrale 1 & 8 & 6 & 10 & 9 & 35\\ Centrale 2 & 9 & 12 & 13 & 7 & 50\\ Centrale 3 & 14 & 9 & 16 & 5 & 40\\ \midrule
+Demande & 45 & 20 & 30 & 30 & \\ \bottomrule\end{tabular}
+\end{center}
+Déterminer le plan d'approvisionnement optimal.
+\end{enonce}
+
+\section{PL5 -- Circuits intégrés}
+\begin{enonce}
+Deux types de circuits passent sur les machines A, B et C. Circuit 1 : 10 unités de temps sur A, 5 sur B, 5 sur C. Circuit 2 : 5 sur A, 5 sur B, 15 sur C. Temps disponibles : 50 (A), 35 (B), 80 (C). Gain : 100 par circuit 1 et 80 par circuit 2. Maximiser le profit (résolution graphique).
+\end{enonce}
+
+\section{PL6 -- Produits A et B}
+\begin{enonce}
+140 ouvriers travaillent 40 h par semaine. Prix de revient : 300 pour A, 400 pour B, avec un budget hebdomadaire de 240\,000. Main-d'œuvre : 10 h pour A, 5 h pour B. Ventes limitées à 480 A et 480 B par semaine. Bénéfice : 160 sur A, 240 sur B. Déterminer la fabrication qui maximise le bénéfice.
+\end{enonce}
+
+\section{PL7 -- Mobilier de bibliothèque}
+\begin{enonce}
+Les meubles doivent contenir au moins 4\,400 livres de petit format (PF) et 2\,600 de grand format (GF). Meuble A : 110 PF et 100 GF pour 400. Meuble B : 220 PF et 100 GF pour 600. Ne pas dépasser 9\,600 chez le même fournisseur. Minimiser la dépense.
+\end{enonce}
+
+\section{PL8 -- Primal et dual}
+\begin{enonce}
+Formuler le dual, résoudre primal et dual, comparer.
+\[\text{(a)}\ \max\ 10x_1+24x_2\ \SCQ x_1+x_2\le2,\ x_1+4x_2\le4,\ 2x_1+4x_2\le5,\ x\ge0\]
+\[\text{(b)}\ \max\ 6x_1+4x_2\ \SCQ 4x_1+5x_2\le15,\ 0{,}5x_1+x_2\ge1,\ 4x_1+x_2\le12,\ 2x_1+x_2\ge2,\ x\ge0\]
+\end{enonce}
+
+\section{PL9 -- Raffinerie (nombres entiers)}
+\begin{enonce}
+Une raffinerie traite deux bruts pour produire essence, kérosène, mazout et résidu.
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+ & Brut 1 & Brut 2 & Prix de vente [\$/baril] & Production max [barils/jour]\\ \midrule
+Essence & 80 \% & 44 \% & 36 & 24\,000\\
+Kérosène & 5 \% & 10 \% & 24 & 2\,000\\
+Mazout & 10 \% & 36 \% & 21 & 6\,000\\
+Résidu & 5 \% & 10 \% & 10 & --\\ \midrule
+Prix d'achat [\$/baril] & 24 & 16 & & \\
+Coût de production [\$/baril] & 0,5 & 1 & & \\ \bottomrule\end{tabular}
+\end{center}
+Formuler le programme en nombres entiers et trouver la production optimale.
+\end{enonce}
+
+\section{PL10 -- Cocktails (nombres entiers)}
+\begin{enonce}
+Stocks : 1,2 l de whisky, 1,8 l de vodka, 1,6 l de vermouth blanc, 1,8 l de vermouth rouge, 0,6 l de cognac, 0,5 l de liqueur au café. Cocktails de 10 cl : Chauncy ($\frac23$ whisky $+\frac13$ vermouth rouge) ; Black Russian ($\frac34$ vodka $+\frac14$ liqueur) ; Sweet Italian ($\frac12$ cognac $+\frac14$ vermouth rouge $+\frac14$ vermouth blanc) ; Molotov ($\frac23$ vodka $+\frac13$ vermouth blanc) ; Whisky on the rocks (whisky pur). Au moins deux fois plus de Molotov que de Black Russian. Maximiser le nombre de cocktails.
+\end{enonce}
+
+\section{PL11 -- Constructeur automobile et rachat des stocks}
+\begin{enonce}
+Modèle A vendu 16\,000 € (1 unité de caoutchouc, 2 d'acier), modèle B vendu 10\,000 € (1 caoutchouc, 1 acier). Stocks : 400 caoutchouc, 600 acier. Combien produire de A ($x$) et de B ($y$) pour maximiser le chiffre d'affaires ? Un concurrent veut racheter tous les stocks au prix $u$ par unité de caoutchouc et $v$ par unité d'acier, l'offre devant valoir au moins ce que le fabricant tirerait de sa production. Résoudre les deux problèmes et interpréter.
+\end{enonce}
+
+\section{Préparation 2022 -- « Green » : électricité renouvelable}
+\begin{enonce}
+Un revendeur a promis qu'au moins 25 \% de son électricité serait renouvelable. Son marché est de 18 TWh. Fournisseurs :
+\begin{center}
+\begin{tabular}{lccc}\toprule & \% renouvelable & Quantité disponible [TWh] & Marge [k€/TWh]\\ \midrule
+Producteur 1 & 10 & 25 & 900\\ Producteur 2 & 46 & 6 & 700\\ Producteur 3 & 100 & 4 & 500\\ \bottomrule\end{tabular}
+\end{center}
+Chez quels producteurs, et en quelle quantité, acheter pour avoir le meilleur bénéfice ?
+\end{enonce}
+
+\section{Préparation 2024 -- « Fuel » : transport}
+\begin{enonce}
+On organise le transport de fuel entre deux dépôts X (7\,000 L) et Y (4\,000 L) et trois stations A (4\,500 L), B (3\,000 L) et C (3\,500 L). Distances :
+\begin{center}
+\begin{tabular}{lcc}\toprule & X & Y\\ \midrule A & 7 & 3\\ B & 6 & 4\\ C & 3 & 2\\ \bottomrule\end{tabular}
+\end{center}
+Le transport de 10 L coûte une unité par unité de distance. Planifier au mieux les livraisons.
+\end{enonce}
+
+\section{Préparation 2024 -- PL à trois variables (dual 3D $\to$ 2D)}
+\begin{enonce}
+\[\max\ 3x_1+5x_2+4x_3\quad\SCQ 2x_1+2x_2+x_3\le3,\qquad x_1+2x_2+4x_3\le5,\qquad x_1,x_2,x_3\ge0.\]
+Résoudre (méthode conseillée : passer au dual, qui n'a que deux variables ; à refaire ensuite avec le simplexe).
+\end{enonce}
+
+% =====================================================================
+\chapter{Programmation non linéaire}
+
+\begin{prof}
+Formuler le problème, le résoudre par la méthode des multiplicateurs de Lagrange, interpréter (graphiquement si possible) et valider avec \texttt{fmincon}.
+\end{prof}
+
+\section{PL12}
+\begin{enonce}
+\[\max\ 4x_1+6x_2\quad\SCQ x_1^2+x_2^2=13,\quad x_1>0,\ x_2>0.\]
+Donner une interprétation graphique.
+\end{enonce}
+
+\section{PL13 -- Tracé d'autoroute}
+\begin{enonce}
+Une ville B est à 10 km à l'est d'une ville A, et une ville C est à 3 km au nord de B. L'autoroute de A à C suit la ligne AB jusqu'à un point pivot P, puis va en ligne droite de P à C. Le kilomètre coûte 400\,000 le long de AB et 500\,000 ailleurs. Où placer P pour minimiser le coût ?
+\end{enonce}
+
+\section{PL14 -- Trémie}
+\begin{enonce}
+Une trémie a la forme d'un cône circulaire droit de 6 dm de rayon surmonté d'un cylindre droit de même rayon. Le volume total doit être de 3 m³. Quelles hauteurs $h$ (cylindre) et $k$ (cône) minimisent la surface totale ?
+\end{enonce}
+
+\section{PL15 -- Enceinte de réacteur}
+\begin{enonce}
+Un dôme en demi-sphère de rayon $R$ recouvre une base cylindrique de hauteur $H$. Établir $R$ et $H$ qui minimisent la surface totale (y compris la base du cylindre) pour un volume $V$ fixé, et donner la relation entre $R$, $H$ et $V$. Application : $V=100\,000$ m³.
+\end{enonce}
+
+\section{PL16 -- Deux générateurs}
+\begin{enonce}
+Deux générateurs produisent $2\ln(1+x)$ et $4\ln(1+y)$, où $x$ et $y$ sont les quantités de gaz brûlées. Le gaz disponible vaut 19. Maximiser l'énergie totale.
+\end{enonce}
+
+\section{PL17 -- Canette}
+\begin{enonce}
+Une canette cylindrique de hauteur $H$ et de rayon $R$ doit avoir un volume de 128 cm³. Quelles dimensions minimisent la surface d'aluminium ?
+\end{enonce}
+
+\section{PL18 -- Parallélépipède}
+\begin{enonce}
+Maximiser le volume d'un parallélépipède $V(x,y,z)$ avec 2\,700 cm² de matériau, la largeur $x$ devant être le double de la longueur $y$.
+\end{enonce}
+
+\section{PL19 -- Antenne Proximus}
+\begin{enonce}
+Installer une antenne le plus près possible de 4 clients, en donnant la priorité aux meilleurs (pondération par les heures de communication), sans s'approcher à moins de 5 km des antennes existantes en $(-5;10)$ et $(5;0)$.
+\begin{center}
+\begin{tabular}{lcccc}\toprule Client & 1 & 2 & 3 & 4\\ \midrule Coordonnées & (5;10) & (10;5) & (0;12) & (12;0)\\ Heures & 200 & 150 & 200 & 500\\ \bottomrule\end{tabular}
+\end{center}
+\end{enonce}
+
+\section{Préparation 2022 -- Réseau électrique}
+\begin{enonce}
+Deux villes sont alimentées par une centrale hydroélectrique et une petite centrale à charbon, via un poste qui répartit le courant. La tension au répartiteur est de 20 kV. La ligne hydro--poste est deux fois plus longue que la ligne charbon--poste. La ville 1 a besoin de 4,0 MW, la ville 2 de 1,0 MW. La résistance de la ligne charbon--poste vaut 1 $\Omega$ ; on néglige la résistance entre le poste et les villes. Déterminer l'intensité dans toutes les branches pour minimiser les pertes d'énergie.
+\end{enonce}
+
+\section{Préparation 2022 -- RDM : poutre la plus résistante}
+\begin{enonce}
+En RDM, la résistance d'une poutre de section rectangulaire est proportionnelle au produit de sa largeur par le carré de sa hauteur. Quelle est la poutre la plus résistante que l'on puisse tailler dans un tronc cylindrique de rayon $r$ ?
+\end{enonce}
+
+\section{Préparation 2024 -- Profit agricole}
+\begin{enonce}
+Le profit annuel (en \$) d'une exploitation cultivant deux céréales est $P(x,y)=600x+800y-x^2-2y^2-2xy$, où $x$ et $y$ sont les acres plantés. L'entreprise possède 500 acres. Comment allouer ses terres pour maximiser son profit ?
+\end{enonce}
+
+\section{Préparation 2024 -- Profit de production}
+\begin{enonce}
+Une entreprise vend ses produits $x$ et $y$ à 1 € et 3 € pièce. Le coût de production (€) vaut $5x^2+5y^2-2xy-2x-1000$. Tout est vendu ; la capacité est de 20 articles par jour. En supposant que l'entreprise tourne à plein régime, déterminer la répartition qui maximise le profit quotidien et calculer ce profit.
+\end{enonce}
+
+\section{Préparation 2024 -- $\max\ x+y$ sur un cercle}
+\begin{enonce}
+\[\max\ x+y\quad\SCQ x^2+y^2-2x-2y+1=0,\quad x\ge0,\ y\ge0.\]
+Résoudre et donner une interprétation graphique.
+\end{enonce}
+
+\end{document}

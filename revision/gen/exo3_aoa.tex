@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=2.18cm,y=1.44cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{1,0}{2}{5}{5}
+\jalon{n3}{1.8,2.1}{3}{8}{9}
+\jalon{n4}{2.7,1.5}{4}{9}{9}
+\jalon{n5}{3.7,1.5}{5}{21}{21}
+\jalon{n6}{4.6,0.8}{6}{21}{21}
+\jalon{n7}{2.0,-1.0}{7}{8}{12}
+\jalon{n8}{2.9,-1.9}{8}{15}{20}
+\jalon{n10}{4.0,-1.0}{10}{16}{20}
+\jalon{n9}{5.5,0}{9}{24}{24}
+\jalon{n11}{6.5,0}{11}{28}{28}
+\jalon{n12}{7.5,0}{12}{31}{31}
+\jalon{n13}{8.5,0}{13}{35}{35}
+\jalon{n14}{9.5,0}{14}{39}{39}
+\jalon{n15}{10.5,0}{15}{41}{41}
+\draw[arc,crit] (n1) -- node[lab]{A\,5} (n2);
+\draw[arc] (n2) -- node[lab]{D\,3} (n3);
+\draw[fict] (n3) --  (n4);
+\draw[arc,crit] (n2) -- node[lab]{B\,4} (n4);
+\draw[arc,crit] (n4) -- node[lab]{I\,12} (n5);
+\draw[arc] (n2) to[bend left=10] node[lab]{E\,15} (n6);
+\draw[fict,crit] (n5) --  (n6);
+\draw[arc,crit] (n6) -- node[lab]{J\,3} (n9);
+\draw[arc] (n2) -- node[lab]{C\,3} (n7);
+\draw[arc] (n7) -- node[lab]{G\,7} (n8);
+\draw[fict] (n8) --  (n10);
+\draw[arc] (n7) -- node[lab]{F\,8} (n10);
+\draw[arc] (n10) -- node[lab]{K\,4} (n9);
+\draw[arc] (n2) to[bend right=8] node[lab]{L\,4} (n9);
+\draw[arc,crit] (n9) -- node[lab]{M\,4} (n11);
+\draw[arc] (n2) to[out=-70,in=-110,looseness=1.2] node[lab]{H\,10} (n11);
+\draw[arc,crit] (n11) -- node[lab]{N\,3} (n12);
+\draw[arc,crit] (n12) -- node[lab]{P\,4} (n13);
+\draw[arc,crit] (n13) -- node[lab]{O\,4} (n14);
+\draw[arc] (n5) to[bend left=18] node[lab]{R\,6} (n14);
+\draw[arc,crit] (n14) -- node[lab]{Q\,2} (n15);
+\end{tikzpicture}

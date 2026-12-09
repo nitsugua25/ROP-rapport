@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1.90cm,y=1.25cm]
+\jalon{n1}{0,0}{1}{0}{0}
+\jalon{n2}{1.2,1.2}{2}{2}{2}
+\jalon{n3}{2.4,0}{3}{3}{3}
+\jalon{n4}{1.2,-1.4}{4}{1}{3}
+\jalon{n5}{3.6,0}{5}{4}{4}
+\jalon{n6}{4.8,0}{6}{6}{6}
+\jalon{n7}{6.0,0}{7}{7}{7}
+\draw[arc,crit] (n1) -- node[lab]{A\,2} (n2);
+\draw[arc,crit] (n2) -- node[lab]{E\,1} (n3);
+\draw[arc,crit] (n1) -- node[lab]{H\,3} (n3);
+\draw[arc] (n1) -- node[lab]{B\,1} (n4);
+\draw[fict] (n4) --  (n3);
+\draw[arc,crit] (n3) -- node[lab]{C\,1} (n5);
+\draw[arc,crit] (n5) -- node[lab]{D\,2} (n6);
+\draw[arc] (n4) to[bend right=20] node[lab]{F\,2} (n6);
+\draw[arc,crit] (n6) -- node[lab]{G\,1} (n7);
+\end{tikzpicture}
