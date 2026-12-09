@@ -1,0 +1,2 @@
+R = 2.7311 cm ; H = 5.4623 cm ; surface min = 140.6008 cm^2
+H/R = 2.0000 ; multiplicateur fmincon = -0.7323

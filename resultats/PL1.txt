@@ -1,0 +1,3 @@
+T = 15.00 t ; C = 10.00 t
+Marge maximale z = 27000.00
+Polissage : 160.0 / 160 h ; peinture : 120.0 / 120 h

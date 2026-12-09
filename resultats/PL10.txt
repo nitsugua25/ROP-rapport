@@ -1,0 +1,7 @@
+
+x =
+
+    18     0    12    27     0
+
+Nombre maximal de cocktails = 57
+Volumes utilises [cl] : [120 180 120 90 60 0]

@@ -1,0 +1,2 @@
+x = 6.0000 ; y = 13.0000 ; energie max = 14.4480
+Multiplicateur fmincon = 0.2857 (2/7 = 0.2857)

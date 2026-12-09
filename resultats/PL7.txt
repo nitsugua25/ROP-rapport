@@ -1,0 +1,2 @@
+A = 12.00 ; B = 14.00 ; depense min = 13200.00
+Livres PF : 4400 ; livres GF : 2600

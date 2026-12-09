@@ -22,6 +22,14 @@
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{chapter}{chapitre}{chapitres}
+\Crefname{chapter}{Chapitre}{Chapitres}
+\crefname{figure}{figure}{figures}
+\crefname{table}{tableau}{tableaux}
+\Crefname{table}{Tableau}{Tableaux}
+\crefname{lstlisting}{script}{scripts}
+\crefname{listing}{script}{scripts}
+\AtBeginDocument{\renewcommand{\lstlistingname}{Script}\renewcommand{\lstlistlistingname}{Liste des scripts}}
 
 \definecolor{codebg}{HTML}{F5F6F8}
 \definecolor{codegreen}{HTML}{287A52}
@@ -37,6 +45,22 @@
   showstringspaces=false, tabsize=4, captionpos=b
 }
 \lstset{style=code}
+\lstdefinestyle{sortie}{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{white},
+  numbers=none, frame=leftline, rulecolor=\color{codeblue},
+  framesep=6pt, xleftmargin=10pt, columns=fullflexible, keepspaces=true,
+  captionpos=t
+}
+
+% Macros du rapport
+% \script{PLn}{legende} : insere scripts/PLn.m
+\newcommand{\script}[2]{\lstinputlisting[language=Matlab,caption={#2},label={lst:#1}]{scripts/#1.m}}
+% \sortie{PLn} : insere la sortie console resultats/PLn.txt
+\newcommand{\sortie}[1]{\lstinputlisting[style=sortie,title={\small\itshape Sortie MATLAB de #1.m}]{resultats/#1.txt}}
+% \ggb{nom}{legende}{largeur} : capture GeoGebra figures/geogebra/nom.png
+\newcommand{\ggb}[3]{\begin{figure}[H]\centering
+  \includegraphics[width=#3\textwidth]{figures/geogebra/#1.png}
+  \caption{#2}\label{fig:#1}\end{figure}}
 
 \newtheorem{definition}{Définition}[chapter]
 \newtheorem{theorem}[definition]{Théorème}
@@ -44,35 +68,35 @@
 \theoremstyle{remark}
 \newtheorem{remark}[definition]{Remarque}
 
-\title{\Huge Rapport de recherche opérationnelle\\[1em]
-  \Large Titre du sujet à compléter}
-\author{Prénom NOM\\[0.5em]
-  \normalsize Établissement / formation}
-\date{Année universitaire 20XX--20XX}
+\title{\Huge Recherche opérationnelle\\[0.8em]
+  \Large Travaux dirigés -- Programmation linéaire et non linéaire\\[0.3em]
+  \large Exercices PL1 à PL19}
+\author{Augustin \textsc{Michiels} \and Victor \textsc{Hachard}\\[1em]
+  \normalsize HEH -- Département Sciences et Technologies\\
+  \normalsize Master en Sciences de l'Ingénieur Industriel -- M1 Informatique\\[1em]
+  \normalsize Professeur : Fabrice \textsc{Hubert}}
+\date{Année académique 2026--2027}
 
 \begin{document}
 \pagenumbering{roman}
 \maketitle
 
 \chapter*{Résumé}
-Présentez en quelques lignes le problème étudié, la méthode de recherche opérationnelle mobilisée, les principales données et les résultats obtenus. Ajoutez éventuellement quelques mots-clés : optimisation, modélisation, aide à la décision.
+Ce rapport présente la résolution des dix-neuf exercices des parties 2 et 3 des travaux dirigés de recherche opérationnelle \parencite{polycopieROP2022}. Les exercices PL1 à PL11 sont des programmes linéaires, continus ou en nombres entiers. Ils sont formulés, résolus graphiquement lorsqu'ils ont deux variables, puis vérifiés avec \texttt{linprog} et \texttt{intlinprog}. Les exercices 8 et 11 illustrent la dualité. Les exercices PL12 à PL19 sont des problèmes non linéaires sous contraintes. Ils sont résolus par la méthode des multiplicateurs de Lagrange, puis vérifiés avec \texttt{fmincon}. Chaque problème à deux variables est illustré par un graphe GeoGebra.
+
+\noindent\textbf{Mots-clés :} programmation linéaire, dualité, programmation en nombres entiers, multiplicateurs de Lagrange, MATLAB, GeoGebra.
 
 \tableofcontents
 \listoffigures
-\listoftables
 
 \clearpage
 \pagenumbering{arabic}
 \input{chapters/introduction}
-\input{chapters/modelisation}
 \input{chapters/methodes}
-\input{chapters/resultats}
+\input{chapters/programmation_lineaire}
+\input{chapters/programmation_non_lineaire}
 \input{chapters/conclusion}
 
 \printbibliography[heading=bibintoc,title={Références bibliographiques}]
-
-\appendix
-\chapter{Annexes}
-Placez ici les démonstrations détaillées, tableaux de données ou éléments complémentaires.
 
 \end{document}

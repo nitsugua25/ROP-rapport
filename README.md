@@ -2,15 +2,18 @@
 
 ## Exercices du polycopié
 
-Le chapitre `chapters/resultats.tex` retranscrit les exercices repérés à partir de la page 103 du polycopié présent dans le dossier parent. Les scripts MATLAB déjà présents ont été copiés dans `scripts/`. Les résultats et réponses restent à compléter après réception des éléments de correction et vérification des énoncés dont les tableaux ou formules sont mal extraits.
+Le rapport traite les exercices PL1 à PL19 (parties 2 et 3 du polycopié, p. 103 à 111) :
 
-À compléter lors de la prochaine mise à jour :
+- `chapters/programmation_lineaire.tex` : PL1 à PL11 ;
+- `chapters/programmation_non_lineaire.tex` : PL12 à PL19 ;
+- `scripts/` : un script MATLAB par exercice (voir `scripts/README.md`) ;
+- `resultats/` : sorties console des scripts, insérées telles quelles dans le rapport (régénérées par `scripts/executer_tout.m`) ;
+- `figures/geogebra/` : captures GeoGebra des exercices à deux variables ;
+- `geogebra/` : fichiers `.ggb`, commandes à saisir (`saisie_geogebra.md` / `.csv`) et valeurs pour le modèle `Programmation_lineaire.ggb` (`modele_tableur_PL.csv`).
 
-- renseigner les solutions, valeurs d'objectif et interprétations dans chaque exercice ;
-- vérifier le tableau de données de l'exercice 4 et les formules des exercices 3 et 8 directement dans le PDF ;
-- valider les scripts récupérés et associer tout script supplémentaire à son exercice ;
-- ajouter dans `figures/` les captures GeoGebra manquantes pour les exercices à deux variables qui s'y prêtent, notamment les exercices 9 et 11, puis les citer et les commenter dans le chapitre (la capture existante `figures/pl1geogebra.png` est associée à l'exercice 1) ;
-- remplacer les mentions « à compléter » par des conclusions chiffrées et assorties d'unités.
+Hypothèses retenues : plafond de 9600 € par fournisseur (PL7), pivot P sur [AB] (PL13), trémie ouverte en haut (PL14), canette avec deux fonds (PL17), boîte fermée (PL18). Montants en € lorsque l'énoncé le précise, sinon en unités monétaires (u.m.).
+
+Régénérer les captures GeoGebra (Chrome + `puppeteer-core` requis) : `node geogebra/generer.js <chemin vers node_modules>`, puis `node geogebra/exporter_saisie.js` pour les fichiers de saisie.
 
 Modèle de rapport LaTeX prévu pour **MiKTeX sous Windows**. Le document est en français et peut accueillir des démonstrations, des équations, des figures et des scripts.
 

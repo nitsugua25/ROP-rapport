@@ -1,0 +1,4 @@
+Marges : 8.10 et 9.80 $/baril
+Solution continue : x = [26206.90 6896.55], z = 279862.07 $
+Solution entiere  : x = [26206 6897], z = 279859.20 $/jour
+Essence 23999.48, kerosene 2000.00, mazout 5103.52 barils/jour

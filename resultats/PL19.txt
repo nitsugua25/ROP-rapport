@@ -1,0 +1,5 @@
+Antenne : x = 9.7877 km ; y = 3.8457 km
+Cout pondere min = 6501.69 h.km
+Distances aux clients 1 a 4 : [7.797 1.174 12.739 4.437] km
+Distances aux antennes existantes : 16.017 et 6.141 km
+Multiplicateurs fmincon : [0 0]

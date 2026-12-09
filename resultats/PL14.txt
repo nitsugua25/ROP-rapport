@@ -1,0 +1,2 @@
+h = 2.4737 m ; k = 0.5367 m ; surface min = 10.8430 m^2
+Volume = 3.0000 m^3 ; multiplicateur fmincon = -3.3333

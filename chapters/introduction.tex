@@ -1,10 +1,16 @@
 \chapter{Introduction}
 
-\section{Contexte et motivation}
-Décrivez la situation réelle qui motive l'étude et l'intérêt d'une approche quantitative.
+La recherche opérationnelle fournit des outils pour prendre la meilleure décision possible sous contraintes : choisir une production, un plan de transport, des dimensions ou un emplacement \parencite{hillier2021}. Ce rapport traite les exercices PL1 à PL19 du polycopié de travaux dirigés \parencite{polycopieROP2022}.
 
-\section{Problématique}
-Formulez précisément la question à laquelle le rapport cherche à répondre.
+Pour chaque exercice, nous suivons la même démarche :
+\begin{enumerate}
+  \item traduire l'énoncé en un modèle mathématique : variables de décision (avec leurs unités), fonction objectif, contraintes et bornes ;
+  \item résoudre le modèle à la main lorsque c'est demandé, par la méthode graphique (énumération des sommets du polygone des contraintes) pour les programmes linéaires et par les multiplicateurs de Lagrange pour les problèmes non linéaires ;
+  \item vérifier le résultat avec l'\emph{Optimization Toolbox} de MATLAB, à partir des modèles de scripts donnés dans les annexes 2, 4, 5 et 6 du polycopié ;
+  \item pour les problèmes à deux variables, représenter le domaine admissible, les courbes de niveau de l'objectif et l'optimum dans GeoGebra ;
+  \item conclure par une phrase qui donne la solution chiffrée, avec ses unités.
+\end{enumerate}
 
-\section{Objectifs et structure du rapport}
-Présentez les objectifs, les hypothèses principales et l'organisation des chapitres.
+Le \cref{chap:methodes} rappelle brièvement les outils utilisés. Le \cref{chap:pl} traite les programmes linéaires (PL1 à PL11) et le \cref{chap:pnl} les problèmes non linéaires (PL12 à PL19). La conclusion récapitule les résultats dans un tableau.
+
+Lorsque l'énoncé ne précise pas l'unité monétaire, les montants sont exprimés en unités monétaires (u.m.).

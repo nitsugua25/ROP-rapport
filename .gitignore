@@ -40,3 +40,7 @@ _minted-*/
 *.tmp
 Thumbs.db
 Desktop.ini
+
+# Site GitHub Pages : le PDF du rapport est publie
+!docs/*.pdf
+*-SAVE-ERROR

@@ -1,15 +1,35 @@
-\chapter{Méthodes de résolution}
+\chapter{Méthodes et outils}\label{chap:methodes}
 
-\section{Choix de la méthode}
-Présentez l'algorithme ou le solveur retenu et justifiez ce choix au regard de la taille et de la structure de chaque problème.
+\section{Programmation linéaire et \texttt{linprog}}
+Dans tout le rapport, « SCQ » signifie « sous contrainte que ». Un programme linéaire s'écrit, sous la forme attendue par MATLAB (annexe 4) :
+\[
+\min_{x}\ f^{\mathsf T}x
+\quad\text{SCQ}\quad
+A\,x\le b,\qquad A_{eq}\,x=b_{eq},\qquad lb\le x\le ub .
+\]
+Le solveur \texttt{linprog} ne fait que minimiser. Un problème de maximisation est donc traité en minimisant $-f^{\mathsf T}x$, et la valeur optimale vaut $-\texttt{fval}$. Une contrainte « $\ge$ » est multipliée par $-1$ pour être écrite sous la forme « $\le$ ».
 
-\section{Scripts MATLAB}
-Placez les scripts MATLAB dans le répertoire \texttt{scripts/}. Pour intégrer le script complet d'un projet dans le rapport, utilisez par exemple :
-\begin{verbatim}
-\lstinputlisting[language=Matlab,caption={Résolution du projet},label={lst:projet}]
-  {scripts/nom-du-script.m}
-\end{verbatim}
-Expliquez les entrées, la méthode de résolution et les sorties du script. Précisez la version de MATLAB et les toolboxes nécessaires si elles sont utilisées.
+Lorsqu'il n'y a que deux variables, l'optimum se trouve en un sommet du polygone des contraintes. La résolution graphique consiste à tracer ce polygone, à calculer la valeur de l'objectif en chaque sommet, puis à déplacer la droite d'iso-objectif jusqu'au dernier point de contact.
 
-\section{Critères d'arrêt et vérifications}
-Indiquez les tolérances, les critères de convergence et les vérifications réalisées sur la faisabilité et la valeur de la solution.
+\section{Programmes en nombres entiers et \texttt{intlinprog}}
+Lorsque les variables représentent des objets indivisibles (barils comptés à l'unité, cocktails), on ajoute la contrainte d'intégralité $x_j\in\mathbb N$. Le polycopié (annexe 5) utilise pour cela la fonction \texttt{IP1} de M.~Hubert, qui ne fait plus partie des versions récentes de MATLAB. Nous utilisons à sa place \texttt{intlinprog(f, intcon, A, b, Aeq, beq, lb, ub)}, où \texttt{intcon} donne les indices des variables entières. Ce solveur procède par séparation et évaluation (\emph{branch and bound}). Nous mettons ses tolérances d'écart (\texttt{RelativeGapTolerance} et \texttt{AbsoluteGapTolerance}) à zéro pour obtenir l'optimum entier exact.
+
+\section{Dualité}
+Au primal $\max\{c^{\mathsf T}x : Ax\le b,\ x\ge 0\}$ correspond le dual $\min\{b^{\mathsf T}y : A^{\mathsf T}y\ge c,\ y\ge0\}$ (annexe 2). À l'optimum, les deux valeurs sont égales : $c^{\mathsf T}x^*=b^{\mathsf T}y^*$ (dualité forte). Les variables duales $y_i^*$ s'interprètent comme les prix marginaux des ressources. Une contrainte primale non saturée a un prix dual nul (écarts complémentaires).
+
+\section{Multiplicateurs de Lagrange}
+Pour optimiser $f(x)$ sous des contraintes d'égalité $g_j(x)=0$, on forme le lagrangien (annexe 3)
+\[
+\mathcal L(x,\lambda)=f(x)+\sum_j\lambda_j\,g_j(x)
+\]
+et l'on résout le système $\nabla_x\mathcal L=0$, $g_j(x)=0$. Géométriquement, à l'optimum, la courbe de niveau de $f$ est tangente à la contrainte : $\nabla f$ et $\nabla g$ sont colinéaires.
+
+\section{Optimisation non linéaire et \texttt{fmincon}}
+Les scripts non linéaires suivent le modèle de l'annexe 6 : point initial \texttt{x0}, bornes \texttt{lb} et \texttt{ub}, contraintes linéaires \texttt{A}, \texttt{B}, \texttt{Aeq} et \texttt{Beq}, objectif défini par une fonction anonyme \texttt{obj}, et contraintes non linéaires regroupées dans une fonction \texttt{OPTcontNL} qui renvoie \texttt{c} ($c(x)\le0$) et \texttt{ceq} ($c_{eq}(x)=0$). Cette fonction est placée en fin de script, comme fonction locale.
+
+\texttt{fmincon} renvoie aussi les multiplicateurs de Lagrange (structure \texttt{lambda}). Comme ce solveur minimise, un problème de maximisation est traité en minimisant $-f$. Le multiplicateur affiché a alors le signe opposé à celui du calcul à la main fait sur $f$.
+
+\section{Mise en œuvre}
+Tous les calculs ont été réalisés avec MATLAB R2025b et l'\emph{Optimization Toolbox}. Le script \texttt{scripts/executer\_tout.m} exécute les dix-neuf scripts et enregistre leurs sorties dans le dossier \texttt{resultats/}. Ce sont ces fichiers de sortie que nous reproduisons dans le rapport.
+
+Les graphes à deux variables ont été construits avec GeoGebra : domaine admissible, contraintes, courbes de niveau de l'objectif et optimum. Les commandes à saisir pour chaque exercice sont regroupées dans le dossier \texttt{geogebra/}, qui contient aussi les fichiers \texttt{.ggb} à rouvrir dans GeoGebra Classique.

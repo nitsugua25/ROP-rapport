@@ -1,0 +1,2 @@
+Primal : x = 200 voitures A, y = 200 voitures B, CA = 5.2e+06 euros
+Dual   : u = 4000 euros, v = 6000 euros, valeur = 5.2e+06 euros

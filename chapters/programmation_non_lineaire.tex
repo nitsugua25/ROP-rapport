@@ -1,0 +1,226 @@
+\chapter{Programmation non linéaire (PL12 à PL19)}\label{chap:pnl}
+
+Dans ce chapitre, le lagrangien s'écrit toujours $\mathcal L=f+\lambda g$, comme dans l'annexe 3, où $f$ est l'objectif de l'énoncé et $g=0$ la contrainte. \texttt{fmincon} minimise : pour un problème de maximisation, il travaille sur $-f$ et affiche donc un multiplicateur de signe opposé.
+
+%======================================================================
+\section{PL12 -- Objectif linéaire sur un cercle}
+
+\paragraph{Modélisation.}
+\[
+\max\ f(x_1,x_2)=4x_1+6x_2\quad\text{SCQ}\quad g(x_1,x_2)=x_1^2+x_2^2-13=0,\qquad x_1>0,\ x_2>0 .
+\]
+
+\paragraph{Lagrangien et solution.} $\mathcal L=4x_1+6x_2+\lambda(x_1^2+x_2^2-13)$.
+\[
+\frac{\partial\mathcal L}{\partial x_1}=4+2\lambda x_1=0,\qquad
+\frac{\partial\mathcal L}{\partial x_2}=6+2\lambda x_2=0,\qquad
+x_1^2+x_2^2=13 .
+\]
+On obtient $x_1=-2/\lambda$ et $x_2=-3/\lambda$. La contrainte donne $13/\lambda^2=13$, donc $\lambda=\pm1$. La condition $x_1,x_2>0$ impose $\lambda=-1$, d'où $x^*=(2;3)$ et $f^*=8+18=26$. La solution $\lambda=+1$, soit $(-2;-3)$, correspond au minimum ($f=-26$) et est exclue.
+
+\paragraph{Interprétation graphique.} Les droites de niveau $4x_1+6x_2=z$ sont parallèles. Le maximum est atteint lorsque l'une d'elles devient tangente au cercle de rayon $\sqrt{13}$. En ce point, le gradient $\nabla f=(4;6)$ est colinéaire à $\nabla g=(2x_1;2x_2)=(4;6)$ (\cref{fig:PL12}).
+
+\ggb{PL12}{PL12 -- Cercle $x_1^2+x_2^2=13$ et droite de niveau $z=26$, tangente en $S(2;3)$ ; le gradient de $f$ est normal au cercle.}{0.7}
+
+\script{PL12}{PL12 -- Vérification avec \texttt{fmincon} (modèle de l'annexe 6)}
+\sortie{PL12}
+
+\paragraph{Interprétation et conclusion.} Le maximum vaut $f^*=26$, atteint en $x_1=2$ et $x_2=3$. Le multiplicateur renvoyé par \texttt{fmincon} ($+1$, calculé sur $-f$) correspond bien à $\lambda=-1$.
+
+%======================================================================
+\section{PL13 -- Tracé d'une autoroute}
+
+\paragraph{Problème.} Une autoroute relie A à C en passant par un point pivot P situé sur $[AB]$. Le tronçon AP, le long de AB, coûte 400\,000 u.m./km ; le tronçon PC, ailleurs, coûte 500\,000 u.m./km.
+
+\paragraph{Variables.} Nous reprenons les notations de la figure de l'énoncé : $x=PC$ (km) et $y=PB$ (km), d'où $AP=10-y$.
+
+\paragraph{Modélisation.} Le triangle $PBC$ est rectangle en B, d'où la contrainte de Pythagore :
+\[
+\begin{gathered}
+\min\ f(x,y)=400\,000\,(10-y)+500\,000\,x\\
+\text{SCQ}\quad g(x,y)=x^2-y^2-9=0,\qquad 0\le y\le10 .
+\end{gathered}
+\]
+
+\paragraph{Lagrangien et solution.} $\mathcal L=400\,000(10-y)+500\,000x+\lambda(x^2-y^2-9)$.
+\[
+\frac{\partial\mathcal L}{\partial x}=500\,000+2\lambda x=0,\qquad
+\frac{\partial\mathcal L}{\partial y}=-400\,000-2\lambda y=0 .
+\]
+On en tire $\lambda=-250\,000/x=-200\,000/y$, donc $y=0{,}8\,x$. En reportant dans la contrainte, $x^2-0{,}64x^2=9$, donc $x=5$~km, $y=4$~km et $\lambda=-50\,000$. Le coût vaut $f^*=400\,000\cdot6+500\,000\cdot5=4\,900\,000$ u.m. Pour comparaison, aux bornes du domaine : passer par B ($y=0$, $x=3$) coûte 5\,500\,000 u.m., et aller directement de A à C ($y=10$, $x=\sqrt{109}$) coûte 5\,220\,000 u.m.
+
+\ggb{PL13}{PL13 -- Contrainte $x^2-y^2=9$ (branche utile) et droite de niveau du coût, tangente en $S(5;4)$.}{0.7}
+
+\script{PL13}{PL13 -- Autoroute (\texttt{fmincon})}
+\sortie{PL13}
+
+\paragraph{Interprétation et conclusion.} Le pivot doit être placé à 6~km de A (soit 4~km avant B), avec un tronçon PC de 5~km. Le coût minimal est de 4\,900\,000 u.m., soit 600\,000 u.m. de moins qu'un tracé passant par B.
+
+%======================================================================
+\section{PL14 -- Surface d'une trémie}
+
+\paragraph{Variables.} $h$ : hauteur du cylindre (m) ; $k$ : hauteur du cône (m). Le rayon vaut $r=6$~dm $=0{,}6$~m.
+
+\paragraph{Modélisation.} Une trémie est ouverte en haut. Sa surface est donc la paroi latérale du cylindre plus celle du cône (apothème $\sqrt{r^2+k^2}$) :
+\[
+\min\ S(h,k)=2\pi r h+\pi r\sqrt{r^2+k^2}\quad\text{SCQ}\quad g(h,k)=\pi r^2h+\tfrac13\pi r^2k-3=0,\qquad h,k\ge0 .
+\]
+
+\paragraph{Lagrangien et solution.} $\mathcal L=S+\lambda g$.
+\[
+\frac{\partial\mathcal L}{\partial h}=2\pi r+\lambda\pi r^2=0\ \Rightarrow\ \lambda=-\frac2r,
+\qquad
+\frac{\partial\mathcal L}{\partial k}=\frac{\pi rk}{\sqrt{r^2+k^2}}+\frac{\lambda\pi r^2}{3}=0\ \Rightarrow\ \frac{k}{\sqrt{r^2+k^2}}=\frac23 .
+\]
+On obtient $9k^2=4r^2+4k^2$, donc $k=\dfrac{2r}{\sqrt5}=0{,}5367$~m. La contrainte donne ensuite $h=\dfrac{3}{\pi r^2}-\dfrac k3=2{,}6526-0{,}1789=2{,}4737$~m. La surface vaut $S^*=9{,}3257+1{,}5174=10{,}843$~m², et $\lambda=-2/r=-3{,}333$.
+
+\begin{remark}
+Si l'on compte aussi le couvercle ($\pi r^2=1{,}131$~m²), on ajoute une constante à l'objectif : les hauteurs optimales ne changent pas et la surface passe à 11,974~m².
+\end{remark}
+
+\ggb{PL14}{PL14 -- Contrainte de volume (droite bleue) et courbe de niveau $S=10{,}843$~m² tangente en $S(2{,}474;0{,}537)$ ; axes $h$ (horizontal) et $k$ (vertical), en m.}{0.7}
+
+\script{PL14}{PL14 -- Trémie (\texttt{fmincon})}
+\sortie{PL14}
+
+\paragraph{Interprétation et conclusion.} La trémie de 3~m³ a une surface minimale de 10,84~m² pour un cylindre de 2,47~m de haut et un cône de 0,54~m de haut.
+
+%======================================================================
+\section{PL15 -- Enceinte d'un réacteur nucléaire}
+
+\paragraph{Variables.} $R$ : rayon commun du cylindre et du dôme (m) ; $H$ : hauteur du cylindre (m).
+
+\paragraph{Modélisation.} La surface comprend la base ($\pi R^2$), la paroi du cylindre ($2\pi RH$) et le dôme hémisphérique ($2\pi R^2$) :
+\[
+\begin{gathered}
+\min\ S(R,H)=3\pi R^2+2\pi RH\\
+\text{SCQ}\quad g(R,H)=\pi R^2H+\tfrac23\pi R^3-V=0,\qquad R>0,\ H\ge0 .
+\end{gathered}
+\]
+
+\paragraph{Lagrangien et solution.}
+\[
+\frac{\partial\mathcal L}{\partial H}=2\pi R+\lambda\pi R^2=0\ \Rightarrow\ \lambda=-\frac2R,
+\qquad
+\frac{\partial\mathcal L}{\partial R}=6\pi R+2\pi H+\lambda\,(2\pi RH+2\pi R^2)=0 .
+\]
+En remplaçant $\lambda$ : $6\pi R+2\pi H-4\pi H-4\pi R=0$, donc $\boxed{H=R}$. La relation à l'optimum est alors
+\[
+V=\pi R^3+\tfrac23\pi R^3=\tfrac53\pi R^3
+\quad\Longrightarrow\quad
+R=H=\left(\frac{3V}{5\pi}\right)^{1/3},\qquad S^*=5\pi R^2 .
+\]
+Pour $V=100\,000$~m³, on obtient $R=H=26{,}730$~m et $S^*=5\pi\cdot26{,}730^2=11\,223$~m². C'est bien un minimum : après élimination de $H$, $S(R)=\frac53\pi R^2+\frac{2V}{R}$ est convexe pour $R>0$.
+
+\ggb{PL15}{PL15 -- Contrainte de volume (en bleu) et courbe de niveau $S=11\,223$~m² tangente en $S(26{,}73;26{,}73)$ ; axes $R$ (horizontal) et $H$ (vertical), en m.}{0.7}
+
+\script{PL15}{PL15 -- Enceinte de réacteur (\texttt{fmincon})}
+\sortie{PL15}
+
+\paragraph{Interprétation et conclusion.} La surface est minimale lorsque la hauteur du cylindre est égale au rayon du dôme. Pour 100\,000~m³, on a $R=H=26{,}73$~m et une surface de 11\,223~m². Le multiplicateur de \texttt{fmincon} ($-0{,}0748$) est égal à $-2/R$.
+
+%======================================================================
+\section{PL16 -- Répartition du gaz entre deux générateurs}
+
+\paragraph{Variables.} $x$, $y$ : quantités de gaz brûlées dans les générateurs 1 et 2.
+
+\paragraph{Modélisation.}
+\[
+\max\ E(x,y)=2\ln(1+x)+4\ln(1+y)\quad\text{SCQ}\quad g(x,y)=x+y-19=0,\qquad x,y\ge0 .
+\]
+
+\paragraph{Lagrangien et solution.}
+\[
+\frac{\partial\mathcal L}{\partial x}=\frac{2}{1+x}+\lambda=0,\qquad
+\frac{\partial\mathcal L}{\partial y}=\frac{4}{1+y}+\lambda=0
+\quad\Longrightarrow\quad 1+y=2(1+x).
+\]
+Avec $x+y=19$, on a $(1+x)+(1+y)=21$, donc $3(1+x)=21$. On obtient $x=6$, $y=13$ et $\lambda=-2/7$. L'énergie vaut $E^*=2\ln7+4\ln14=14{,}448$. $E$ est concave : le point stationnaire est bien un maximum.
+
+\ggb{PL16}{PL16 -- Droite $x+y=19$ et courbe d'iso-énergie $E=14{,}448$ tangente en $S(6;13)$.}{0.7}
+
+\paragraph{Vérification MATLAB.} La contrainte étant linéaire, elle est passée à \texttt{fmincon} par \texttt{Aeq} et \texttt{Beq}, sans fonction \texttt{OPTcontNL}.
+\script{PL16}{PL16 -- Générateurs (\texttt{fmincon})}
+\sortie{PL16}
+
+\paragraph{Interprétation et conclusion.} Il faut brûler 6 unités de gaz dans le générateur 1 et 13 dans le générateur 2, ce qui donne une énergie maximale de 14,45 unités. Le multiplicateur $|\lambda|=2/7$ est l'énergie supplémentaire produite par une unité de gaz en plus.
+
+%======================================================================
+\section{PL17 -- Dimensions d'une canette}
+
+\paragraph{Variables.} $R$ : rayon (cm) ; $H$ : hauteur (cm) de la canette.
+
+\paragraph{Modélisation.} La surface d'aluminium comprend les deux fonds et la paroi :
+\[
+\min\ S(R,H)=2\pi R^2+2\pi RH\quad\text{SCQ}\quad g(R,H)=\pi R^2H-128=0,\qquad R,H>0 .
+\]
+
+\paragraph{Lagrangien et solution.}
+\[
+\begin{gathered}
+\frac{\partial\mathcal L}{\partial H}=2\pi R+\lambda\pi R^2=0\ \Rightarrow\ \lambda=-\frac2R,\\
+\frac{\partial\mathcal L}{\partial R}=4\pi R+2\pi H+2\lambda\pi RH=0\ \Rightarrow\ 4\pi R-2\pi H=0 .
+\end{gathered}
+\]
+On a donc $\boxed{H=2R}$ : la hauteur est égale au diamètre. La contrainte donne $2\pi R^3=128$, d'où $R=(64/\pi)^{1/3}=2{,}731$~cm, $H=5{,}462$~cm et $S^*=6\pi R^2=140{,}60$~cm².
+
+\ggb{PL17}{PL17 -- Contrainte de volume $\pi R^2H=128$ et courbe de niveau $S=140{,}6$~cm² tangente en $S(2{,}73;5{,}46)$.}{0.7}
+
+\script{PL17}{PL17 -- Canette (\texttt{fmincon})}
+\sortie{PL17}
+
+\paragraph{Interprétation et conclusion.} La canette de 128~cm³ qui utilise le moins d'aluminium a un rayon de 2,73~cm et une hauteur de 5,46~cm, pour une surface de 140,6~cm².
+
+%======================================================================
+\section{PL18 -- Parallélépipède de volume maximal}
+
+\paragraph{Variables.} $x$ : largeur, $y$ : longueur, $z$ : hauteur, en cm.
+
+\paragraph{Modélisation.} Le parallélépipède est fermé, donc ses six faces utilisent les 2\,700~cm² de matériau :
+\[
+\begin{gathered}
+\max\ V=xyz\\
+\text{SCQ}\quad g_1=2(xy+xz+yz)-2\,700=0,\qquad g_2=x-2y=0,\qquad x,y,z>0 .
+\end{gathered}
+\]
+
+\paragraph{Lagrangien et solution.} Avec deux contraintes, $\mathcal L=xyz+\lambda\,g_1+\mu\,g_2$ :
+\[
+\begin{cases}
+yz+2\lambda(y+z)+\mu=0\\
+xz+2\lambda(x+z)-2\mu=0\\
+xy+2\lambda(x+y)=0
+\end{cases}
+\]
+Avec $x=2y$, la 3\textsuperscript{e} équation donne $\lambda=-\dfrac{xy}{2(x+y)}=-\dfrac y3$. En éliminant $\mu$ (1\textsuperscript{re} équation $+\frac12\times$ 2\textsuperscript{e}), on obtient $2yz+\lambda(4y+3z)=0$, donc $6z=4y+3z$, soit $z=\dfrac43y$. La contrainte de surface devient $2\left(2y^2+\frac83y^2+\frac43y^2\right)=12y^2=2\,700$. On en tire $y=15$~cm, $x=30$~cm, $z=20$~cm, puis $\lambda=-5$ et $\mu=50$. Le volume maximal vaut $V^*=30\cdot15\cdot20=9\,000$~cm³.
+
+\paragraph{Représentation 2D.} Avec $x=2y$, le problème se ramène aux deux variables $(y,z)$ : la contrainte devient $z=\frac{2\,700-4y^2}{6y}$ et les courbes de niveau sont $z=\frac{V}{2y^2}$ (\cref{fig:PL18}).
+
+\ggb{PL18}{PL18 -- Dans le plan $(y,z)$, avec $x=2y$ : contrainte de surface et courbe de niveau $V=9\,000$~cm³ tangente en $S(15;20)$.}{0.7}
+
+\script{PL18}{PL18 -- Parallélépipède (\texttt{fmincon}, une contrainte linéaire et une non linéaire)}
+\sortie{PL18}
+
+\paragraph{Interprétation et conclusion.} Avec 2\,700~cm² de matériau, le volume maximal est de 9\,000~cm³, pour une largeur de 30~cm, une longueur de 15~cm et une hauteur de 20~cm. \texttt{fmincon} trouve les multiplicateurs $5$ et $-50$ (calculés sur $-V$), qui correspondent à $\lambda=-5$ et $\mu=50$.
+
+%======================================================================
+\section{PL19 -- Emplacement d'une antenne}
+
+\paragraph{Variables.} $(x,y)$ : coordonnées de la nouvelle antenne, en km.
+
+\paragraph{Modélisation.} On minimise la somme des distances aux clients, pondérées par leurs heures de communication, ce qui donne la priorité aux meilleurs clients. L'antenne doit rester à au moins 5~km des deux antennes existantes :
+\begin{align*}
+\min\ f(x,y)&=200\,d_1+150\,d_2+200\,d_3+500\,d_4,\qquad d_i=\sqrt{(x-a_i)^2+(y-b_i)^2},\\
+&\text{avec les clients } (a_i,b_i)=(5;10),\ (10;5),\ (0;12),\ (12;0),\\
+\text{SCQ}\quad & (x+5)^2+(y-10)^2\ge25,\qquad (x-5)^2+y^2\ge25 .
+\end{align*}
+Pour \texttt{fmincon}, les contraintes s'écrivent sous la forme $c(x)\le0$ : $25-(x+5)^2-(y-10)^2\le0$ et $25-(x-5)^2-y^2\le0$.
+
+\paragraph{Résolution.} L'objectif est convexe (somme de distances), mais le domaine ne l'est pas (plan privé de deux disques). Le script relance donc \texttt{fmincon} depuis plusieurs points initiaux. Tous convergent vers le même point $(9{,}79;3{,}85)$. Ce point est à 16,0~km et 6,1~km des antennes existantes : aucune contrainte n'est active, et les multiplicateurs sont nuls. C'est donc le minimum de la fonction convexe sur tout le plan (point de Weber pondéré), et il est admissible : c'est l'optimum global.
+
+\ggb{PL19}{PL19 -- Clients (en bleu), zones interdites de 5~km autour des antennes existantes (disques gris), courbes de niveau du coût et emplacement optimal $S(9{,}79;3{,}85)$.}{0.75}
+
+\script{PL19}{PL19 -- Emplacement de l'antenne (\texttt{fmincon}, contraintes d'inégalité non linéaires)}
+\sortie{PL19}
+
+\paragraph{Interprétation et conclusion.} Proximus doit installer son antenne en $(9{,}79;\ 3{,}85)$~km, pour un coût pondéré minimal de 6\,502~h$\cdot$km. Elle est alors à 4,4~km du client 4, le plus important (500~h), et à 1,2~km du client 2. Elle respecte largement la distance minimale de 5~km aux antennes existantes.

@@ -1,2 +1,43 @@
-\chapter{Conclusion et perspectives}
-Rappelez la problématique et les principaux résultats. Indiquez les limites rencontrées et proposez des pistes d'amélioration ou de prolongement.
+\chapter{Conclusion}
+
+Les dix-neuf exercices ont été modélisés, résolus à la main (méthode graphique ou multiplicateurs de Lagrange) et vérifiés avec MATLAB. Pour chaque exercice, la résolution à la main et le solveur donnent le même résultat. Le \cref{tab:recap} récapitule les solutions.
+
+\begin{table}[H]
+\centering\small
+\caption{Récapitulatif des solutions optimales.}\label{tab:recap}
+\begin{tabularx}{\textwidth}{@{}l l X r@{}}
+\toprule
+Ex. & Type & Solution optimale & Objectif\\
+\midrule
+PL1  & PL, max & $T=15$ t, $C=10$ t & 27\,000 u.m.\\
+PL2  & transport & D1$\to$A 200, D1$\to$B 50, D2$\to$B 150, D2$\to$C 200 & 1\,570 u.m.\\
+PL3  & PL, min & $x_1=5$, $x_2=4$ & 31\\
+PL4  & transport & 6 liaisons utilisées (voir PL4) & 1\,020 u.m.\\
+PL5  & PL, max & 3 circuits 1, 4 circuits 2 & 620 u.m.\\
+PL6  & PL, max & 160 A, 480 B par semaine & 140\,800 u.m./sem.\\
+PL7  & PL, min & 12 meubles A, 14 meubles B & 13\,200 €\\
+PL8  & dualité & (a) $x=(1;0{,}75)$, $y=(0;2;4)$ ; (b) $x=(2{,}8125;0{,}75)$, $y=(0{,}625;0;0{,}875;0)$ & 28 ; 19,875\\
+PL9  & PLNE & 26\,206 et 6\,897 barils/jour & 279\,859,20 \$/jour\\
+PL10 & PLNE & 18 Chauncy, 12 Sweet Italian, 27 Molotov & 57 cocktails\\
+PL11 & dualité & 200 A, 200 B ; $u=4\,000$~€, $v=6\,000$~€ & 5\,200\,000 €\\
+\midrule
+PL12 & Lagrange & $x_1=2$, $x_2=3$ ($\lambda=-1$) & 26\\
+PL13 & Lagrange & $PC=5$ km, $PB=4$ km ($AP=6$ km) & 4\,900\,000 u.m.\\
+PL14 & Lagrange & $h=2{,}474$ m, $k=0{,}537$ m & 10,843 m²\\
+PL15 & Lagrange & $R=H=(3V/5\pi)^{1/3}=26{,}73$ m & 11\,223 m²\\
+PL16 & Lagrange & $x=6$, $y=13$ ($\lambda=-2/7$) & 14,448\\
+PL17 & Lagrange & $R=2{,}731$ cm, $H=2R=5{,}462$ cm & 140,60 cm²\\
+PL18 & Lagrange & $x=30$, $y=15$, $z=20$ cm & 9\,000 cm³\\
+PL19 & PNL, inégalités & antenne en $(9{,}79;3{,}85)$ km & 6\,502 h$\cdot$km\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quelques enseignements ressortent de ces exercices :
+\begin{itemize}
+  \item en programmation linéaire, l'optimum est toujours un sommet du polygone des contraintes. La méthode graphique suffit à deux variables, mais \texttt{linprog} devient indispensable dès que le problème grandit (transport, PL2 et PL4) ;
+  \item les problèmes duaux (PL8, PL11) donnent la même valeur optimale que le primal. Leurs variables donnent le prix marginal de chaque ressource : dans PL11, c'est le prix minimal que l'acheteur doit proposer au fabricant pour racheter ses stocks ;
+  \item imposer des valeurs entières (PL9, PL10) peut dégrader légèrement l'objectif par rapport à la relaxation continue. Il faut alors utiliser \texttt{intlinprog} (qui remplace \texttt{IP1}), en réglant ses tolérances pour obtenir le vrai optimum ;
+  \item en non linéaire, la condition de Lagrange traduit la tangence entre la contrainte et une courbe de niveau de l'objectif, ce que montrent les graphes GeoGebra. Elle conduit souvent à des relations simples entre les dimensions : $H=R$ pour l'enceinte, $H=2R$ pour la canette, $z=\frac43y$ pour la boîte ;
+  \item lorsque le domaine n'est pas convexe (PL19), \texttt{fmincon} doit être relancé depuis plusieurs points initiaux pour éviter de s'arrêter sur un optimum local.
+\end{itemize}

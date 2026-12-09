@@ -1,0 +1,3 @@
+R = 26.7301 m ; H = 26.7301 m ; surface min = 11223.31 m^2
+Formule (3V/(5pi))^(1/3) = 26.7301 m
+Multiplicateur fmincon = -0.07482

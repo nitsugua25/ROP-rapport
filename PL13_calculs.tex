@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[french]{babel}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries PL 13 -- Trac\'e d'une autoroute}\\[3pt]
+Calculs sous l'hypoth\`ese que le pivot $P$ appartient au segment $[AB]$.
+\end{center}
+
+On place $A=(0,0)$, $B=(10,0)$ et $C=(10,3)$ (distances en km). On pose $x=AP$, donc $P=(x,0)$ et $0\leq x\leq10$.
+
+\textbf{Distances :}
+\[
+AP=x,\qquad PC=\sqrt{(10-x)^2+3^2}=\sqrt{(10-x)^2+9}.
+\]
+
+\textbf{Objectif \`a minimiser :}
+\[
+f(x)=400\,000x+500\,000\sqrt{(10-x)^2+9}\quad\text{euros},\qquad 0\leq x\leq10.
+\]
+
+\textbf{Calcul du minimum :}
+\[
+f'(x)=400\,000-500\,000\frac{10-x}{\sqrt{(10-x)^2+9}}.
+\]
+En posant $f'(x)=0$ :
+\begin{align*}
+\frac{10-x}{\sqrt{(10-x)^2+9}}&=0{,}8,\\
+(10-x)^2&=0{,}64\bigl((10-x)^2+9\bigr),\\
+0{,}36(10-x)^2&=5{,}76,\\
+10-x&=4,\qquad x=6\ \text{km}.
+\end{align*}
+Alors $AP=6$ km et $PC=\sqrt{4^2+3^2}=5$ km. Le co\^ut minimal vaut
+\[
+f(6)=400\,000\times6+500\,000\times5=2\,400\,000+2\,500\,000=\boxed{4\,900\,000\ \text{euros}}.
+\]
+Comme $f''(x)=\dfrac{4\,500\,000}{((10-x)^2+9)^{3/2}}>0$, il s'agit bien d'un minimum. La solution place $P$ \`a 6 km de $A$.
+
+\textbf{M\'ethode de Lagrange avec $\lambda$.} En coordonn\'ees, $P=(x,y)$ et la contrainte est $g(x,y)=y=0$. On pose
+\[
+f(x,y)=400\,000\sqrt{x^2+y^2}+500\,000\sqrt{(10-x)^2+(3-y)^2},
+\qquad \mathcal{L}(x,y,\lambda)=f(x,y)+\lambda y.
+\]
+Les conditions de stationnarit\'e sont $\partial\mathcal{L}/\partial x=0$, $\partial\mathcal{L}/\partial y=0$ et $y=0$, c'est-\`a-dire
+\begin{align*}
+400\,000\frac{x}{\sqrt{x^2+y^2}}-500\,000\frac{10-x}{\sqrt{(10-x)^2+(3-y)^2}}&=0,\\
+400\,000\frac{y}{\sqrt{x^2+y^2}}+500\,000\frac{y-3}{\sqrt{(10-x)^2+(3-y)^2}}+\lambda&=0,\\
+y&=0.
+\end{align*}
+En rempla\c{c}ant $y=0$ dans la premi\`ere condition, on retrouve $x=6$. La deuxi\`eme condition donne alors $\lambda=300\,000$ (pour la convention $\mathcal{L}=f+\lambda y$). Avec l'autre convention, le signe de $\lambda$ serait oppos\'e.
+
+\textbf{Scripts MATLAB.} Le premier r\'esout le probl\`eme avec \texttt{fmincon}. Le second donne le calcul par multiplicateur de Lagrange.
+
+\lstinputlisting[caption={R\'esolution du PL 13 avec fmincon}]{scripts/anciens/PL13.m}
+\lstinputlisting[caption={Calcul par multiplicateur de Lagrange}]{scripts/anciens/PL13_Lagrange.m}
+
+\textit{La mod\'elisation suppose que $P\in[AB]$, soit $y=0$ et $0\leq x\leq10$. Si la figure originale autorise un pivot hors de $[AB]$, le mod\`ele doit \^etre adapt\'e.}
+\end{document}

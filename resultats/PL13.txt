@@ -1,0 +1,3 @@
+PC = x = 5.0000 km ; PB = y = 4.0000 km ; AP = 6.0000 km
+Cout minimal = 4899999.93
+Multiplicateur fmincon = -50000.03

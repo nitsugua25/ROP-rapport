@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Synthèse RO examen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, chtml: { scale: 1.0 } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+/* VOICE work : fiche de revision pour un examen papier, lue et imprimee
+   IDEA un formulaire d'ingenieur : une page par methode, etapes numerotees, formules encadrees, un exemple chiffre du TD
+   PICTURE en tete, la carte des methodes (quel enonce -> quelle methode -> quoi rendre) ; plus bas, le graphe PERT de l'exercice 1
+   COLOUR fond glace #dff1f7 pour les bandeaux, blanc pour le texte, encre #06222e, rose #ff2e7e pour le critique / l'optimum
+   TYPE Space Grotesk 500/600 pour les titres, Inter pour le texte
+   LAYOUT titre et sommaire en haut, carte des methodes pleine largeur ; puis sections a deux colonnes (etapes | formules) qui s'empilent sous 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c25);--ice:light-dark(#dff1f7,#0b2a36);--ink:light-dark(#06222e,#e3f1f6);--mute:light-dark(#3d5a66,#a9c3cd);--rule:light-dark(#b9d6e0,#24495a);--pink:light-dark(#d4145f,#ff5c97);--box:light-dark(#f2f9fb,#0d2531)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:600}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:.4em}
+h3{font-size:19px;font-weight:600;margin:1.2em 0 .4em}
+p{margin:.5em 0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.ice{background:var(--ice)}
+.head{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.lede{font-size:18px;max-width:62ch;color:var(--mute);margin-top:.6em}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:1.2em;font-weight:500}
+nav a{text-decoration:none;border-bottom:2px solid var(--rule)}
+nav a:hover{border-color:var(--pink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.map td:first-child{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px;white-space:nowrap}
+.map tbody tr:hover{background:var(--box)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+ol.steps{padding-left:1.3em;margin:.4em 0}
+ol.steps li{margin:.35em 0}
+.f{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:12px 16px;margin:.6em 0;overflow-x:auto}
+.f p{margin:.25em 0}
+.ex{border-left:3px solid var(--pink);padding:4px 0 4px 14px;margin:1em 0}
+.ex b:first-child{color:var(--pink)}
+.warn{font-weight:500}
+.k{color:var(--pink);font-weight:600}
+code,pre{font:13.5px/1.5 ui-monospace,Consolas,monospace}
+pre{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:.6em 0}
+section{border-top:1px solid var(--rule)}
+.pert svg{width:100%;min-width:560px;height:auto;display:block}
+.pert text{font:14px Inter,sans-serif;fill:var(--ink)}
+.pert .d{font-size:13px;fill:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.check{columns:2 300px;column-gap:40px;padding-left:1.2em}
+.check li{break-inside:avoid;margin:.3em 0}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.map td:first-child{white-space:normal}}
+@media print{.band{padding:14px 0}nav{display:none}section{break-before:page}.ice{background:#fff}body{font-size:12pt}}
+</style>
+
+</head>
+<body>
+<header class="band ice head">
+ <div class="wrap">
+  <h1>Recherche opérationnelle<br>synthèse des méthodes</h1>
+  <p class="lede">Ce qu'il faut savoir faire à la main pour l'examen papier : reconnaître le type de problème, poser le modèle, dérouler la méthode et conclure avec des unités. Les exemples chiffrés sont ceux des TD, déjà vérifiés sous MATLAB.</p>
+  <nav>
+   <a href="#carte">Carte des méthodes</a><a href="#pert">PERT</a><a href="#cost">PERT-COST</a><a href="#pl">PL graphique</a><a href="#transport">Transport</a><a href="#dual">Dualité</a><a href="#plne">Nombres entiers</a><a href="#lagrange">Lagrange</a><a href="#formules">Formulaire</a><a href="#matlab">MATLAB</a><a href="#check">Check-list</a><a href="rapport.pdf">Rapport PL1-PL19 (PDF)</a>
+  </nav>
+ </div>
+</header>
+
+<div class="band" id="carte">
+ <div class="wrap">
+  <h2>Quel énoncé, quelle méthode</h2>
+  <div class="scroll">
+  <table class="map">
+   <thead><tr><th>Famille</th><th>On la reconnaît à…</th><th>Méthode à la main</th><th>Ce qu'on rend</th></tr></thead>
+   <tbody>
+    <tr><td>PERT</td><td>Tâches, durées, antériorités</td><td>Niveaux, graphe AOA, dates au plus tôt / au plus tard</td><td>Durée minimale, marges, chemin critique, Gantt</td></tr>
+    <tr><td>PERT-COST</td><td>Durées normales / accélérées, coûts, frais indirects par jour</td><td>Coûts marginaux, réduire les tâches critiques les moins chères</td><td>Durée optimale, coût total, bilan économique</td></tr>
+    <tr><td>PL à 2 variables</td><td>Objectif et contraintes linéaires, 2 inconnues</td><td>Polygone des contraintes, sommets, droite d'iso-objectif</td><td>Optimum, valeur, contraintes saturées</td></tr>
+    <tr><td>Transport</td><td>Dépôts → clients, offres, demandes, coûts unitaires</td><td>Modèle \(x_{ij}\), offre \(\le\), demande \(=\)</td><td>Plan d'expédition, coût minimal</td></tr>
+    <tr><td>Dualité</td><td>« Formuler le dual », « prix de rachat des stocks »</td><td>Transposer, échanger max/min et \(\le\)/\(\ge\), écarts complémentaires</td><td>\(y^*\), \(z^*=w^*\), prix marginaux</td></tr>
+    <tr><td>PL en nombres entiers</td><td>Objets indivisibles (barils, cocktails, meubles)</td><td>Relaxation, puis séparation et évaluation</td><td>Optimum entier, écart avec le continu</td></tr>
+    <tr><td>Lagrange</td><td>Objectif non linéaire, contrainte(s) d'égalité</td><td>\(\mathcal L=f+\lambda g\), dérivées nulles, élimination de \(\lambda\)</td><td>Optimum, relation entre variables, \(\lambda\), nature</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</div>
+
+<section class="band" id="pert">
+ <div class="wrap">
+  <h2>PERT : planifier au plus court</h2>
+  <div class="grid2">
+   <div>
+    <ol class="steps">
+     <li><b>Matrice des antériorités</b> : une ligne par tâche, une croix pour chaque tâche qui doit être finie avant.</li>
+     <li><b>Niveaux</b> : niveau 0 pour les tâches sans antériorité. On les raye, et les tâches qui n'ont plus d'antériorité forment le niveau 1, etc.</li>
+     <li><b>Réseau AON</b> (tâches = nœuds), puis <b>graphe PERT AOA</b> (tâches = arcs, étapes = nœuds numérotés).</li>
+     <li><b>Tâche fictive</b> (durée 0, en pointillés) lorsque deux tâches ont des antériorités qui se recouvrent en partie, ou pour éviter deux arcs entre les deux mêmes étapes.</li>
+     <li><b>Dates au plus tôt</b>, de gauche à droite : on prend le <b>max</b> sur les arcs entrants.</li>
+     <li><b>Dates au plus tard</b>, de droite à gauche : on prend le <b>min</b> sur les arcs sortants.</li>
+     <li><b>Marges</b> ; le <b>chemin critique</b> est formé des tâches de marge totale nulle.</li>
+     <li><b>Gantt</b> : chaque tâche au plus tôt, avec sa marge en pointillés.</li>
+    </ol>
+   </div>
+   <div>
+    <div class="f">
+     <p>Tâche \(k=(i\to j)\) de durée \(d_k\) :</p>
+     <p>\[t_j=\max_{i\to j}\,(t_i+d_k)\qquad T_i=\min_{i\to j}\,(T_j-d_k)\]</p>
+     <p>\[\text{MT}_k=T_j-t_i-d_k\qquad \text{ML}_k=t_j-t_i-d_k\]</p>
+     <p class="small">MT : marge totale (retard possible sans retarder le projet). ML : marge libre (retard possible sans retarder la tâche suivante).</p>
+    </div>
+    <div class="f">
+     <p>En PL (annexe 7) : variables = dates des étapes.</p>
+     <p>\[\min\ \sum_i t_i\quad\text{SCQ}\quad t_j-t_i\ge d_k\ \ \forall k=(i\to j),\ \ t\ge0\]</p>
+    </div>
+   </div>
+  </div>
+  <div class="ex">
+   <b>Exemple, partie 1, exercice 1.</b> A 15 ; B 3 (après A, C, E, F) ; C 2 (après A) ; D 8 (après A) ; E 7 ; F 1 (après A) ; G 3 (après A, C, E).
+   La tâche fictive 3→4 est nécessaire car B dépend de C et E (comme G) mais aussi de F.
+  </div>
+  <div class="scroll pert">
+   <svg viewBox="0 0 680 300" role="img" aria-label="Graphe PERT de l'exercice 1">
+    <defs>
+     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+    </defs>
+    <g fill="none" stroke-width="2" style="color:var(--mute)" stroke="currentColor">
+     <line x1="248" y1="150" x2="378" y2="82" marker-end="url(#ar)"/>
+     <line x1="248" y1="156" x2="378" y2="224" marker-end="url(#ar)"/>
+     <line x1="406" y1="92" x2="406" y2="208" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+     <line x1="430" y1="80" x2="590" y2="140" marker-end="url(#ar)"/>
+     <line x1="430" y1="226" x2="590" y2="166" marker-end="url(#ar)"/>
+    </g>
+    <path d="M78,128 Q170,20 380,66" fill="none" stroke="currentColor" style="color:var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
+    <g style="color:var(--pink)" stroke="currentColor" stroke-width="3.5" fill="none">
+     <line x1="84" y1="153" x2="196" y2="153" marker-end="url(#ar)"/>
+     <line x1="248" y1="153" x2="590" y2="153" marker-end="url(#ar)"/>
+    </g>
+    <g stroke="var(--ink)" stroke-width="2" fill="var(--bg)">
+     <circle cx="60" cy="153" r="24"/><circle cx="222" cy="153" r="24"/><circle cx="406" cy="68" r="24"/><circle cx="406" cy="234" r="24"/><circle cx="616" cy="153" r="24"/>
+    </g>
+    <g text-anchor="middle" font-weight="600">
+     <text x="60" y="158">1</text><text x="222" y="158">2</text><text x="406" y="73">3</text><text x="406" y="239">4</text><text x="616" y="158">5</text>
+    </g>
+    <g text-anchor="middle" class="d">
+     <text x="60" y="198">0 | 0</text><text x="222" y="198">15 | 15</text><text x="458" y="56">17 | 20</text><text x="458" y="272">17 | 20</text><text x="616" y="198">23 | 23</text>
+    </g>
+    <g text-anchor="middle">
+     <text x="140" y="143" style="fill:var(--pink)" font-weight="600">A 15</text>
+     <text x="200" y="40">E 7</text>
+     <text x="300" y="98">C 2</text>
+     <text x="300" y="214">F 1</text>
+     <text x="430" y="145" style="fill:var(--pink)" font-weight="600">D 8</text>
+     <text x="380" y="155" class="d">fictive</text>
+     <text x="522" y="96">G 3</text>
+     <text x="522" y="222">B 3</text>
+    </g>
+   </svg>
+  </div>
+  <p class="small">Sous chaque étape : date au plus tôt | date au plus tard. Durée minimale 23 ; chemin critique A → D (en rose). Marges totales : B 3, G 3, C 3, F 4, E 13.</p>
+ </div>
+</section>
+
+<section class="band" id="cost">
+ <div class="wrap">
+  <h2>PERT-COST : accélérer tant que c'est rentable</h2>
+  <div class="grid2">
+   <div>
+    <ol class="steps">
+     <li>Calculer le <b>coût marginal direct</b> de chaque tâche, c'est-à-dire le coût d'un jour gagné.</li>
+     <li>Planifier en durées normales : durée \(D_0\), chemin critique, coût total \(=\sum C_N + C_{ind}\cdot D_0\).</li>
+     <li>Gagner un jour en réduisant la tâche critique de plus faible coût marginal. S'il y a <b>plusieurs chemins critiques</b>, il faut réduire une combinaison de tâches qui les raccourcit <b>tous</b>, et en prendre le coût cumulé.</li>
+     <li>Continuer tant que ce coût est <b>inférieur au coût indirect journalier</b>. Arrêter dès qu'il le dépasse, ou lorsque toutes les tâches critiques sont à leur durée accélérée.</li>
+     <li>Après chaque réduction, refaire les dates : de nouveaux chemins peuvent devenir critiques.</li>
+     <li><b>Bilan</b> : gains sur les frais indirects − surcoûts directs.</li>
+    </ol>
+    <p class="warn">Lorsque le coût marginal est donné par paliers (par exemple 35 le 1<sup>er</sup> jour, 80 le 2<sup>e</sup>), on traite chaque jour comme une réduction séparée, au coût du palier.</p>
+   </div>
+   <div>
+    <div class="f">
+     <p>\[b_k=\frac{C_{A,k}-C_{N,k}}{D_{N,k}-D_{A,k}}\qquad(b_k=0\ \text{si}\ D_N=D_A)\]</p>
+     <p>\[\text{Bilan}=\sum_k b_k\,(D_{N,k}-d_k)\;-\;C_{ind}\,(D_0-D^*)\]</p>
+     <p class="small">Si le bilan est négatif, l'accélération fait gagner de l'argent (c'est la convention du script de l'annexe 7).</p>
+    </div>
+    <div class="f">
+     <p>En PL (annexe 7) : variables = dates des étapes \(t_i\) et durées \(d_k\).</p>
+     <p>\[\min\ C_{ind}\,t_{fin}-\sum_k b_k\,d_k\]</p>
+     <p>\[\text{SCQ}\quad t_j-t_i-d_k\ge0,\qquad D_{A,k}\le d_k\le D_{N,k}\]</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pl">
+ <div class="wrap">
+  <h2>Programmation linéaire : méthode graphique</h2>
+  <div class="grid2">
+   <div>
+    <h3>Modéliser (toujours dans cet ordre)</h3>
+    <ol class="steps">
+     <li><b>Variables</b> : ce qu'on décide, avec leur unité (t/semaine, barils/jour…).</li>
+     <li><b>Objectif</b> : max ou min, et dans quelle unité.</li>
+     <li><b>Contraintes</b>, chacune écrite en mots : ressource utilisée \(\le\) disponible, besoin couvert \(\ge\) demande.</li>
+     <li><b>Bornes</b> : \(x\ge0\), plafonds (commandes, ventes), intégralité éventuelle.</li>
+    </ol>
+    <h3>Résoudre à deux variables</h3>
+    <ol class="steps">
+     <li>Tracer chaque droite à partir de ses intersections avec les axes : \(x_1=b/a_1\) et \(x_2=b/a_2\).</li>
+     <li>Trouver le côté admissible en testant l'origine : si \((0,0)\) vérifie la contrainte, on garde son côté.</li>
+     <li>Le <b>polygone</b> est l'intersection de tous les demi-plans.</li>
+     <li><b>Sommets</b> : résoudre le système 2×2 des deux droites qui se coupent.</li>
+     <li>Calculer \(z\) à chaque sommet, dans un tableau, ou faire glisser la droite d'iso-objectif (pente \(-c_1/c_2\)) jusqu'au dernier point de contact.</li>
+     <li>Conclure : solution, valeur, <b>contraintes saturées</b> (ressources épuisées) et <b>marges</b> sur les autres.</li>
+    </ol>
+   </div>
+   <div>
+    <div class="f">
+     <p>\[\max\ z=c^{\mathsf T}x\quad\text{SCQ}\quad Ax\le b,\ \ x\ge0\]</p>
+     <p class="small">Un « \(\ge\) » devient un « \(\le\) » en multipliant par \(-1\). Un max se résout comme le min de \(-z\).</p>
+    </div>
+    <h3>Cas particuliers</h3>
+    <ul>
+     <li><b>Domaine vide</b> : contraintes incompatibles, pas de solution.</li>
+     <li><b>Domaine non borné</b> : un max peut être infini ; un min peut encore exister.</li>
+     <li><b>Infinité de solutions</b> : la droite d'iso-objectif est parallèle à une arête optimale.</li>
+     <li>L'optimum est <b>toujours en un sommet</b> (ou sur toute une arête).</li>
+    </ul>
+    <div class="ex">
+     <b>Exemple PL1 (fonderie).</b> \(\max\ 1000T+1200C\), SCQ \(8T+4C\le160\), \(4T+6C\le120\), \(T\le34\), \(C\le14\).
+     Sommets : (0;0) → 0 ; (20;0) → 20 000 ; <span class="k">(15;10) → 27 000</span> ; (9;14) → 25 800 ; (0;14) → 16 800.
+     On trouve (15;10) en soustrayant : \(2\times(4T+6C=120)-(8T+4C=160)\) donne \(8C=80\).
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="transport">
+ <div class="wrap">
+  <h2>Problème de transport</h2>
+  <div class="grid2">
+   <div>
+    <p>\(m\) dépôts d'offre \(s_i\), \(n\) clients de demande \(d_j\), coût unitaire \(c_{ij}\). On a \(m\times n\) variables \(x_{ij}\) = quantité envoyée de \(i\) vers \(j\).</p>
+    <div class="f">
+     <p>\[\min\sum_{i,j}c_{ij}x_{ij}\quad\text{SCQ}\quad\sum_j x_{ij}\le s_i,\quad\sum_i x_{ij}=d_j,\quad x_{ij}\ge0\]</p>
+    </div>
+    <p>Si \(\sum s_i=\sum d_j\) (problème <b>équilibré</b>), les contraintes d'offre deviennent des égalités. Si \(\sum s_i<\sum d_j\), le problème est impossible.</p>
+   </div>
+   <div>
+    <div class="ex">
+     <b>Raisonner sur les écarts (PL2).</b> Coût de D2 − coût de D1 : +0,4 pour A, +0,2 pour B, −0,4 pour C. D1 (250 conteneurs) sert donc A en priorité (200), puis B (50) ; D2 fait le reste.
+     Coût : \(600+110+360+500=\) <span class="k">1 570</span>.
+    </div>
+    <p class="small">Avec des données entières, la solution d'un problème de transport est automatiquement entière : pas besoin de PLNE.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="dual">
+ <div class="wrap">
+  <h2>Dualité</h2>
+  <div class="grid2">
+   <div>
+    <div class="scroll">
+    <table>
+     <thead><tr><th>Primal (max)</th><th>Dual (min)</th></tr></thead>
+     <tbody>
+      <tr><td>\(n\) variables \(x_j\ge0\)</td><td>\(n\) contraintes \(\ge\)</td></tr>
+      <tr><td>\(m\) contraintes \(\le\)</td><td>\(m\) variables \(y_i\ge0\)</td></tr>
+      <tr><td>coefficients de l'objectif \(c\)</td><td>seconds membres</td></tr>
+      <tr><td>seconds membres \(b\)</td><td>coefficients de l'objectif</td></tr>
+      <tr><td>matrice \(A\)</td><td>matrice \(A^{\mathsf T}\)</td></tr>
+      <tr><td>contrainte \(=\)</td><td>variable \(y_i\) libre</td></tr>
+      <tr><td>contrainte \(\ge\)</td><td>multiplier par \(-1\) avant de transposer</td></tr>
+     </tbody>
+    </table>
+    </div>
+    <div class="f">
+     <p>\[\max\{c^{\mathsf T}x:Ax\le b,\,x\ge0\}\ \longleftrightarrow\ \min\{b^{\mathsf T}y:A^{\mathsf T}y\ge c,\,y\ge0\}\]</p>
+     <p>Dualité forte : \(\ c^{\mathsf T}x^*=b^{\mathsf T}y^*\)</p>
+    </div>
+   </div>
+   <div>
+    <h3>Trouver \(y^*\) à partir de \(x^*\)</h3>
+    <ol class="steps">
+     <li>Si une contrainte primale n'est pas saturée en \(x^*\), sa variable duale est nulle : \(y_i=0\).</li>
+     <li>Si \(x_j^*>0\), la contrainte duale \(j\) est saturée (égalité).</li>
+     <li>Résoudre le petit système obtenu, puis vérifier que \(w^*=z^*\).</li>
+    </ol>
+    <div class="f"><p>Écarts complémentaires : \(\ y_i\,(b_i-a_i x)=0,\qquad x_j\,(a_j^{\mathsf T}y-c_j)=0\)</p></div>
+    <p><b>Interprétation</b> : \(y_i^*\) est le <b>prix marginal</b> de la ressource \(i\), c'est-à-dire le gain obtenu avec une unité de plus.</p>
+    <div class="ex">
+     <b>PL11 : fabricant (primal) et acheteur (dual).</b> \(\max 16000x+10000y\) SCQ \(x+y\le400\), \(2x+y\le600\) → \(x=y=200\), CA 5,2 M€.
+     Dual : \(\min 400u+600v\) SCQ \(u+2v\ge16000\), \(u+v\ge10000\). Comme \(x,y>0\), les deux contraintes duales sont des égalités, d'où <span class="k">\(u=4000\), \(v=6000\)</span> et \(w=5{,}2\) M€. C'est le prix minimal du rachat des stocks.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plne">
+ <div class="wrap">
+  <h2>Programmes en nombres entiers</h2>
+  <div class="grid2">
+   <div>
+    <ol class="steps">
+     <li>Résoudre la <b>relaxation continue</b> : elle donne une borne (\(z_{entier}\le z_{continu}\) pour un max).</li>
+     <li>Si la solution est entière, c'est terminé.</li>
+     <li>Sinon, <b>brancher</b> sur une variable fractionnaire : \(x_j\le\lfloor x_j^*\rfloor\) ou \(x_j\ge\lceil x_j^*\rceil\), et résoudre les deux sous-problèmes.</li>
+     <li><b>Élaguer</b> une branche dont la borne est moins bonne que la meilleure solution entière déjà trouvée.</li>
+    </ol>
+    <p class="warn">Arrondir la solution continue ne suffit pas : le point arrondi peut violer une contrainte ou ne pas être optimal. Il faut toujours vérifier les contraintes et comparer les points voisins.</p>
+   </div>
+   <div>
+    <div class="ex">
+     <b>PL9 (raffinerie).</b> Le continu donne (26 206,9 ; 6 896,55), soit 279 862,07 $. L'optimum entier est <span class="k">(26 206 ; 6 897)</span>, soit 279 859,20 $ par jour. Le point (26 207 ; 6 897) viole la contrainte du kérosène.
+    </div>
+    <div class="ex">
+     <b>PL10 (cocktails), borne par ressource.</b> Le whisky permet au plus 18 cocktails, la vodka 27 et le cognac 12, donc \(z\le57\). La solution (18 ; 0 ; 12 ; 27 ; 0) atteint 57 : elle est optimale.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lagrange">
+ <div class="wrap">
+  <h2>Multiplicateurs de Lagrange</h2>
+  <div class="grid2">
+   <div>
+    <ol class="steps">
+     <li>Modéliser : variables (unités), \(f\) à optimiser, contrainte écrite sous la forme \(g(x)=0\).</li>
+     <li>Former \(\mathcal L=f+\lambda g\), avec un \(\lambda\) par contrainte.</li>
+     <li>Écrire \(\partial\mathcal L/\partial x_i=0\) pour chaque variable, et \(g=0\).</li>
+     <li><b>Éliminer \(\lambda\)</b> (en faisant le rapport de deux équations) : on obtient une relation simple entre les variables.</li>
+     <li>Injecter cette relation dans la contrainte, puis calculer les variables, \(\lambda\) et \(f^*\).</li>
+     <li><b>Vérifier la nature</b> : substituer pour se ramener à une variable et étudier le signe de \(f''\), ou comparer aux bornes du domaine.</li>
+     <li><b>Interpréter</b> : la courbe de niveau de \(f\) est tangente à la contrainte en l'optimum.</li>
+    </ol>
+   </div>
+   <div>
+    <div class="f">
+     <p>\[\nabla f=-\lambda\,\nabla g\qquad\text{(gradients colinéaires)}\]</p>
+     <p>Pour \(g=h(x)-b\) : \(\ \dfrac{df^*}{db}=-\lambda\). \(|\lambda|\) mesure ce que rapporte une unité de ressource en plus.</p>
+     <p>Deux contraintes : \(\mathcal L=f+\lambda g_1+\mu g_2\).</p>
+    </div>
+    <div class="ex">
+     <b>PL16.</b> \(\max 2\ln(1+x)+4\ln(1+y)\) SCQ \(x+y=19\). On a \(\frac{2}{1+x}=-\lambda=\frac{4}{1+y}\), donc \(1+y=2(1+x)\). D'où <span class="k">\(x=6\), \(y=13\)</span>, \(\lambda=-2/7\) et \(E^*=14{,}45\).
+    </div>
+    <div class="ex">
+     <b>PL12.</b> \(\max 4x_1+6x_2\) SCQ \(x_1^2+x_2^2=13\) : \(x_1=-2/\lambda\), \(x_2=-3/\lambda\), \(\lambda=-1\) → (2 ; 3), \(f^*=26\).
+    </div>
+    <p class="small">Contraintes d'inégalité (PL19) : si l'optimum sans contrainte respecte déjà les contraintes, elles sont inactives et leurs multiplicateurs sont nuls.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="formules">
+ <div class="wrap">
+  <h2>Formulaire géométrique et résultats classiques</h2>
+  <div class="grid2">
+   <div class="scroll">
+    <table>
+     <thead><tr><th>Solide</th><th>Volume</th><th>Surface</th></tr></thead>
+     <tbody>
+      <tr><td>Cylindre (r, h)</td><td>\(\pi r^2h\)</td><td>paroi \(2\pi rh\), chaque fond \(\pi r^2\)</td></tr>
+      <tr><td>Cône (r, h)</td><td>\(\frac13\pi r^2h\)</td><td>paroi \(\pi r\sqrt{r^2+h^2}\)</td></tr>
+      <tr><td>Sphère (R)</td><td>\(\frac43\pi R^3\)</td><td>\(4\pi R^2\)</td></tr>
+      <tr><td>Hémisphère (R)</td><td>\(\frac23\pi R^3\)</td><td>\(2\pi R^2\) (sans le disque)</td></tr>
+      <tr><td>Boîte (x, y, z)</td><td>\(xyz\)</td><td>\(2(xy+xz+yz)\) si fermée</td></tr>
+      <tr><td>Distance</td><td colspan="2">\(\sqrt{(x-a)^2+(y-b)^2}\)</td></tr>
+     </tbody>
+    </table>
+    </div>
+   <div class="scroll">
+    <table>
+     <thead><tr><th>Exercice</th><th>Relation à l'optimum</th></tr></thead>
+     <tbody>
+      <tr><td>Canette, 2 fonds (PL17)</td><td>\(H=2R\), \(R=(V/2\pi)^{1/3}\)</td></tr>
+      <tr><td>Réacteur, base + dôme (PL15)</td><td>\(H=R\), \(V=\frac53\pi R^3\)</td></tr>
+      <tr><td>Trémie ouverte (PL14)</td><td>\(k=2r/\sqrt5\)</td></tr>
+      <tr><td>Boîte avec \(x=2y\) (PL18)</td><td>\(z=\frac43y\)</td></tr>
+      <tr><td>Autoroute (PL13)</td><td>\(\frac{PB}{PC}=\frac{400\,000}{500\,000}=0{,}8\)</td></tr>
+     </tbody>
+    </table>
+    <p class="small">Dérivées utiles : \((\ln(1+x))'=\frac1{1+x}\) ; \((\sqrt u)'=\frac{u'}{2\sqrt u}\).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="matlab">
+ <div class="wrap">
+  <h2>Syntaxe MATLAB à connaître</h2>
+  <div class="grid2">
+<pre>% PL (annexe 4) : linprog minimise
+[x, fval] = linprog(f, A, b, Aeq, beq, lb, ub);
+% max z = c'x  ->  f = -c, puis z = -fval
+% contrainte >=  ->  multiplier la ligne par -1
+
+% Dual (annexe 2)
+[y, w] = linprog(bP, -AP', -OP, [], [], zeros(m,1), []);
+
+% Nombres entiers (IP1 -> intlinprog)
+[x, fval] = intlinprog(f, intcon, A, b, Aeq, beq, lb, ub);</pre>
+<pre>% Non lineaire (annexe 6)
+x0 = [1 1];  lb = [0 0];  ub = [];
+A = []; B = []; Aeq = []; Beq = [];
+obj = @(x) -(4*x(1) + 6*x(2));      % max -> min de -f
+[x, fval] = fmincon(obj, x0, A, B, Aeq, Beq, ...
+                    lb, ub, @OPTcontNL);
+
+function [c, ceq] = OPTcontNL(x)
+ceq = x(1)^2 + x(2)^2 - 13;   % egalites   ceq(x) = 0
+c   = [];                     % inegalites c(x) <= 0
+end</pre>
+  </div>
+ </div>
+</section>
+
+<section class="band ice" id="check">
+ <div class="wrap">
+  <h2>Check-list de copie</h2>
+  <ol class="check">
+   <li>Variables définies avec leur unité.</li>
+   <li>Sens de l'optimisation (max ou min) écrit explicitement.</li>
+   <li>Chaque contrainte justifiée en une phrase.</li>
+   <li>Bornes et non-négativité, intégralité si les objets sont indivisibles.</li>
+   <li>Tableau des sommets avec la valeur de z (PL graphique).</li>
+   <li>Solution vérifiée dans toutes les contraintes.</li>
+   <li>Contraintes saturées et marges indiquées.</li>
+   <li>Dual : nombre de variables = nombre de contraintes du primal, et \(z^*=w^*\).</li>
+   <li>Lagrange : \(\lambda\) calculé et nature de l'extremum justifiée.</li>
+   <li>PERT : dates au plus tôt et au plus tard sur chaque étape, chemin critique surligné.</li>
+   <li>PERT-COST : arrêt justifié (coût marginal &gt; coût indirect), bilan chiffré.</li>
+   <li>Phrase de conclusion chiffrée, avec les unités.</li>
+  </ol>
+ </div>
+</section>
+
+</body>
+</html>
