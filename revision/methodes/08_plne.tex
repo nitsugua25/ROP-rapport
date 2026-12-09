@@ -1,0 +1,41 @@
+\chapter{Programmation en nombres entiers, pas à pas}
+
+\section{Quand ?}
+Quand les inconnues comptent des objets indivisibles : voitures, meubles, cocktails, barils comptés à l'unité. On ajoute $x\in\mathbb N$ au modèle.
+
+\begin{enonce}[Exemple]
+$\max\ z=5x+4y$ \quad SCQ \quad $6x+4y\le24$,\quad $x+2y\le6$,\quad $x,y\in\mathbb N$.
+\end{enonce}
+
+\section{Étape 1 : la relaxation continue}
+On oublie l'intégralité et on résout la PL comme d'habitude : optimum $(3;1{,}5)$, $z=21$. C'est une \textbf{borne} : la solution entière ne peut pas faire mieux que 21.
+
+\section{Pourquoi ne pas simplement arrondir ?}
+$(3;2)$ est interdit ($6\cdot3+4\cdot2=26>24$) ; $(3;1)$ est permis mais donne seulement 19. L'arrondi peut être impossible ou pas optimal.
+
+\section{Étape 2 : séparer (brancher)}
+$y=1{,}5$ n'est pas entier. Comme il n'y a pas d'entier entre 1 et 2, toute solution entière vérifie soit $y\le1$, soit $y\ge2$. On résout les deux sous-problèmes :
+\begin{center}
+\begin{tikzpicture}[level distance=1.6cm,sibling distance=4.6cm,every node/.style={draw=encre,rounded corners=2pt,align=center,font=\small,fill=white},
+  edge from parent/.style={draw=encre!70,-{Stealth}}]
+\node {Racine\\$(3;1{,}5)$, $z=21$}
+  child {node {$y\le1$\\$(3{,}33;1)$, $z=20{,}67$}
+    child {node {$x\le3$\\$(3;1)$, $z=19$\\entier}}
+    child {node[draw=crit,thick] {$x\ge4$\\$(4;0)$, $z=20$\\\textbf{entier, meilleur}}}}
+  child {node {$y\ge2$\\$(2;2)$, $z=18$\\entier}};
+\end{tikzpicture}
+\end{center}
+
+\section{Étape 3 : évaluer et élaguer}
+\begin{enumerate}
+\item Branche $y\ge2$ : $(2;2)$ est entier, $z=18$. C'est une première solution (on la garde en mémoire).
+\item Branche $y\le1$ : $(3{,}33;1)$, $z=20{,}67>18$, elle peut encore donner mieux. $x$ n'est pas entier : on sépare en $x\le3$ et $x\ge4$.
+\item $x\le3$ : $(3;1)$, $z=19$, entier. $x\ge4$ : $(4;0)$, $z=20$, entier et meilleur.
+\item Plus aucune branche ne peut dépasser 20 : c'est fini.
+\end{enumerate}
+On \textbf{élague} (on arrête d'explorer) une branche impossible, ou dont la valeur est déjà moins bonne que la meilleure solution entière connue.
+\ggbfig[0.58]{M_PLNE}{Points entiers, relaxation $(3;1{,}5)$ et optimum entier $(4;0)$ sur la droite $z=20$}
+\res{Optimum entier : $x=4$, $y=0$, $z=20$, alors que la relaxation donnait 21.}
+
+\section{L'astuce de la borne par ressource (PL10, cocktails)}
+Parfois, une borne simple suffit : chaque ressource limite le nombre de produits qui l'utilisent. Dans PL10, le whisky permet au plus 18 cocktails, la vodka 27 et le cognac 12, donc $z\le57$. Si on trouve une solution entière qui atteint 57, elle est forcément optimale.

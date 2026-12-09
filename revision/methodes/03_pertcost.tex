@@ -1,0 +1,69 @@
+\chapter{PERT-COST (méthode CPM), pas à pas}
+
+\section{De quoi parle-t-on ?}
+On peut \textbf{accélérer} une tâche en y mettant plus de moyens (machines, personnel), mais cela coûte plus cher. En face, chaque jour de projet coûte des \textbf{frais généraux} (loyer, chauffage, encadrement). Le PERT-COST cherche le meilleur compromis : la durée qui rend le \textbf{coût total} minimal.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Symbole & Signification\\ \midrule
+$t_N$, $C_N$ & durée normale et coût direct normal de la tâche\\
+$t_A$, $C_A$ & durée accélérée (minimale) et coût direct accéléré\\
+$b_i=\dfrac{C_A-C_N}{t_N-t_A}$ & \textbf{coût marginal direct} : prix d'un jour gagné sur la tâche $i$\\
+$C$ & \textbf{coût marginal indirect} : frais généraux par jour de projet\\
+$T_{cc}$ & durée du chemin critique = durée du projet\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Idée clé :} gagner un jour sur le projet fait économiser $C$ de frais généraux. Cela vaut la peine tant que ce jour coûte moins que $C$ en coûts directs. Et seul un raccourcissement des tâches \emph{critiques} fait gagner du temps.
+
+\begin{enonce}[Exemple utilisé dans tout le chapitre]
+A (5 $\to$ 3 jours, $b=30$), B (4 $\to$ 2, $b=25$), C (3 $\to$ 2, $b=50$, après A), D (3 $\to$ 1, $b=20$, après B). Frais généraux : $C=60$ par jour.
+\end{enonce}
+
+\section{Étape 1 : coûts marginaux}
+Si l'énoncé donne $C_N$ et $C_A$, on calcule $b_i$. Exemple (exercice 2 du cours) : tâche C, $t_N=7$, $t_A=4$, $C_N=90$, $C_A=150$, donc $b=\frac{150-90}{7-4}=20$ par jour. Une tâche avec $t_N=t_A$ est \textbf{incompressible}.
+
+\section{Étape 2 : le PERT en durées normales}
+On fait le PERT classique (chapitre précédent) avec les durées normales. Ici : chemin A--C $=5+3=8$ jours, chemin B--D $=4+3=7$ jours, donc $T_{cc}=8$ et seul A--C est critique.
+\graphe[0.45]{mcost_etat0}
+\textbf{Bilan de départ :} Direct (surcoûts) $=0$ ; Indirect $=60\times8=480$ ; Total $=480$.
+
+\section{Étape 3 : les boucles du CPM}
+À chaque boucle, on répond à 4 questions :
+\begin{enumerate}
+\item \textbf{Quels chemins sont critiques ?}
+\item \textbf{Quelles tâches peut-on encore réduire ?} Les tâches critiques qui ne sont pas déjà à leur durée accélérée : ce sont les « candidates », notées avec leur $b_i$ entre crochets.
+\item \textbf{Quelle réduction est la moins chère ?} S'il y a \emph{un} chemin critique : la candidate de plus petit $b_i$. S'il y en a \emph{plusieurs} : il faut raccourcir \emph{tous} les chemins critiques d'un jour ; on choisit une tâche par chemin (ou une tâche commune à plusieurs chemins) et on additionne leurs $b_i$. On prend la combinaison la moins chère.
+\item \textbf{Est-ce rentable ?} Si ce coût est \textbf{inférieur à $C$}, on réduit d'un jour et on refait le bilan. Sinon, \textbf{STOP}.
+\end{enumerate}
+
+\paragraph{Boucle 1 ($T_{cc}=8$)} Chemin critique A--C. Candidates [A(30) C(50)]. La moins chère est A : $30<60$, on réduit A d'un jour.
+Bilan : Direct $=30$ ; Indirect $=60\times7=420$ ; Total $=450$.
+\graphe[0.45]{mcost_etat1}
+
+\paragraph{Boucle 2 ($T_{cc}=7$)} Maintenant A--C (7) et B--D (7) sont \textbf{tous deux critiques}. Pour gagner un jour, il faut raccourcir les deux. Combinaisons possibles (une tâche de chaque chemin) :
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+Combinaison & A+B & A+D & C+B & C+D\\ Coût & $30+25=55$ & $30+20=\mathbf{50}$ & $50+25=75$ & $50+20=70$\\ \bottomrule
+\end{tabular}
+\end{center}
+A+D coûte 50, moins que $C=60$ : on réduit A et D d'un jour.
+Bilan : Direct $=30+50=80$ ; Indirect $=60\times6=360$ ; Total $=440$.
+\graphe[0.45]{mcost_etat2}
+
+\paragraph{Boucle 3 ($T_{cc}=6$)} A est à 3 jours, sa durée accélérée : elle n'est plus candidate. Sur A--C il ne reste que C (50) ; sur B--D, B (25) ou D (20). La meilleure combinaison est C+D $=70\ge60$ : \textbf{STOP}.
+
+\section{Étape 4 : bilan et courbe}
+\begin{center}\gen{mcost_boucles}\end{center}
+\gen{mcost_bilan}
+\begin{center}\gen{mcost_courbe}\end{center}
+La courbe descend tant qu'on accélère pour moins de $C$ par jour, puis remonte : l'optimum est son point le plus bas. C'est exactement la courbe du corrigé COST90 du prof.
+
+\section{Cas particuliers}
+\begin{itemize}
+\item \textbf{Coûts par paliers} (exercice 1 du cours : B coûte 35 le 1\textsuperscript{er} jour, 80 le 2\textsuperscript{e}) : après chaque jour gagné, on met à jour le $b_i$ de la tâche.
+\item \textbf{Tâche commune à plusieurs chemins critiques} : la réduire raccourcit tous ces chemins pour un seul surcoût. C'est souvent la bonne affaire (exercice 3 du cours : B est commune aux trois chemins critiques).
+\item \textbf{Un chemin critique n'a plus aucune tâche réductible} : on ne peut plus gagner de temps, STOP (exercice 2 du cours).
+\item \textbf{Égalité} $b=C$ : réduire ne change pas le coût total ; on s'arrête (le prof arrête quand le surcoût dépasse ou égale $C$).
+\end{itemize}
+\begin{piege}
+La « mauvaise méthode » consiste à tout passer en durée accélérée. Dans l'exemple du cours (06/10), le projet passe de 20 à 6 jours mais coûte 1\,000 € de plus. Le CPM, lui, gagne 5 jours \emph{et} 1\,500 €.
+\end{piege}

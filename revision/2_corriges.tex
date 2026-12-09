@@ -235,6 +235,7 @@ $z$ [k€] & \textbf{15\,000} & 14\,760 & 14\,600 & 13\,400\\ \bottomrule
 \end{tabular}
 \end{center}
 \res{Acheter \textbf{15 TWh à P1 et 3 TWh à P3} (rien chez P2) : marge maximale \textbf{15\,000 k€}. Marché et contrainte renouvelable saturés. Prix dual du renouvelable : 444 k€ par TWh exigé en plus.}
+\ggbfig[0.6]{GREEN}{Green réduit à $(x_2;x_3)$ : domaine, droite d'iso-perte et optimum $(0;3)$}
 \begin{piege}
 Prendre $x_3=4$ (tout le stock de P3) respecte les contraintes mais ne donne que 14\,600 k€ : la contrainte est « au moins 25 % », il ne faut pas acheter plus de renouvelable que nécessaire.
 \end{piege}
@@ -247,6 +248,7 @@ Prendre $x_3=4$ (tout le stock de P3) respecte les contraintes mais ne donne que
 \[\textstyle\sum d_{ij}x_{ij}=3a+b+39\,500\quad\SCQ 0\le a\le4\,500,\ 0\le b\le3\,000,\ 3\,500\le a+b\le7\,000.\]
 Sommets : $(3\,500;0)\to50\,000$ ; $\mathbf{(500;3\,000)\to44\,000}$ ; $(4\,000;3\,000)\to54\,500$ ; $(4\,500;2\,500)\to56\,000$ ; $(4\,500;0)\to53\,000$.
 \paragraph{Raisonnement direct} Y est plus proche de toutes les stations ; l'économie qu'il apporte vaut $7-3=4$ pour A, $6-4=2$ pour B, $3-2=1$ pour C : ses 4\,000 L vont donc à A.
+\ggbfig[0.6]{FUEL}{Fuel réduit à $(a;b)$ : domaine et droite d'iso-coût passant par l'optimum $(500;3\,000)$}
 \res{Y $\to$ A : 4\,000 L ; X $\to$ A : 500 L, X $\to$ B : 3\,000 L, X $\to$ C : 3\,500 L. Coût minimal $(7\cdot500+6\cdot3\,000+3\cdot3\,500+3\cdot4\,000)/10=\mathbf{4\,400}$ unités.}
 
 \section{PL à trois variables : passer au dual, puis le simplexe}
@@ -254,6 +256,7 @@ Sommets : $(3\,500;0)\to50\,000$ ; $\mathbf{(500;3\,000)\to44\,000}$ ; $(4\,000;
 \[\text{Primal : }\max\ 3x_1+5x_2+4x_3\ \SCQ\begin{cases}2x_1+2x_2+x_3\le3&(y_1)\\x_1+2x_2+4x_3\le5&(y_2)\end{cases}\quad x\ge0\]
 \[\text{Dual : }\min\ 3y_1+5y_2\ \SCQ\begin{cases}2y_1+y_2\ge3&(x_1)\\2y_1+2y_2\ge5&(x_2)\\y_1+4y_2\ge4&(x_3)\end{cases}\quad y\ge0\]
 \paragraph{Résolution graphique du dual} Sommets du domaine (non borné vers le haut) : $(0;3)\to15$ ; $(0{,}5;2)\to11{,}5$ ; $\mathbf{(2;0{,}5)\to8{,}5}$ ; $(4;0)\to12$. Le minimum est en $(2;0{,}5)$, intersection de $2y_1+2y_2=5$ et $y_1+4y_2=4$.
+\ggbfig[0.6]{DUAL3D}{Dual à deux variables : domaine (au-dessus des trois droites), droite $w=8{,}5$ et optimum $(2;0{,}5)$}
 \paragraph{Retour au primal (écarts complémentaires)} $y_1,y_2>0$ : les deux contraintes primales sont saturées. La 1\textsuperscript{re} contrainte duale n'est pas saturée ($2\cdot2+0{,}5=4{,}5>3$) : $x_1=0$. Il reste $2x_2+x_3=3$ et $2x_2+4x_3=5$, d'où $3x_3=2$.
 \res{$x_1=0$, $x_2=7/6$, $x_3=2/3$ ; $z^*=w^*=\mathbf{8{,}5}$. Prix marginaux : $y_1=2$, $y_2=0{,}5$.}
 \paragraph{Même problème par le simplexe} On ajoute les variables d'écart $s_1,s_2$ ; à chaque itération, on fait entrer la variable de coefficient le plus négatif dans la ligne $z$ et sortir celle du plus petit rapport $b_i/a_{ie}>0$.
@@ -293,6 +296,7 @@ La ligne $z$ finale donne aussi la solution duale sous les variables d'écart : 
 \[\frac{\partial\mathcal L}{\partial I_H}=4I_H+\lambda=0,\qquad\frac{\partial\mathcal L}{\partial I_C}=2I_C+\lambda=0\ \Rightarrow\ 4I_H=2I_C\ \Rightarrow\ I_C=2I_H.\]
 Dans la contrainte : $3I_H=250$.
 \res{$I_H=83{,}3$ A (hydro), $I_C=166{,}7$ A (charbon), $I_1=200$ A, $I_2=50$ A. Pertes minimales $2\cdot83{,}3^2+166{,}7^2=\mathbf{41{,}7}$ kW ; $\lambda=-333$ W/A. La ligne la plus résistante porte le moins de courant.}
+\ggbfig[0.55]{RESEAU}{Réseau : la courbe de pertes minimale est tangente à la droite $I_H+I_C=250$ en $(83{,}3;166{,}7)$}
 \begin{piege}
 Ne pas inverser : $4I_H=2I_C$ donne $I_C=2I_H$, donc c'est le \emph{charbon} (ligne courte, $R=1$) qui fournit 167 A.
 \end{piege}
@@ -305,6 +309,7 @@ Ne pas inverser : $4I_H=2I_C$ donne $I_C=2I_H$, donc c'est le \emph{charbon} (li
 \[y^2+2\lambda x=0,\qquad 2xy+2\lambda y=0\ \Rightarrow\ \lambda=-x\ \Rightarrow\ y^2=2x^2.\]
 Dans la contrainte : $3x^2=4r^2$.
 \res{$x=\dfrac{2r}{\sqrt3}\approx1{,}155\,r$, $y=2r\sqrt{\dfrac23}\approx1{,}633\,r$, soit $\dfrac yx=\sqrt2$. Résistance maximale $\dfrac{16r^3}{3\sqrt3}\approx3{,}08\,r^3$.}
+\ggbfig[0.5]{RDM}{Poutre ($r=1$) : la courbe $xy^2=3{,}08$ est tangente au cercle $x^2+y^2=4$}
 
 \section{Profit agricole}
 \paragraph{Inconnues} $x$, $y\ge0$ : acres plantés en céréale 1 et 2. \paragraph{Objectif} $\max\ P=600x+800y-x^2-2y^2-2xy$ [\$].
@@ -313,6 +318,7 @@ Dans la contrainte : $3x^2=4r^2$.
 \[600-2x-2y+\lambda=0,\qquad800-4y-2x+\lambda=0\ \Rightarrow\ 200-2y=0\ \Rightarrow\ y=100,\ x=400,\ \lambda=400.\]
 On obtient $P=60\,000$ \$. Mais $\lambda>0$ signifie que la contrainte \emph{coûte} : chaque acre planté en plus fait perdre de l'argent. Sans contrainte ($\nabla P=0$) : $600-2x-2y=0$ et $800-4y-2x=0$ donnent $(200;100)$ et $P=100\,000$ \$. Ce point respecte $x+y\le500$ et $P$ est concave (hessienne $\begin{psmallmatrix}-2&-2\\-2&-4\end{psmallmatrix}$, déterminant $4>0$, trace $<0$) : c'est le maximum global.
 \res{Si la terre doit être entièrement plantée : $x=400$, $y=100$, profit \textbf{60\,000 \$}. Si l'on peut laisser des terres en friche ($x+y\le500$) : planter \textbf{200 acres de céréale 1 et 100 de céréale 2}, profit maximal \textbf{100\,000 \$}.}
+\ggbfig[0.55]{AGRI}{Profit agricole : maximum libre $(200;100)$ et point $(400;100)$ si toute la terre est plantée}
 
 \section{Profit de production}
 \paragraph{Objectif} profit $=$ recettes $-$ coût $=x+3y-(5x^2+5y^2-2xy-2x-1000)=3x+3y-5x^2-5y^2+2xy+1000$.
@@ -321,24 +327,14 @@ On obtient $P=60\,000$ \$. Mais $\lambda>0$ signifie que la contrainte \emph{co�
 \[3-10x+2y+\lambda=0,\qquad 3-10y+2x+\lambda=0\ \Rightarrow\ -12x+12y=0\ \Rightarrow\ x=y=10,\ \lambda=77.\]
 Vérification : avec $y=20-x$, le profit vaut $-12x^2+240x-940$, parabole de sommet $x=10$ : c'est bien un maximum.
 \res{Produire \textbf{10 articles $x$ et 10 articles $y$} par jour ; profit maximal \textbf{260 €} (avec le coût tel qu'il est écrit dans l'énoncé).}
+\ggbfig[0.5]{PROFIT}{Profit de production : la courbe de niveau 260 est tangente à la droite $x+y=20$ en $(10;10)$}
 
 \section{$\max\ x+y$ sur un cercle}
 La contrainte s'écrit $(x-1)^2+(y-1)^2=1$ : cercle de centre $(1;1)$ et de rayon 1, tangent aux deux axes.
 \[\mathcal L=x+y+\lambda(x^2+y^2-2x-2y+1):\quad 1+\lambda(2x-2)=0,\quad 1+\lambda(2y-2)=0\ \Rightarrow\ x=y.\]
 Dans la contrainte : $2(x-1)^2=1$, donc $x-1=\pm\frac1{\sqrt2}$. Le maximum correspond au signe $+$.
 \res{$x=y=1+\frac{\sqrt2}2\approx1{,}707$, $\max(x+y)=2+\sqrt2\approx3{,}414$, $\lambda=-\frac{1}{\sqrt2}$. (L'autre point, $x=y=1-\frac{\sqrt2}2$, donne le minimum $2-\sqrt2$.)}
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[width=7cm,height=7cm,axis lines=middle,xmin=-0.2,xmax=3.6,ymin=-0.2,ymax=3.6,xlabel=$x$,ylabel=$y$,
-  tick label style={font=\scriptsize},axis equal image]
-\addplot[domain=0:360,samples=120,thick,encre] ({1+cos(x)},{1+sin(x)});
-\addplot[domain=-0.2:3.6,dashed,black!50] {3.4142-x};
-\addplot[domain=-0.2:3.6,dashed,black!30] {2-x};
-\addplot[only marks,mark=*,crit] coordinates {(1.7071,1.7071)};
-\node[font=\scriptsize,text=crit,anchor=south west] at (axis cs:1.75,1.75) {$(1{,}71;1{,}71)$};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-{\small Interprétation graphique (figure tracée avec pgfplots) : les droites $x+y=k$ glissent vers le haut ; la dernière qui touche le cercle lui est tangente en $(1{,}71;1{,}71)$, où le gradient de l'objectif $(1;1)$ est colinéaire au rayon du cercle.}
+\ggbfig[0.55]{MAXXY}{$\max\ x+y$ : la droite $x+y=2+\sqrt2$ est tangente au cercle en $(1{,}71;1{,}71)$}
+{\small Interprétation graphique : les droites $x+y=k$ glissent vers le haut ; la dernière qui touche le cercle lui est tangente en $(1{,}71;1{,}71)$, où le gradient de l'objectif $(1;1)$ est colinéaire au rayon du cercle.}
 
 \end{document}

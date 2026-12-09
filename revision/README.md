@@ -6,7 +6,9 @@ Trois documents LaTeX (XeLaTeX, MiKTeX), avec leur PDF :
 |---|---|
 | `1_enonces` | Énoncés de tous les exercices du cours, dans l'ordre : PERT (exemple du cours, exercices 1 à 4, prépa, tâches fictives), PERT-COST (exemples, exercices 1 à 3, prépa 2022, annexe 1), PERT écrit en PL, PL1 à PL11, PNL PL12 à PL19, feuilles de prépa 2022 et 2024. |
 | `2_corriges` | Corrigés rédigés comme le prof les attend : les 4 étapes du PERT (matrice, AON, AOA avec jalons X/Y, Gantt), le CPM boucle par boucle avec bilan à chaque étape et courbe coût-durée (format du corrigé COST90), les modèles IOCB, les résolutions à la main (sommets, simplexe, dual, Lagrange) et les conclusions chiffrées. |
-| `3_methodes` | Une méthode générale par type de problème, un exemple résolu à chaque fois, des exercices d'entraînement avec leurs solutions, la check-list de copie et le plan de révision. |
+| `3_methodes` | Chaque sujet expliqué pas à pas pour un débutant (chapitres dans `methodes/`) : PERT, PERT-COST, PERT en PL, PL graphique, simplexe, dualité, transport, nombres entiers, Lagrange, inégalités. Pour chacun : l'idée, la méthode étape par étape avec tous les calculs, un exemple suivi du début à la fin, les erreurs classiques. Puis 10 exercices d'entraînement avec solutions, la check-list de copie et le plan de révision. |
+
+Les graphes à deux variables sont des captures du moteur GeoGebra (`figures/`), produites par `../geogebra/generer.js` à partir de `../geogebra/figures_revision.js`. Les fichiers `.ggb` sont dans `../geogebra/revision/`. Pour les refaire soi-même : commandes dans `../geogebra/saisie_revision.md` (ou `.csv`), valeurs pour le modèle `Programmation_lineaire.ggb` dans `../geogebra/modele_tableur_revision.csv`.
 
 ## Compilation
 

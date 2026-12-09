@@ -1,0 +1,66 @@
+\chapter{Programmation linéaire : méthode graphique, pas à pas}
+
+\section{Étape 1 : modéliser (IOCB)}
+C'est l'étape qui rapporte le plus de points. On traduit chaque phrase de l'énoncé :
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l@{}}\toprule
+Phrase de l'énoncé & Traduction\\ \midrule
+« combien produire de tuyaux et de contrepoids ? » & inconnues $T$, $C$ (en tonnes)\\
+« la marge est de 1\,000 par tonne de tuyaux et 1\,200 par tonne de contrepoids » & $\max\ z=1000T+1200C$\\
+« 8 h de polissage par tonne de tuyaux, 4 h par tonne de contrepoids, 160 h disponibles » & $8T+4C\le160$\\
+« au moins 25 \% renouvelable » & $\dots\ge0{,}25\times\text{total}$\\
+« au plus 480 produits » & $x\le480$\\
+« on ne peut pas produire une quantité négative » & $T,C\ge0$\\ \bottomrule
+\end{tabularx}
+\end{center}
+\begin{prof}
+Toujours écrire : les inconnues avec leur unité, « max » ou « min », chaque contrainte avec un mot qui dit ce qu'elle représente, les bornes.
+\end{prof}
+
+\begin{enonce}[Exemple]
+$\max\ z=5x+4y$ \quad SCQ \quad $6x+4y\le24$,\quad $x+2y\le6$,\quad $-x+y\le1$,\quad $y\le2$,\quad $x,y\ge0$.
+\end{enonce}
+
+\section{Étape 2 : tracer chaque contrainte}
+\begin{enumerate}
+\item Remplacer « $\le$ » par « $=$ » : c'est une droite.
+\item Deux points suffisent, les plus simples sont les intersections avec les axes. Pour $6x+4y=24$ : si $x=0$ alors $y=6$ ; si $y=0$ alors $x=4$. On relie $(0;6)$ et $(4;0)$.
+\item Choisir le bon côté : on teste l'origine. $6\cdot0+4\cdot0=0\le24$ est vrai, donc on garde le côté de l'origine. (Si la droite passe par l'origine, on teste un autre point, par exemple $(1;0)$.)
+\item Droites particulières : $y\le2$ est horizontale, $x\le3{,}5$ verticale.
+\end{enumerate}
+
+\section{Étape 3 : le domaine admissible et ses sommets}
+Le domaine (polygone des contraintes) est la zone qui respecte \emph{toutes} les contraintes. Ses \textbf{sommets} sont les points où deux droites se croisent sur le bord du domaine.
+\paragraph{Calculer un sommet} On résout le système des deux droites. Pour $6x+4y=24$ et $x+2y=6$ : on multiplie la 2\textsuperscript{e} par 2, $2x+4y=12$, et on soustrait : $4x=12$, donc $x=3$, puis $y=(6-3)/2=1{,}5$.
+\ggbfig[0.62]{M_PL}{Domaine admissible (bleu), contraintes, droite d'iso-objectif $z=21$ et optimum $S(3;1{,}5)$}
+
+\section{Étape 4 : trouver l'optimum}
+\paragraph{Méthode 1 : tableau des sommets} L'optimum est toujours en un sommet. On calcule $z$ en chacun :
+\begin{center}\small
+\begin{tabular}{lcccccc}\toprule
+Sommet & $(0;0)$ & $(4;0)$ & $(3;1{,}5)$ & $(2;2)$ & $(1;2)$ & $(0;1)$\\
+$z=5x+4y$ & 0 & 20 & \textbf{21} & 18 & 13 & 4\\ \bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Méthode 2 : droite d'iso-objectif} On trace $5x+4y=k$ pour une valeur de $k$ (droite de pente $-5/4$), puis on la déplace parallèlement dans le sens où $z$ augmente. Le dernier point du domaine touché est l'optimum. Pour un min, on la déplace dans l'autre sens.
+
+\section{Étape 5 : conclure}
+\res{$x=3$, $y=1{,}5$, $z=21$. Contraintes \textbf{saturées} (égalité à l'optimum) : $6x+4y=24$ et $x+2y=6$, ressources entièrement utilisées. Contraintes non saturées : $-x+y=-1{,}5<1$ et $y=1{,}5<2$.}
+On termine toujours par une phrase avec les unités : « il faut produire 3 tonnes de $x$ et 1,5 tonne de $y$, pour une marge de 21 k€ ».
+
+\section{Cas particuliers}
+\begin{itemize}
+\item \textbf{Domaine vide} : contraintes incompatibles, pas de solution.
+\item \textbf{Domaine non borné} : un max peut être infini ; un min peut quand même exister (cas du dual, chapitre suivant).
+\item \textbf{Infinité de solutions} : la droite d'iso-objectif est parallèle à un côté optimal ; tous les points de ce côté sont optimaux.
+\item \textbf{Plus de 2 variables mais une égalité} : on élimine une variable (exercice Green : $x_1=18-x_2-x_3$) et on se ramène à 2 variables.
+\end{itemize}
+
+\section{Dans GeoGebra}
+Dans la barre de saisie, une seule commande colore le domaine, puis on ajoute chaque droite, la droite d'iso-objectif et le point optimal :
+\begin{lstlisting}[language={}]
+R: 6x+4y<=24 && x+2y<=6 && -x+y<=1 && y<=2 && x>=0 && y>=0
+a: 6x+4y=24
+iso: 5x+4y=21
+S=(3,1.5)
+\end{lstlisting} Toutes les commandes sont dans \texttt{geogebra/saisie\_revision.md} ; les valeurs pour ton modèle \texttt{Programmation\_lineaire.ggb} sont dans \texttt{geogebra/modele\_tableur\_revision.csv}.

@@ -1,0 +1,168 @@
+% Chapitres « simplexe » et « dualité » du document 3, écrits pour un débutant (inclus par 3_methodes.tex)
+\chapter{Le simplexe, pas à pas}
+
+\section{L'idée en une phrase}
+La méthode graphique nous a appris que l'optimum d'une PL est \textbf{toujours en un sommet} du domaine. Le simplexe part du sommet $(0;0)$ et passe d'un sommet à un \textbf{sommet voisin} qui augmente $z$, jusqu'à ce qu'aucun voisin ne soit meilleur. Chaque tableau correspond à un sommet. L'avantage : il marche avec 3, 4 ou 100 variables, sans dessin.
+
+\ggbfig[0.62]{M_SIMPLEXE}{Chemin suivi par le simplexe sur l'exemple : $(0;0)\to(0;6)\to(2;6)$}
+
+\begin{enonce}[Exemple utilisé dans tout le chapitre]
+Une usine fabrique deux produits en quantités $x$ et $y$. Marge : 3 par unité de $x$, 5 par unité de $y$.\\
+Atelier 1 : $x$ y passe 1 h, 4 h disponibles. Atelier 2 : $y$ y passe 2 h, 12 h disponibles. Atelier 3 : 3 h pour $x$, 2 h pour $y$, 18 h disponibles.
+\[\max\ z=3x+5y\quad\SCQ x\le4,\qquad 2y\le12,\qquad 3x+2y\le18,\qquad x,y\ge0.\]
+\end{enonce}
+
+\section{Étape 0 : la forme standard (variables d'écart)}
+On transforme chaque inégalité en égalité en ajoutant une \textbf{variable d'écart} $s_i\ge0$, qui représente \emph{ce qui reste} de la ressource :
+\[x+s_1=4,\qquad 2y+s_2=12,\qquad 3x+2y+s_3=18,\qquad z-3x-5y=0.\]
+Par exemple, $s_1=4-x$ est le nombre d'heures de l'atelier 1 qui ne sont pas utilisées.
+\begin{piege}
+Ce simplexe « simple » demande un problème de \textbf{maximisation} avec des contraintes \textbf{$\le$} et des seconds membres $b_i\ge0$. Sinon (contraintes $\ge$, minimisation), à l'examen : méthode graphique s'il y a 2 variables, ou passage au dual (chapitre suivant).
+\end{piege}
+
+\section{Étape 1 : le tableau initial}
+Une ligne par contrainte, une colonne par variable (y compris les écarts), une colonne $b$. La dernière ligne est celle de $z$ : on y met les coefficients de l'objectif \textbf{avec un signe moins} (car $z-3x-5y=0$).
+\begin{center}\small
+\begin{tabular}{c|ccccc|c}\toprule
+Base & $x$ & $y$ & $s_1$ & $s_2$ & $s_3$ & $b$\\ \midrule
+$s_1$ & 1 & 0 & 1 & 0 & 0 & 4\\
+$s_2$ & 0 & 2 & 0 & 1 & 0 & 12\\
+$s_3$ & 3 & 2 & 0 & 0 & 1 & 18\\ \midrule
+$z$ & $-3$ & $-5$ & 0 & 0 & 0 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Lire un tableau} Les \textbf{variables de base} sont celles dont la colonne contient un seul 1 et des 0 (ici $s_1$, $s_2$, $s_3$). Leur valeur se lit dans la colonne $b$. Toutes les autres variables valent 0. Ici : $x=y=0$, $s_1=4$, $s_2=12$, $s_3=18$, $z=0$. C'est le sommet $(0;0)$ : on ne produit rien et toutes les heures restent libres.
+
+\section{Étape 2 : quelle variable entre ? (colonne pivot)}
+Dans la ligne $z$, on cherche le coefficient \textbf{le plus négatif} : $-5$, sous $y$. Chaque unité de $y$ rapporte 5, contre 3 pour $x$ : on fait entrer $y$.
+S'il n'y a plus aucun coefficient négatif dans la ligne $z$, on ne peut plus améliorer : \textbf{c'est l'optimum}.
+
+\section{Étape 3 : quelle variable sort ? (test du rapport)}
+On augmente $y$ (avec $x=0$) le plus possible sans qu'une ressource devienne négative. Chaque ligne donne une limite :
+\begin{itemize}
+\item ligne $s_1$ : $x+s_1=4$ ne contient pas $y$ $\Rightarrow$ pas de limite ;
+\item ligne $s_2$ : $s_2=12-2y\ge0$ $\Rightarrow$ $y\le12/2=\mathbf{6}$ ;
+\item ligne $s_3$ : $s_3=18-2y\ge0$ $\Rightarrow$ $y\le18/2=9$.
+\end{itemize}
+La plus petite limite est 6, sur la ligne de $s_2$ : c'est l'atelier 2 qui est épuisé le premier, donc \textbf{$s_2$ sort}. Le \textbf{pivot} est le 2 à l'intersection de la colonne $y$ et de la ligne $s_2$.
+\begin{methode}[-- règle du rapport]
+Pour chaque ligne où le coefficient de la colonne entrante est \textbf{strictement positif}, calculer $b_i/a_i$. La ligne du plus petit rapport sort. (Avec $y=9$, l'atelier 2 serait à $-6$ heures : impossible.)
+\end{methode}
+
+\section{Étape 4 : le pivotage, ligne par ligne}
+But : que la colonne de $y$ devienne $(0;1;0\,|\,0)$, comme une colonne de base.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Opération & Résultat ($x$, $y$, $s_1$, $s_2$, $s_3$ | $b$)\\ \midrule
+$L_2\leftarrow L_2/2$ & $(0;\ 1;\ 0;\ 0{,}5;\ 0\ |\ 6)$\\
+$L_1$ inchangée (déjà 0 sous $y$) & $(1;\ 0;\ 1;\ 0;\ 0\ |\ 4)$\\
+$L_3\leftarrow L_3-2\,L_2$ & $(3;\ 0;\ 0;\ -1;\ 1\ |\ 18-12=6)$\\
+$L_z\leftarrow L_z+5\,L_2$ & $(-3;\ 0;\ 0;\ 2{,}5;\ 0\ |\ 0+30=30)$\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{c|ccccc|c}
+\multicolumn{7}{l}{\textit{Tableau 1}}\\ \toprule
+Base & $x$ & $y$ & $s_1$ & $s_2$ & $s_3$ & $b$\\ \midrule
+$s_1$ & 1 & 0 & 1 & 0 & 0 & 4\\
+$y$ & 0 & 1 & 0 & 0,5 & 0 & 6\\
+$s_3$ & 3 & 0 & 0 & $-1$ & 1 & 6\\ \midrule
+$z$ & $-3$ & 0 & 0 & 2,5 & 0 & 30\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Lecture :} base $s_1=4$, $y=6$, $s_3=6$ ; hors base $x=s_2=0$. Sommet $(0;6)$ et $z=30$ (contrôle : $3\cdot0+5\cdot6=30$).
+
+\section{Itération 2}
+\begin{itemize}
+\item Entrée : le seul coefficient négatif de la ligne $z$ est $-3$, sous $x$.
+\item Rapports : ligne $s_1$ : $4/1=4$ ; ligne $y$ : coefficient 0, on l'ignore ; ligne $s_3$ : $6/3=\mathbf2$. Donc $s_3$ sort, pivot 3.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Opération & Résultat ($x$, $y$, $s_1$, $s_2$, $s_3$ | $b$)\\ \midrule
+$L_3\leftarrow L_3/3$ & $(1;\ 0;\ 0;\ -\tfrac13;\ \tfrac13\ |\ 2)$\\
+$L_1\leftarrow L_1-L_3$ & $(0;\ 0;\ 1;\ \tfrac13;\ -\tfrac13\ |\ 2)$\\
+$L_2$ inchangée & $(0;\ 1;\ 0;\ 0{,}5;\ 0\ |\ 6)$\\
+$L_z\leftarrow L_z+3\,L_3$ & $(0;\ 0;\ 0;\ 1{,}5;\ 1\ |\ 36)$\\ \bottomrule
+\end{tabular}
+\end{center}
+La ligne $z$ n'a plus de coefficient négatif : \textbf{STOP, c'est l'optimum}.
+
+\section{Étape 5 : lire et interpréter le résultat}
+\res{$x=2$, $y=6$, $z=36$. $s_1=2$ : il reste 2 h à l'atelier 1. $s_2=s_3=0$ : les ateliers 2 et 3 sont saturés.}
+\paragraph{Bonus : les prix duaux} Les nombres de la ligne $z$ sous $s_1$, $s_2$, $s_3$ sont les \textbf{prix duaux} : $y_1=0$, $y_2=1{,}5$, $y_3=1$. Une heure de plus à l'atelier 2 rapporterait 1,5 ; une heure de plus à l'atelier 1 ne rapporte rien, car il en reste déjà. Contrôle : $4\cdot0+12\cdot1{,}5+18\cdot1=36=z$.
+
+\section{Les erreurs classiques}
+\begin{itemize}
+\item Oublier le signe moins dans la ligne $z$ du tableau initial.
+\item Calculer un rapport avec un coefficient nul ou négatif (on l'ignore).
+\item Diviser la ligne pivot sans diviser aussi sa case $b$.
+\item Oublier de mettre à jour la ligne $z$ : c'est elle qui donne $z$ et le critère d'arrêt.
+\item Si la colonne entrante n'a aucun coefficient positif, $z$ peut augmenter sans limite : problème non borné.
+\item Deux rapports égaux : on peut prendre l'un ou l'autre.
+\end{itemize}
+
+% =====================================================================
+\chapter{La dualité, pas à pas}
+
+\section{L'idée : le point de vue de l'acheteur}
+Reprenons le fabricant de voitures (PL11). Il \emph{maximise} son chiffre d'affaires avec ses stocks de caoutchouc et d'acier : c'est le \textbf{primal}. Un concurrent veut lui racheter tous ses stocks. Il propose un prix $u$ par unité de caoutchouc et $v$ par unité d'acier, et veut payer le \emph{moins} possible ; mais pour que le fabricant accepte, les ressources d'une voiture doivent être payées au moins autant que ce que la voiture rapporte. C'est le \textbf{dual}. À l'optimum, les deux arrivent au \textbf{même montant} (5,2 M€ dans PL11) : c'est la dualité forte.
+
+\section{Écrire le dual : la recette}
+\begin{methode}[-- du primal (max, $\le$) au dual (min, $\ge$)]
+\begin{enumerate}
+\item Écrire le primal en $\max$ avec des contraintes $\le$ (multiplier une contrainte $\ge$ par $-1$).
+\item Donner un nom $y_i\ge0$ à chaque contrainte primale (une variable duale par contrainte).
+\item Objectif dual : $\min$ des \emph{seconds membres} multipliés par les $y_i$.
+\item Une contrainte duale par \emph{variable primale} : on lit la \emph{colonne} de cette variable dans les contraintes, et on écrit « $\ge$ son coefficient dans l'objectif ».
+\end{enumerate}
+\end{methode}
+\paragraph{Exemple} Primal : $\max\ 3x+2y$ SCQ $x+y\le4\ (y_1)$, $x+3y\le6\ (y_2)$, $x\le3{,}5\ (y_3)$.
+\begin{itemize}
+\item Objectif dual : $\min\ 4y_1+6y_2+3{,}5y_3$ (seconds membres 4, 6, 3,5).
+\item Colonne de $x$ : coefficients 1, 1, 1 et objectif 3 $\Rightarrow$ $y_1+y_2+y_3\ge3$.
+\item Colonne de $y$ : coefficients 1, 3, 0 et objectif 2 $\Rightarrow$ $y_1+3y_2\ge2$.
+\end{itemize}
+\paragraph{Cas symétrique} Un primal $\min$ avec des contraintes $\ge$ donne directement un dual $\max$ avec des contraintes $\le$ (même recette, rôles inversés). Exemple : $\min\ 2x+3y$ SCQ $x+y\ge4$, $x+3y\ge6$ a pour dual $\max\ 4u+6v$ SCQ $u+v\le2$, $u+3v\le3$.
+
+\section{Relier les deux solutions : les écarts complémentaires}
+Deux règles, à appliquer comme une check-list :
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule
+Si dans le primal\dots & alors dans le dual\dots\\ \midrule
+une contrainte n'est \textbf{pas saturée} (il reste de la ressource) & sa variable duale vaut \textbf{0} (la ressource ne vaut rien)\\
+une variable est \textbf{strictement positive} & sa contrainte duale est une \textbf{égalité}\\ \bottomrule
+\end{tabularx}
+\end{center}
+\ggbfig[0.55]{M_DUAL_P}{Primal de l'exemple : optimum $(3{,}5;0{,}5)$, $z=11{,}5$}
+\paragraph{Application} Optimum primal (graphique) : $(3{,}5;0{,}5)$, $z=11{,}5$.
+\begin{itemize}
+\item $x+3y=3{,}5+1{,}5=5<6$ : contrainte 2 non saturée $\Rightarrow$ $y_2=0$.
+\item $x>0$ $\Rightarrow$ $y_1+y_2+y_3=3$ ; $y>0$ $\Rightarrow$ $y_1+3y_2=2$. Avec $y_2=0$ : $y_1=2$ et $y_3=1$.
+\item Contrôle : $w=4\cdot2+6\cdot0+3{,}5\cdot1=11{,}5=z$. \checkmark
+\end{itemize}
+\textbf{Interprétation :} une unité de plus de la ressource 1 rapporterait 2 ; relever la limite $x\le3{,}5$ d'une unité rapporterait 1 ; la ressource 2 est en surplus et ne vaut rien.
+
+\section{Passer au dual quand le primal a 3 variables}
+C'est l'exercice type de la prépa 2024 : 3 variables, donc pas de graphique… mais seulement 2 contraintes, donc un dual à 2 variables, qu'on sait dessiner.
+\begin{methode}[-- en 6 étapes]
+\begin{enumerate}
+\item Écrire le dual (recette ci-dessus).
+\item Le dessiner : chaque contrainte « $\ge$ » garde le côté \emph{opposé} à l'origine ; le domaine n'est pas borné vers le haut, mais le minimum existe car les coefficients de l'objectif sont positifs.
+\item Calculer les sommets et $w$ en chaque sommet : le plus petit est l'optimum.
+\item Repérer les contraintes duales \emph{non saturées} à l'optimum : les variables primales correspondantes valent 0.
+\item Les $y_i>0$ indiquent les contraintes primales saturées : on écrit ces égalités et on résout le petit système.
+\item Vérifier $z=w$.
+\end{enumerate}
+\end{methode}
+\ggbfig[0.62]{DUAL3D}{Dual de la PL à 3 variables : optimum $(2;0{,}5)$, $w=8{,}5$}
+\paragraph{Application} Primal $\max\ 3x_1+5x_2+4x_3$ SCQ $2x_1+2x_2+x_3\le3\ (y_1)$, $x_1+2x_2+4x_3\le5\ (y_2)$.
+\begin{enumerate}
+\item Dual : $\min\ 3y_1+5y_2$ SCQ $2y_1+y_2\ge3\ (x_1)$, $2y_1+2y_2\ge5\ (x_2)$, $y_1+4y_2\ge4\ (x_3)$.
+\item Domaine : au-dessus des trois droites (figure).
+\item Sommets : $(0;3)\to15$ ; $(0{,}5;2)\to11{,}5$ ; $(2;0{,}5)\to\mathbf{8{,}5}$ ; $(4;0)\to12$.
+\item En $(2;0{,}5)$ : $2\cdot2+0{,}5=4{,}5>3$, la contrainte $(x_1)$ n'est pas saturée $\Rightarrow$ $x_1=0$.
+\item $y_1>0$ et $y_2>0$ : les deux contraintes primales sont saturées : $2x_2+x_3=3$ et $2x_2+4x_3=5$. En soustrayant : $3x_3=2$, $x_3=\frac23$, puis $x_2=\frac76$.
+\item $z=5\cdot\frac76+4\cdot\frac23=\frac{35+16}6=8{,}5=w$. \checkmark
+\end{enumerate}
+\res{$x_1=0$, $x_2=7/6$, $x_3=2/3$, $z^*=8{,}5$. Le même résultat s'obtient avec le simplexe en 2 itérations (document 2, avec les tableaux).}

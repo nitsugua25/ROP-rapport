@@ -1,16 +1,19 @@
 // Genere avec le moteur GeoGebra (applet officiel, deployggb.js) :
 //  - figures/geogebra/<nom>.png : capture du graphique
 //  - geogebra/<nom>.ggb          : fichier ouvrable dans GeoGebra Classique
-// Usage : node generer.js <dossier node_modules contenant puppeteer-core>
+// Usage : node generer.js <dossier node_modules contenant puppeteer-core> [figures.js] [dossier PNG] [sous-dossier .ggb]
+//   rapport  : node generer.js <nm>                       (figures_ggb.js -> ../figures/geogebra, .ggb ici)
+//   revision : node generer.js <nm> figures_revision.js ../revision/figures revision
 const path = require('path');
 const fs = require('fs');
 const modules = process.argv[2] || 'node_modules';
 const puppeteer = require(path.join(path.resolve(modules), 'puppeteer-core'));
-const FIGS = require('./figures_ggb.js');
-
 const ICI = __dirname;
-const DOSSIER_PNG = path.join(ICI, '..', 'figures', 'geogebra');
+const FIGS = require(path.join(ICI, process.argv[3] || 'figures_ggb.js'));
+const DOSSIER_PNG = process.argv[4] ? path.resolve(ICI, process.argv[4]) : path.join(ICI, '..', 'figures', 'geogebra');
+const DOSSIER_GGB = path.join(ICI, process.argv[5] || '.');
 fs.mkdirSync(DOSSIER_PNG, { recursive: true });
+fs.mkdirSync(DOSSIER_GGB, { recursive: true });
 
 const HTML = `<!doctype html><html><head><meta charset="utf-8">
 <script src="https://www.geogebra.org/apps/deployggb.js"></script></head>
@@ -76,7 +79,7 @@ async function main() {
       ggb = await page.evaluate(() => new Promise((r) => window.ggbApplet.getBase64(r)));
     }
     fs.writeFileSync(path.join(DOSSIER_PNG, `${fig.name}.png`), Buffer.from(res.png, 'base64'));
-    fs.writeFileSync(path.join(ICI, `${fig.name}.ggb`), Buffer.from(ggb, 'base64'));
+    fs.writeFileSync(path.join(DOSSIER_GGB, `${fig.name}.ggb`), Buffer.from(ggb, 'base64'));
     console.log(fig.name, res.erreurs.length ? 'ERREURS: ' + res.erreurs.join(' | ') : 'ok');
   }
   await browser.close();

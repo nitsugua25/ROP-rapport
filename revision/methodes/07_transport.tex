@@ -1,0 +1,36 @@
+\chapter{Problème de transport, pas à pas}
+
+\section{Reconnaître et modéliser}
+Des \textbf{dépôts} (offres $s_i$) livrent des \textbf{clients} (demandes $d_j$) ; chaque trajet a un coût unitaire $c_{ij}$. On cherche le plan de livraison le moins cher.
+\begin{enumerate}
+\item \textbf{Inconnues} : $x_{ij}\ge0$ = quantité envoyée du dépôt $i$ au client $j$. Avec 2 dépôts et 3 clients : 6 inconnues.
+\item \textbf{Objectif} : $\min\sum_{i,j}c_{ij}x_{ij}$.
+\item \textbf{Contraintes d'offre} : un dépôt n'envoie pas plus que son stock, $\sum_j x_{ij}\le s_i$.
+\item \textbf{Contraintes de demande} : chaque client reçoit exactement sa commande, $\sum_i x_{ij}=d_j$.
+\item \textbf{Équilibre} : comparer $\sum s_i$ et $\sum d_j$. S'ils sont égaux, les offres deviennent des égalités. Si l'offre est inférieure à la demande, le problème est impossible.
+\end{enumerate}
+
+\begin{enonce}[Exemple]
+Dépôts S1 (30) et S2 (20) ; clients D1 (25) et D2 (25). Coûts : S1 $\to$ D1 : 4 ; S1 $\to$ D2 : 6 ; S2 $\to$ D1 : 5 ; S2 $\to$ D2 : 3.
+\end{enonce}
+
+\section{Réduire le nombre d'inconnues}
+Quand le problème est équilibré, les égalités permettent d'exprimer toutes les inconnues en fonction de quelques-unes. Ici ($30+20=25+25$), on garde $a=x_{11}$ :
+\[x_{12}=30-a,\qquad x_{21}=25-a,\qquad x_{22}=25-x_{12}=a-5.\]
+Toutes doivent être positives : $a\ge0$, $a\le30$, $a\le25$, $a\ge5$, donc $5\le a\le25$.
+\[\text{coût}=4a+6(30-a)+5(25-a)+3(a-5)=290-4a.\]
+Le coût baisse quand $a$ augmente : on prend $a=25$.
+\res{$x_{11}=25$, $x_{12}=5$, $x_{21}=0$, $x_{22}=20$ ; coût minimal $290-100=190$.}
+Avec 2 dépôts et 3 clients, il reste \textbf{2 inconnues} : on utilise la méthode graphique (exemple Fuel ci-dessous).
+
+\section{Vérifier avec les écarts de coût}
+Pour chaque client, on calcule l'économie qu'apporte un dépôt par rapport à l'autre. Le dépôt dont le stock est limité sert en priorité les clients où il fait gagner le plus. Ici, S2 est moins cher pour D2 (3 au lieu de 6, économie 3) mais plus cher pour D1 : S2 envoie tout son stock (20) à D2, et S1 complète.
+
+\section{Exemple de la prépa 2024 (Fuel)}
+X (7\,000 L) et Y (4\,000 L) livrent A (4\,500 L), B (3\,000 L) et C (3\,500 L). Le problème est équilibré. Avec $a=x_{XA}$ et $b=x_{XB}$, le coût vaut $\frac1{10}(3a+b+39\,500)$, et le domaine est $0\le a\le4\,500$, $0\le b\le3\,000$, $3\,500\le a+b\le7\,000$.
+\ggbfig[0.6]{FUEL}{Fuel : domaine en $(a;b)$ et droite d'iso-coût passant par l'optimum $(500;3\,000)$}
+\res{X $\to$ A : 500 L, X $\to$ B : 3\,000 L, X $\to$ C : 3\,500 L, Y $\to$ A : 4\,000 L ; coût 4\,400 unités. Y, plus proche de tout, sert A, où il fait gagner le plus ($7-3=4$ par 10 L).}
+
+\begin{piege}
+Ne pas oublier les contraintes cachées « chaque $x_{ij}\ge0$ » après la réduction : ce sont elles qui donnent les bords du domaine ($a+b\ge3\,500$ vient de $x_{YC}\ge0$).
+\end{piege}

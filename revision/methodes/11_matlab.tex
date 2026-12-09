@@ -1,0 +1,20 @@
+\chapter{MATLAB : les modèles du cours}
+\begin{lstlisting}
+% PL (annexe 4) : linprog minimise.  max c'x  ->  f = -c, puis z = -fval
+[x, fval] = linprog(f, A, b, Aeq, beq, lb, ub);      % A*x <= b ; une contrainte >= : ligne * (-1)
+% Dual (annexe 2)
+[y, w] = linprog(bP, -AP', -OP, [], [], zeros(m,1), []);
+% Nombres entiers (IP1 -> intlinprog)
+[x, fval] = intlinprog(f, intcon, A, b, Aeq, beq, lb, ub);
+% PERT au plus tot / au plus tard / PERT-COST (annexe 7)
+[X, fval] = linprog(ones(1,m), A, b, [], [], zeros(1,m), []);
+[Z, hval] = linprog(h, [A eye(n)], zeros(k,1), [], [], lbc, ubc);
+% Non lineaire (annexe 6)
+obj = @(x) -(4*x(1) + 6*x(2));                         % max -> min de -f
+[x, fval] = fmincon(obj, x0, [], [], [], [], lb, ub, @OPTcontNL);
+function [c, ceq] = OPTcontNL(x)
+ceq = x(1)^2 + x(2)^2 - 13;                            % egalites ceq(x) = 0
+c   = [];                                              % inegalites c(x) <= 0
+end
+\end{lstlisting}
+

@@ -1,0 +1,39 @@
+\chapter{Deux contraintes et inégalités, pas à pas}
+
+\section{Deux contraintes d'égalité}
+\begin{methode}[-- un multiplicateur par contrainte]
+$\mathcal L=f+\lambda\,g_1+\mu\,g_2$. On écrit une équation par inconnue, plus $g_1=0$ et $g_2=0$. On élimine $\lambda$ et $\mu$ comme avant.
+\end{methode}
+\paragraph{Le raccourci : substituer} Si une contrainte est simple (par exemple $x=2y$), on la remplace directement dans $f$ et dans l'autre contrainte. On retombe sur un problème à une seule contrainte.
+\paragraph{Exemple : PL18} Maximiser $V=xyz$ avec $2(xy+xz+yz)=2\,700$ et $x=2y$.
+\begin{enumerate}
+\item On remplace $x=2y$ : $V=2y^2z$ et $2(2y^2+2yz+yz)=2\,700$, soit $2y^2+3yz=1\,350$.
+\item $\mathcal L=2y^2z+\lambda(2y^2+3yz-1\,350)$ :
+\[\frac{\partial\mathcal L}{\partial y}=4yz+\lambda(4y+3z)=0,\qquad \frac{\partial\mathcal L}{\partial z}=2y^2+3\lambda y=0\Rightarrow\lambda=-\frac{2y}3.\]
+\item Dans la première : $4yz-\frac{2y}3(4y+3z)=0$. On divise par $y$ : $4z-\frac83y-2z=0$, donc $z=\frac43y$.
+\item Dans la contrainte : $2y^2+3y\cdot\frac43y=6y^2=1\,350$, donc $y=15$, $x=30$, $z=20$.
+\end{enumerate}
+\res{$x=30$ cm, $y=15$ cm, $z=20$ cm, volume maximal $9\,000$ cm³.}
+
+\section{Contraintes d'inégalité}
+Une contrainte « $\le$ » ou « $\ge$ » n'est pas forcément utilisée à l'optimum. On procède en deux temps.
+\begin{methode}[-- inégalités]
+\begin{enumerate}
+\item Chercher l'optimum \textbf{sans contrainte} : $\nabla f=0$.
+\item S'il respecte toutes les inégalités, c'est la solution : les contraintes sont \textbf{inactives} (multiplicateurs nuls). C'est le cas de PL19 (antenne) et du profit agricole.
+\item Sinon, l'optimum est sur le bord : la contrainte est \textbf{active}. On l'écrit comme une égalité et on applique Lagrange.
+\end{enumerate}
+\end{methode}
+
+\paragraph{Exemple} $\min\ f=(x-4)^2+(y-3)^2$ SCQ $x+y\le5$.
+\begin{enumerate}
+\item Sans contrainte, le minimum est en $(4;3)$ (là où $f=0$).
+\item Test : $4+3=7>5$, ce point est \textbf{interdit}. La contrainte est donc active : $x+y=5$.
+\item $\mathcal L=(x-4)^2+(y-3)^2+\lambda(x+y-5)$ : $2(x-4)+\lambda=0$ et $2(y-3)+\lambda=0$, donc $x-4=y-3$, soit $y=x-1$.
+\item Dans la contrainte : $x+x-1=5$, $x=3$, $y=2$, $\lambda=2$.
+\end{enumerate}
+\ggbfig[0.55]{M_INEG}{Le cercle de niveau $f=2$ touche la droite $x+y=5$ en $(3;2)$ ; le minimum libre $(4;3)$ est hors du domaine}
+\res{$(3;2)$, $f=2$ : c'est le point de la droite le plus proche de $(4;3)$.}
+
+\paragraph{Exemple de la prépa 2024 : profit agricole} Avec $x+y=500$ (égalité), Lagrange donne $(400;100)$ et $P=60\,000$ \$, mais $\lambda=400>0$ montre que la contrainte coûte. Sans contrainte : $(200;100)$, $P=100\,000$ \$, et $200+100\le500$. Si l'on peut laisser des terres en friche, c'est la vraie solution.
+\ggbfig[0.55]{AGRI}{Profit agricole : le maximum libre $(200;100)$ est dans le domaine $x+y\le500$}

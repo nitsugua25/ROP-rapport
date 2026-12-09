@@ -1,0 +1,60 @@
+\chapter{Multiplicateurs de Lagrange, pas à pas}
+
+\section{L'idée}
+On optimise une fonction $f$ (non linéaire) en restant sur une courbe de contrainte $g=0$. Au point optimal, la courbe de niveau de $f$ \textbf{touche} la contrainte sans la traverser : elles sont \textbf{tangentes}. Mathématiquement, leurs gradients sont parallèles, $\nabla f=-\lambda\nabla g$. Le multiplicateur $\lambda$ est le facteur qui les relie.
+\ggbfig[0.55]{M_LAGRANGE}{Boîte ouverte : la courbe de niveau $S=48$ est tangente à la contrainte $x^2h=32$ en $(4;2)$}
+
+\section{La méthode en 6 étapes}
+\begin{methode}[-- Lagrange avec une contrainte]
+\begin{enumerate}
+\item \textbf{Modéliser} : inconnues (avec unités), fonction $f$ à optimiser, contrainte écrite sous la forme $g=0$ (tout passer du même côté).
+\item \textbf{Lagrangien} : $\mathcal L=f+\lambda\,g$.
+\item \textbf{Dériver} : $\partial\mathcal L/\partial x=0$ pour chaque inconnue, et $\partial\mathcal L/\partial\lambda=g=0$.
+\item \textbf{Éliminer $\lambda$} : isoler $\lambda$ dans deux équations et les égaler. On obtient une relation simple entre les inconnues.
+\item \textbf{Remplacer} cette relation dans la contrainte : on trouve les inconnues, puis $\lambda$ et $f^*$.
+\item \textbf{Vérifier et interpréter} : est-ce un min ou un max ? Que vaut $\lambda$ ?
+\end{enumerate}
+\end{methode}
+
+\section{Exemple détaillé : boîte ouverte de volume 32}
+\begin{enonce}Une boîte sans couvercle a une base carrée de côté $x$ et une hauteur $h$. Son volume doit être 32. Quelles dimensions minimisent la surface de matériau ?\end{enonce}
+\paragraph{1. Modéliser} Surface : le fond $x^2$ plus 4 côtés de $x\times h$, donc $f=x^2+4xh$ (à minimiser). Contrainte : $x^2h=32$, soit $g=x^2h-32=0$.
+\paragraph{2. Lagrangien} $\mathcal L=x^2+4xh+\lambda(x^2h-32)$.
+\paragraph{3. Dériver}
+\[\frac{\partial\mathcal L}{\partial x}=2x+4h+2\lambda xh=0\quad(1)\qquad
+\frac{\partial\mathcal L}{\partial h}=4x+\lambda x^2=0\quad(2)\qquad
+x^2h-32=0\quad(3)\]
+\paragraph{4. Éliminer $\lambda$} (2) donne $\lambda=-\frac{4x}{x^2}=-\frac4x$. Dans (1) : $2x+4h+2\left(-\frac4x\right)xh=2x+4h-8h=0$, donc $2x=4h$, soit $\mathbf{x=2h}$.
+\paragraph{5. Remplacer} Dans (3) : $(2h)^2h=4h^3=32$, donc $h^3=8$, $h=2$, puis $x=4$ et $\lambda=-1$.
+\paragraph{6. Vérifier} Avec $h=32/x^2$, la surface vaut $S(x)=x^2+\frac{128}x$. $S'(x)=2x-\frac{128}{x^2}$ s'annule en $x=4$, et $S''(4)=2+\frac{256}{64}>0$ : c'est bien un minimum.
+\res{$x=4$, $h=2$, surface minimale $16+32=48$. La base est deux fois plus large que la hauteur.}
+
+\section{Astuces de calcul}
+\begin{itemize}
+\item \textbf{Le rapport de deux équations} élimine $\lambda$ d'un coup : si $a=-\lambda u$ et $b=-\lambda v$, alors $\frac ab=\frac uv$ (PL16 : $\frac{2}{1+x}=\frac{4}{1+y}$ donne $1+y=2(1+x)$).
+\item Simplifier par une inconnue non nulle ($x>0$, $y>0$) : c'est souvent ainsi qu'on trouve la relation.
+\item Les relations types à reconnaître : $H=2R$ (canette fermée), $H=R$ (cylindre ouvert, base + dôme), $y=0{,}8x$ (autoroute), $I_C=2I_H$ (réseau électrique).
+\end{itemize}
+
+\section{Interpréter $\lambda$}
+Si la contrainte est écrite $g=h(x)-b=0$, alors $\dfrac{df^*}{db}=-\lambda$ : $|\lambda|$ dit de combien l'optimum change quand la ressource $b$ augmente d'une unité. Exemple PL16 : $\lambda=-2/7$, donc une unité de gaz de plus donne environ $2/7\approx0{,}29$ d'énergie en plus.
+
+\section{Formulaire géométrique}
+\begin{center}\small
+\begin{tabular}{lll}\toprule Solide & Volume & Surface\\ \midrule
+Cylindre $(r,h)$ & $\pi r^2h$ & paroi $2\pi rh$, chaque fond $\pi r^2$\\
+Cône $(r,k)$ & $\frac13\pi r^2k$ & paroi $\pi r\sqrt{r^2+k^2}$\\
+Sphère $(R)$ & $\frac43\pi R^3$ & $4\pi R^2$\\
+Demi-sphère & $\frac23\pi R^3$ & $2\pi R^2$\\
+Boîte $(x,y,z)$ & $xyz$ & $2(xy+xz+yz)$ si fermée\\ \bottomrule
+\end{tabular}
+\end{center}
+Dérivées utiles : $(x^n)'=nx^{n-1}$ ; $(\ln(1+x))'=\frac1{1+x}$ ; $(\sqrt u)'=\frac{u'}{2\sqrt u}$.
+
+\section{Les erreurs classiques}
+\begin{itemize}
+\item Oublier de passer la contrainte sous la forme $g=0$ (« $=13$ » doit devenir « $-13$ » dans $\mathcal L$).
+\item Oublier l'équation de la contrainte dans le système : il y a toujours une équation de plus que d'inconnues $x$.
+\item Garder une solution négative alors que les inconnues sont des longueurs (PL12 : $\lambda=+1$ donne $(-2;-3)$, à rejeter).
+\item Ne pas vérifier la nature (min ou max).
+\end{itemize}

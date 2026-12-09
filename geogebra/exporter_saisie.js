@@ -2,10 +2,14 @@
 //  - saisie_geogebra.md  : commandes a copier dans la barre de saisie
 //  - saisie_geogebra.csv : memes commandes, format tableur (separateur ;)
 //  - modele_tableur_PL.csv : valeurs pour le modele Programmation_lineaire.ggb
-// Usage : node exporter_saisie.js
+// Usage : node exporter_saisie.js                                   (rapport : PL1-PL19)
+//         node exporter_saisie.js figures_revision.js saisie_revision (documents de revision)
 const fs = require('fs');
 const path = require('path');
-const FIGS = require('./figures_ggb.js');
+const FICHIER_FIGS = process.argv[2] || 'figures_ggb.js';
+const PREFIXE = process.argv[3] || 'saisie_geogebra';
+const REVISION = FICHIER_FIGS !== 'figures_ggb.js';
+const FIGS = require(path.join(__dirname, FICHIER_FIGS));
 
 const TITRES = {
   PL1: 'PL1 - Fonderie (T, C)', PL3: 'PL3 - min 3x1 + 4x2', PL5: 'PL5 - Circuits integres',
@@ -44,7 +48,7 @@ Ouvrir **GeoGebra Classique**, puis pour chaque exercice :
 4. la droite d'iso-objectif (\`iso\`) est a mettre en rouge, en pointilles ;
 5. faire la capture (*Fichier > Exporter > Graphique en PNG*).
 
-Les fichiers \`.ggb\` deja construits se trouvent aussi dans ce dossier (ouvrir
+Les fichiers \`.ggb\` deja construits se trouvent aussi dans ce dossier${REVISION ? " (sous-dossier `revision/`)" : ""} (ouvrir
 directement avec GeoGebra). Les axes : x = 1re variable, y = 2e variable.
 
 Remarque : dans GeoGebra, \`x\` et \`y\` sont toujours les variables des axes,
@@ -52,12 +56,12 @@ Remarque : dans GeoGebra, \`x\` et \`y\` sont toujours les variables des axes,
 \`x+y<=2 && x>=0 && y>=0\` colore directement le domaine admissible.
 `;
 for (const fig of FIGS) {
-  md += `\n## ${TITRES[fig.name] || fig.name}\n\nAxes : **${fig.axes[0]}** (horizontal), **${fig.axes[1]}** (vertical)\n\n\`\`\`\n`;
+  md += `\n## ${TITRES[fig.name] || fig.title || fig.name}\n\nAxes : **${fig.axes[0]}** (horizontal), **${fig.axes[1]}** (vertical)\n\n\`\`\`\n`;
   for (const c of commandes(fig)) md += c.cmd + '\n';
   md += '```\n\n| Objet | Legende |\n|---|---|\n';
   for (const c of commandes(fig)) if (c.cap) md += `| \`${c.cmd.split(/[:=(]/)[0].trim()}\` | ${c.cap} |\n`;
 }
-fs.writeFileSync(path.join(__dirname, 'saisie_geogebra.md'), md);
+fs.writeFileSync(path.join(__dirname, PREFIXE + '.md'), md);
 
 // ---- CSV des commandes --------------------------------------------------------
 const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
@@ -67,13 +71,13 @@ for (const fig of FIGS) {
     csv += [fig.name, k + 1, q(c.cmd), q(c.cap), q(fig.axes[0]), q(fig.axes[1])].join(';') + '\n';
   });
 }
-fs.writeFileSync(path.join(__dirname, 'saisie_geogebra.csv'), csv);
+fs.writeFileSync(path.join(__dirname, PREFIXE + '.csv'), csv);
 
 // ---- CSV pour le modele Programmation_lineaire.ggb ---------------------------
 // Lignes 2 a 4 du tableur : contraintes a.x1 + b.x2 (<= ou >=) c  (colonnes A, B, C)
 // Lignes 5 et 6 : droites verticales x1 = C/A ; lignes 7 et 8 : horizontales x2 = C/B
 // Ligne 12 : coefficients de l'objectif (A12 = coef x1, B12 = coef x2)
-const PL = [
+const PL = REVISION ? require('./pl_revision.js') : [
   { ex: 'PL1', sens: 'max', obj: [1000, 1200], c: [[8, 4, 160, '<='], [4, 6, 120, '<=']], v: [[34, '<=']], h: [[14, '<=']] },
   { ex: 'PL3', sens: 'min', obj: [3, 4], c: [[1, 1, 9, '>='], [1, -1, 9, '<='], [1, 3, 17, '>=']], v: [[3, '>=']], h: [[10, '<=']] },
   { ex: 'PL5', sens: 'max', obj: [100, 80], c: [[10, 5, 50, '<='], [5, 5, 35, '<='], [5, 15, 80, '<=']], v: [], h: [] },
@@ -97,5 +101,5 @@ for (const p of PL) {
   p.h.forEach((r, k) => { t += [p.ex, p.sens, String(7 + k), 'droite horizontale x2 = C/B', '', 1, num(r[0]), r[1], ''].join(';') + '\n'; });
   t += [p.ex, p.sens, '12', 'objectif', num(p.obj[0]), num(p.obj[1]), '', '', ''].join(';') + '\n';
 }
-fs.writeFileSync(path.join(__dirname, 'modele_tableur_PL.csv'), t);
+fs.writeFileSync(path.join(__dirname, REVISION ? 'modele_tableur_revision.csv' : 'modele_tableur_PL.csv'), t);
 console.log('ok');

@@ -87,6 +87,9 @@
   \node[font=\scriptsize\sffamily] at ($(#1.center)+(-0.24,-0.2)$) {#4};
   \node[font=\scriptsize\sffamily,text=crit] at ($(#1.center)+(0.24,-0.2)$) {#5};}
 \newcommand{\gen}[1]{\input{gen/#1}}
+% capture GeoGebra (dossier figures/, générée par geogebra/generer.js avec le moteur GeoGebra)
+\newcommand{\ggbfig}[3][0.6]{\begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{figures/#2.png}\caption{#3 (capture GeoGebra).}\end{figure}}
 \newcommand{\graphe}[2][1]{\begin{center}\adjustbox{max width=#1\linewidth}{\input{gen/#2}}\end{center}}
 \newcommand{\legendeaoa}{{\small Jalon : numéro en haut, date au plus tôt $X$ en bas à gauche, date au plus tard $Y$ en bas à droite (en rouge). Arcs en pointillés : tâches fictives (durée 0). Arcs rouges épais : chemin critique.}}
 

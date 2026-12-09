@@ -1,0 +1,53 @@
+\chapter{Le PERT en programmation linéaire, pas à pas}
+
+\section{Pourquoi ?}
+Pour un gros projet, on ne calcule plus les dates à la main : on écrit le PERT comme un programme linéaire et MATLAB (\texttt{linprog}) le résout. Le prof l'a fait au cours du 13/10 avec la grille IOCB. À l'examen, on peut demander d'écrire le modèle et la matrice $A$.
+
+\begin{enonce}[Exemple du cours]
+A (3 jours), B (7 jours, après A), C (4 jours, après A), D (5 jours, après C).
+Graphe : A : $1\to2$, B : $2\to4$, C : $2\to3$, D : $3\to4$. Donc $n=4$ tâches, $n_f=0$ fictive, $k=4$ arcs, $m=4$ étapes.
+\end{enonce}
+
+\section{PL1 : les dates au plus tôt}
+\paragraph{I -- Inconnues} une date par étape : $x_1,x_2,x_3,x_4$ ($m$ inconnues).
+\paragraph{O -- Objectif} on veut les dates les plus tôt possible : $\min\ x_1+x_2+x_3+x_4$.
+\paragraph{C -- Contraintes} une par flèche ($k$ contraintes). Une tâche $i\to j$ de durée $t$ impose que l'étape $j$ arrive au moins $t$ après l'étape $i$ :
+\[x_j-x_i\ge t\qquad\Longleftrightarrow\qquad x_i-x_j\le-t\quad\text{(forme « $\le$ » demandée par MATLAB)}.\]
+\paragraph{B -- Bornes} $x_i\ge0$.
+\paragraph{Construire la matrice $A$ ligne par ligne} Une ligne par tâche, une colonne par étape : $+1$ dans la colonne de l'étape de départ, $-1$ dans celle d'arrivée, et $-$(durée) dans $b$.
+\begin{center}\small
+\begin{tabular}{lcccc|c}\toprule
+Tâche (arc) & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $b$\\ \midrule
+A ($1\to2$, 3) & 1 & $-1$ & 0 & 0 & $-3$\\
+B ($2\to4$, 7) & 0 & 1 & 0 & $-1$ & $-7$\\
+C ($2\to3$, 4) & 0 & 1 & $-1$ & 0 & $-4$\\
+D ($3\to4$, 5) & 0 & 0 & 1 & $-1$ & $-5$\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{lstlisting}
+f  = ones(1,4);                                   % min x1+x2+x3+x4
+A  = [1 -1 0 0; 0 1 0 -1; 0 1 -1 0; 0 0 1 -1];  b = [-3 -7 -4 -5];
+lb = zeros(1,4);  ub = inf(1,4);
+[X, fval] = linprog(f, A, b, [], [], lb, ub)      % X = [0 3 7 12]
+\end{lstlisting}
+Résultat : $X=(0;3;7;12)$, le projet dure 12 jours (on retrouve le calcul à la main : max sur l'étape 4 de $3+7=10$ et $7+5=12$).
+
+\section{PL2 : les dates au plus tard}
+Même graphe, donc \textbf{mêmes $A$, $b$ et bornes}. Seul l'objectif change : on veut que chaque étape soit le plus près possible de la date de fin, $\min\sum_{i<m}(y_m-y_i)$. Avec $m=4$ : $3y_4-y_1-y_2-y_3$, soit \texttt{g = [-1 -1 -1 3]}.
+Résultat : $Y=(0;3;7;12)$. La tâche B ($2\to4$) a une marge $Y_4-X_2-7=2$.
+
+\section{PL3 : le PERT-COST}
+\paragraph{I} les dates $x_1..x_4$ \textbf{et} les durées $t_A..t_D$ (car on choisit maintenant les durées) : $m+n=8$ inconnues.
+\paragraph{O} coût total $=\sum(\text{coûts directs})+C\cdot x_4$. Un coût direct s'écrit $a_i-b_it_i$ (il baisse quand la durée augmente). Les $a_i$ sont des constantes qui ne changent pas l'optimum, d'où $\min\ C\,x_4-\sum b_it_i$.
+\paragraph{C} $x_j-x_i\ge t_i$, soit $x_i-x_j+t_i\le0$ : la matrice devient $[A\ |\ I]$, avec une colonne identité par durée, et $b=0$.
+\paragraph{B} $x\ge0$ et $t_A\le t_i\le t_N$.
+\begin{lstlisting}
+% donnees : tA = [1 3 2 2], tN = [3 7 4 5], b = [800 200 800 400], C = 900
+f   = [0 0 0 900  -800 -200 -800 -400];
+Ac  = [A eye(4)];   bc = zeros(4,1);
+lbc = [0 0 0 0  1 3 2 2];   ubc = [inf inf inf inf  3 7 4 5];
+[Z, hval] = linprog(f, Ac, bc, [], [], lbc, ubc)  % durees 1 6 4 2, projet en 7 jours
+\end{lstlisting}
+\begin{piege}
+Avec des tâches fictives, la matrice s'écrit $\begin{psmallmatrix}A_r & I\\ A_f & 0\end{psmallmatrix}$ : les lignes des fictives n'ont pas de colonne de durée (durée nulle).
+\end{piege}

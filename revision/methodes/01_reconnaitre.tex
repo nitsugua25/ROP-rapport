@@ -1,0 +1,22 @@
+\chapter{Reconnaître le problème}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Famille & On la reconnaît à\dots & Méthode à la main & Ce qu'on rend\\ \midrule
+PERT & tâches, durées, antériorités & matrice, niveaux, AON, AOA ($X|Y$), Gantt & durée minimale, slack, chemin critique\\
+PERT-COST & durées normales/accélérées, coûts, frais généraux $C$ & CPM : réduire la tâche critique la moins chère tant que $b<C$ & durée et coût optimaux, bilan, courbe\\
+PL à 2 variables & objectif et contraintes linéaires, 2 inconnues & polygone, sommets, droite d'iso-objectif & optimum, valeur, contraintes saturées\\
+PL à 3 variables, 2 contraintes & 3 inconnues & dual (2 variables) graphique, ou simplexe & $x^*$, $z^*=w^*$, prix duaux\\
+Transport & dépôts $\to$ clients, offres, demandes & variables $x_{ij}$ ; réduire à 2 variables si $2\times3$ & plan d'expédition, coût\\
+PL en nombres entiers & objets indivisibles & relaxation puis séparation et évaluation & optimum entier\\
+Lagrange & objectif non linéaire, contrainte(s) d'égalité & $\mathcal L=f+\lambda g$, dérivées nulles & optimum, $\lambda$, nature, interprétation\\
+Inégalités (PNL) & « au plus », « au moins », zones interdites & tester l'optimum libre, sinon contrainte active & optimum global\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{prof}
+Le prof modélise toujours avec la grille \textbf{IOCB} (cours du 13/10) : \textbf{I}nconnues (dimension du problème, avec unités), \textbf{O}bjectif (fonction à maximiser ou minimiser : linéaire $\Rightarrow$ PL, non linéaire $\Rightarrow$ PNL), \textbf{C}ontraintes (ensemble des solutions possibles), \textbf{B}ornes ($lb\le x\le ub$). Il écrit « SCQ » (sous contrainte que) devant les contraintes.
+\end{prof}
+

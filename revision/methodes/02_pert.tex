@@ -1,0 +1,88 @@
+\chapter{PERT, pas à pas}
+
+\section{De quoi parle-t-on ?}
+Un \textbf{projet} est découpé en \textbf{tâches}. Chaque tâche a une \textbf{durée} (\emph{operating time}) et des \textbf{antériorités} : les tâches qui doivent être finies avant qu'elle puisse commencer. Le PERT répond à trois questions :
+\begin{enumerate}
+\item Quelle est la \textbf{durée minimale} du projet ?
+\item Quelles tâches ne peuvent prendre \textbf{aucun retard} sans retarder tout le projet (le \textbf{chemin critique}) ?
+\item De combien de temps de \textbf{marge} (\emph{slack}) disposent les autres ?
+\end{enumerate}
+Le prof demande toujours les mêmes 4 étapes : (1) matrice des antériorités et niveaux, (2) réseau AON, (3) graphe AOA avec les dates, (4) chemin critique et Gantt.
+
+\begin{enonce}[Exemple utilisé dans tout le chapitre]
+\centering
+\begin{tabular}{lcccccc}\toprule
+Tâche & A & B & C & D & E & F\\ Durée & 3 & 2 & 4 & 2 & 3 & 1\\ Antériorités & -- & -- & A & A, B & C & C, D\\ \bottomrule
+\end{tabular}
+\end{enonce}
+
+\section{Étape 1 : matrice des antériorités et niveaux}
+\paragraph{Remplir la matrice} Une ligne par tâche, une colonne par tâche. Sur la ligne d'une tâche, on met une croix sous chaque tâche qui doit être \emph{terminée avant} elle. Ligne D : D attend A et B, donc une croix sous A et sous B.
+\paragraph{Calculer les niveaux}
+\begin{enumerate}
+\item \textbf{Niveau 0} : les tâches dont la ligne est vide (aucune antériorité) : A et B.
+\item On \textbf{raye} les colonnes A et B. Les lignes qui n'ont plus de croix forment le \textbf{niveau 1} : C (attendait A) et D (attendait A et B).
+\item On raye C et D. Il reste E (attendait C) et F (attendait C et D) : \textbf{niveau 2}.
+\item On s'arrête quand toutes les tâches ont un niveau.
+\end{enumerate}
+\begin{center}\gen{mpert_matrice}\end{center}
+Les niveaux donnent l'ordre dans lequel dessiner les graphes, de gauche à droite.
+
+\section{Étape 2 : le réseau des tâches (AON)}
+AON = \emph{Activity On Node} : chaque tâche est une \textbf{boîte}, et une flèche va de chaque tâche vers celles qui l'attendent.
+\begin{enumerate}
+\item Une boîte « Début » à gauche, une boîte « Fin » à droite.
+\item Les tâches de niveau 0 en première colonne, puis le niveau 1, etc.
+\item Une flèche de chaque antériorité vers sa tâche. On évite les flèches \emph{redondantes} : si B attend A et C, et que C attend déjà A, on ne dessine pas A $\to$ B.
+\item Les tâches qui n'ont pas de successeur vont vers « Fin ».
+\end{enumerate}
+\graphe[0.7]{mpert_aon}
+
+\section{Étape 3 : le graphe de PERT (AOA)}
+AOA = \emph{Activity On Arrow} : cette fois, les tâches sont les \textbf{flèches} et les \textbf{nœuds} sont des étapes (ou jalons) numérotées : « tout ce qui arrive ici est terminé ».
+\paragraph{Règles de construction}
+\begin{enumerate}
+\item Une seule étape de départ et une seule étape de fin.
+\item Une tâche part de l'étape qui représente « toutes ses antériorités sont finies ».
+\item Deux flèches ne relient jamais les deux mêmes étapes.
+\item Une \textbf{tâche fictive} (durée 0, en pointillés) sert à dire « cette étape attend aussi la fin de telle tâche ». On en a besoin quand deux tâches ont \emph{une partie seulement} de leurs antériorités en commun.
+\end{enumerate}
+\paragraph{Construction sur l'exemple}
+\begin{itemize}
+\item A et B partent de l'étape 1. A arrive en 2, B arrive en 3.
+\item C n'attend que A : C part de 2. D attend A \emph{et} B : D part de 3, et on ajoute une fictive $2\to3$ pour que l'étape 3 attende aussi A.
+\item E n'attend que C : E part de 4 (fin de C). F attend C \emph{et} D : F part de 5 (fin de D), avec une fictive $4\to5$ pour que l'étape 5 attende aussi C.
+\item E et F arrivent à l'étape finale 6.
+\end{itemize}
+\graphe[0.6]{mpert_aoa_vide}
+\gen{mpert_params}
+
+\paragraph{Notation du prof pour une étape} Le cercle est coupé en trois : le numéro $N$ en haut, la date au plus tôt $X$ en bas à gauche, la date au plus tard $Y$ en bas à droite.
+
+\section{Étape 3 (suite) : les dates}
+\paragraph{Au plus tôt, de gauche à droite} $X_1=0$. Pour une étape, on regarde \textbf{toutes les flèches qui arrivent} : chacune propose « date de départ + durée ». On garde le \textbf{maximum}, car il faut attendre la dernière tâche.
+\gen{mpert_calcx}
+Exemple de l'étape 3 : B propose $0+2=2$ et la fictive venant de 2 propose $3+0=3$, donc $X_3=3$.
+\paragraph{Au plus tard, de droite à gauche} On part de la fin : $Y_{\text{fin}}=X_{\text{fin}}$ (ici 10). Pour une étape, on regarde \textbf{toutes les flèches qui partent} : chacune impose « date au plus tard d'arrivée $-$ durée ». On garde le \textbf{minimum}, sinon une tâche suivante serait en retard.
+\gen{mpert_calcy}
+\graphe[0.6]{mpert_aoa}
+\legendeaoa
+
+\paragraph{Du graphe au tableau} Pour une tâche $i\to j$ de durée $t$ :
+\[ES=X_i,\qquad EF=ES+t,\qquad LF=Y_j,\qquad LS=LF-t,\qquad S=LS-ES=LF-EF.\]
+\begin{center}\gen{mpert_dates}\end{center}
+Lecture : B peut commencer jusqu'à 5 unités de temps en retard sans retarder le projet ; D a 4 de marge, F en a 2.
+
+\section{Étape 4 : chemin critique et Gantt}
+Le \textbf{chemin critique} est formé des tâches de marge nulle. Il va du début à la fin, et sa longueur est la durée du projet. \gen{mpert_crit}
+Le \textbf{Gantt} est un calendrier : une ligne par tâche, une barre de ES à EF (au plus tôt), et la marge en pointillés jusqu'à LF.
+\begin{center}\gen{mpert_gantt}\end{center}
+
+\section{Les erreurs classiques}
+\begin{itemize}
+\item Prendre le minimum au lieu du maximum pour $X$ (ou l'inverse pour $Y$).
+\item Oublier une tâche fictive : une tâche démarre alors trop tôt.
+\item Mettre des fictives inutiles : ce n'est pas faux, mais le prof le remarque.
+\item Calculer $Y$ en partant de 0 au lieu de la durée du projet.
+\item Vérification rapide : sur le chemin critique, $X=Y$ à chaque étape.
+\end{itemize}

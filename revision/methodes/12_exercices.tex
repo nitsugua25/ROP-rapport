@@ -1,0 +1,48 @@
+\chapter{Exercices d'entraînement}
+
+\begin{enonce}[E1 -- PERT]
+A (2, --), B (4, --), C (3, A), D (2, A et B), E (5, C), F (3, D), G (2, E et F). Graphe AOA, dates, chemin critique, marges.
+\end{enonce}
+\begin{enonce}[E2 -- PERT-COST]
+A (6 $\to$ 4, $b=40$), B (5 $\to$ 3, $b=30$), C (4 $\to$ 3, $b=70$, après A), D (3 $\to$ 2, $b=20$, après B). Frais généraux $C=50$ par jour. Appliquer le CPM, faire le bilan à chaque étape.
+\end{enonce}
+\begin{enonce}[E3 -- PL graphique]
+$\max\ 2x+3y$ SCQ $x+y\le6$, $x+3y\le12$, $2x+y\le10$, $x,y\ge0$.
+\end{enonce}
+\begin{enonce}[E4 -- PL à 3 variables par le dual]
+$\max\ 4x_1+6x_2+5x_3$ SCQ $x_1+2x_2+x_3\le8$, $2x_1+x_2+3x_3\le9$, $x\ge0$.
+\end{enonce}
+\begin{enonce}[E5 -- Transport]
+Dépôts S1 (40) et S2 (30) ; clients D1 (20), D2 (25), D3 (25). Coûts : S1 $\to$ (5 ; 3 ; 6), S2 $\to$ (4 ; 7 ; 2). Plan de coût minimal.
+\end{enonce}
+\begin{enonce}[E6 -- Lagrange]
+$\max\ xy$ SCQ $x+2y=20$.
+\end{enonce}
+\begin{enonce}[E7 -- Lagrange géométrique]
+Réservoir cylindrique sans couvercle de volume $V$ : quel rapport entre $h$ et $r$ minimise la surface ? Application : $V=1\,000$.
+\end{enonce}
+\begin{enonce}[E8 -- Inégalité]
+$\min\ (x-4)^2+(y-3)^2$ SCQ $x+y\le5$ (refaire sans regarder l'exemple).
+\end{enonce}
+
+\begin{enonce}[E9 -- Écrire un dual (cas min, $\ge$)]
+$\min\ 2x+3y$ SCQ $x+y\ge4$, $x+3y\ge6$, $x,y\ge0$. Écrire le dual, résoudre les deux graphiquement, vérifier $z^*=w^*$ et les écarts complémentaires.
+\end{enonce}
+\begin{enonce}[E10 -- Simplexe]
+Résoudre E3 par le simplexe et dessiner le chemin suivi sur le graphique.
+\end{enonce}
+
+\section*{Solutions}
+\begin{enumerate}[label=\textbf{E\arabic*}]
+\item $T=12$ ; chemin critique A--C--E--G ; marges B, D, F : 1. (Fictive : D attend A et B, C seulement A.)
+\item Chemins A--C (10) et B--D (8). A $-1$ (40) : 9 j ; A $-1$ (40) : 8 j, les deux chemins sont critiques ; ensuite C+B ou C+D coûtent au moins 90 $\ge50$ : stop. Optimum 8 j, Direct $+80$, Indirect $-100$, bilan $-20$.
+\item Sommets $(0;0)$, $(5;0)\to10$, $(4;2)\to14$, $\mathbf{(3;3)\to15}$, $(0;4)\to12$ : optimum $(3;3)$, $z=15$.
+\item Dual : $\min\ 8y_1+9y_2$ SCQ $y_1+2y_2\ge4$, $2y_1+y_2\ge6$, $y_1+3y_2\ge5$ ; optimum $(13/5;4/5)$, $w=28$. La 1\textsuperscript{re} contrainte duale n'est pas saturée ($4{,}2>4$) : $x_1=0$ ; $2x_2+x_3=8$ et $x_2+3x_3=9$ donnent $x_2=3$, $x_3=2$, $z=28$.
+\item S1 $\to$ D1 : 15, S1 $\to$ D2 : 25, S2 $\to$ D1 : 5, S2 $\to$ D3 : 25 ; coût 220.
+\item $\mathcal L=xy+\lambda(x+2y-20)$ : $y+\lambda=0$ et $x+2\lambda=0$, donc $x=2y$ ; $4y=20$ : $x=10$, $y=5$, $\max=50$ ($\lambda=-5$).
+\item $S=\pi r^2+2\pi rh$, $V=\pi r^2h$ : Lagrange donne $h=r$ ; pour $V=1\,000$, $r=h=(1\,000/\pi)^{1/3}\approx6{,}83$.
+\item $(3;2)$, $f=2$.
+\item Dual : $\max\ 4u+6v$ SCQ $u+v\le2$, $u+3v\le3$, $u,v\ge0$. Primal : sommets $(0;4)\to12$, $\mathbf{(3;1)\to9}$, $(6;0)\to12$. Dual : sommets $(0;0)\to0$, $(2;0)\to8$, $\mathbf{(1{,}5;0{,}5)\to9}$, $(0;1)\to6$. $z^*=w^*=9$ ; $x,y>0$ donc les deux contraintes duales sont saturées, et $u,v>0$ donc les deux contraintes primales aussi.
+\item Tableau 0 : entre $y$ ($-3$), rapports $6/1$, $12/3=\mathbf4$, $10/1$ : sort $s_2$, sommet $(0;4)$, $z=12$. Tableau 1 : entre $x$ (coefficient $-1$), rapports $2/\frac23=\mathbf3$, $4/\frac13=12$, $6/\frac53=3{,}6$ : sort $s_1$. Tableau 2 : $x=3$, $y=3$, $z=15$. Chemin : $(0;0)\to(0;4)\to(3;3)$.
+\end{enumerate}
+

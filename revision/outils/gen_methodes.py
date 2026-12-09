@@ -12,10 +12,22 @@ gen.pert_bundle('mpert', D, P,
     [(1,0,0),(2,1.3,0.9),(3,1.3,-0.9),(4,2.6,0.9),(5,3.4,-0.3),(6,4.6,0)],
     [('A',1,2),('B',1,3),('*1',2,3),('C',2,4),('*2',4,5),('D',3,5),('E',4,6),('F',5,6)])
 
+# graphe AOA « vide » (structure seule, avant le calcul des dates) pour l'étape de construction
+import re
+g, _, _ = gen.aoa_tikz([(1,0,0),(2,1.3,0.9),(3,1.3,-0.9),(4,2.6,0.9),(5,3.4,-0.3),(6,4.6,0)],
+    [('A',1,2),('B',1,3),('*1',2,3),('C',2,4),('*2',4,5),('D',3,5),('E',4,6),('F',5,6)], D)
+g = re.sub(r'(\\jalon\{n\d+\}\{[^}]*\}\{\d+\})\{\d+\}\{\d+\}', r'\1{}{}', g)
+g = g.replace(',crit]', ']')
+gen.write('mpert_aoa_vide.tex', g)
+
 # ---------------------------------------------------------------- exemple PERT-COST
+NC = [(1,0,0),(2,1.4,0.9),(3,1.4,-0.9),(4,2.8,0)]; AC = [('A',1,2),('C',2,4),('B',1,3),('D',3,4)]
 gen.cost_bundle('mcost', {'A':5,'B':4,'C':3,'D':3}, {'A':3,'B':2,'C':2,'D':1}, {'C':'A','D':'B'},
-    {'A':30,'B':25,'C':50,'D':20}, 60,
-    [(1,0,0),(2,1.4,0.9),(3,1.4,-0.9),(4,2.8,0)], [('A',1,2),('C',2,4),('B',1,3),('D',3,4)])
+    {'A':30,'B':25,'C':50,'D':20}, 60, NC, AC)
+_, logc = gen.cpm({'A':5,'B':4,'C':3,'D':3}, {'A':3,'B':2,'C':2,'D':1}, {'C':'A','D':'B'}, {'A':30,'B':25,'C':50,'D':20}, 60)
+for k, e in enumerate(logc):  # un graphe par boucle, comme dans le corrigé COST90
+    g, _, _ = gen.aoa_tikz(NC, AC, e['d'], 0.9); gen.write(f'mcost_etat{k}.tex', g)
+print('etats', [(e['T'], e['d']) for e in logc])
 
 # ---------------------------------------------------------------- exercices d'entraînement (solutions)
 def show(*a): print(*a)
