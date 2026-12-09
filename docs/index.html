@@ -61,6 +61,17 @@ section{border-top:1px solid var(--rule)}
 .small{font-size:14px;color:var(--mute)}
 .check{columns:2 300px;column-gap:40px;padding-left:1.2em}
 .check li{break-inside:avoid;margin:.3em 0}
+.gantt{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;align-items:center;font-size:14px;margin:.6em 0}
+.gantt .t{font-weight:600;white-space:nowrap}
+.trk{position:relative;height:20px;background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 12.5%)}
+.bar{position:absolute;top:3px;bottom:3px;background:var(--mute);border-radius:3px}
+.bar.c{background:var(--pink)}
+.mg{position:absolute;top:9px;border-top:2px dotted var(--mute)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.num td,.num th{white-space:nowrap;font-variant-numeric:tabular-nums}
+.num tr.opt td{color:var(--pink);font-weight:600}
+.num tr.no td{color:var(--mute)}
+.res{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,28px);font-weight:600;margin:.3em 0}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.map td:first-child{white-space:normal}}
 @media print{.band{padding:14px 0}nav{display:none}section{break-before:page}.ice{background:#fff}body{font-size:12pt}}
@@ -73,7 +84,7 @@ section{border-top:1px solid var(--rule)}
   <h1>Recherche opérationnelle<br>synthèse des méthodes</h1>
   <p class="lede">Ce qu'il faut savoir faire à la main pour l'examen papier : reconnaître le type de problème, poser le modèle, dérouler la méthode et conclure avec des unités. Les exemples chiffrés sont ceux des TD, déjà vérifiés sous MATLAB.</p>
   <nav>
-   <a href="#carte">Carte des méthodes</a><a href="#pert">PERT</a><a href="#cost">PERT-COST</a><a href="#pl">PL graphique</a><a href="#transport">Transport</a><a href="#dual">Dualité</a><a href="#plne">Nombres entiers</a><a href="#lagrange">Lagrange</a><a href="#formules">Formulaire</a><a href="#matlab">MATLAB</a><a href="#check">Check-list</a><a href="rapport.pdf">Rapport PL1-PL19 (PDF)</a>
+   <a href="#carte">Carte des méthodes</a><a href="#pert">PERT</a><a href="#cost">PERT-COST</a><a href="#pl">PL graphique</a><a href="#transport">Transport</a><a href="#dual">Dualité</a><a href="#plne">Nombres entiers</a><a href="#lagrange">Lagrange</a><a href="#formules">Formulaire</a><a href="#matlab">MATLAB</a><a href="#annexe1">Annexe 1 corrigée</a><a href="#check">Check-list</a><a href="rapport.pdf">Rapport PL1-PL19 (PDF)</a>
   </nav>
  </div>
 </header>
@@ -429,6 +440,129 @@ function [c, ceq] = OPTcontNL(x)
 ceq = x(1)^2 + x(2)^2 - 13;   % egalites   ceq(x) = 0
 c   = [];                     % inegalites c(x) <= 0
 end</pre>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="annexe1">
+ <div class="wrap">
+  <h2>Annexe 1 corrigée : les trois exercices de préparation</h2>
+  <p class="small">Corrigés rédigés comme sur la copie. Résultats vérifiés : MATLAB <code>linprog</code> pour la PL, recalcul des dates pour le PERT, énumération de toutes les combinaisons de durées pour le PERT-COST.</p>
+
+  <h3>1. PERT classique : 13 tâches</h3>
+  <div class="grid2">
+   <div>
+    <p><b>Niveaux.</b> 0 : B, E · 1 : A · 2 : J · 3 : D, G, H · 4 : I, L · 5 : M · 6 : K · 7 : F · 8 : C.</p>
+    <p><b>Tâches fictives (3).</b> B et E vont toutes deux de l'étape de départ au début de A ; G et H vont de la fin de J au début de M ; I et L vont de la fin de D au début de M. Pour chaque paire, il faut une fictive pour ne pas avoir deux arcs entre les deux mêmes étapes.</p>
+    <p class="res">Durée minimale : 32</p>
+    <p><b>Chemin critique</b> : B → A → J → D → I → M → K → F → C (6+2+5+8+4+2+1+2+2 = 32).</p>
+    <p><b>Marges totales</b> : E 3, H 2, L 2, G 7 ; toutes les autres sont nulles.</p>
+   </div>
+   <div>
+    <div class="gantt" role="img" aria-label="Gantt au plus tôt, chemin critique en rose, marges en pointillés">
+     <span class="t">B</span><div class="trk"><i class="bar c" style="left:0;width:18.75%"></i></div>
+     <span class="t">E</span><div class="trk"><i class="bar" style="left:0;width:9.375%"></i><i class="mg" style="left:9.375%;width:9.375%"></i></div>
+     <span class="t">A</span><div class="trk"><i class="bar c" style="left:18.75%;width:6.25%"></i></div>
+     <span class="t">J</span><div class="trk"><i class="bar c" style="left:25%;width:15.625%"></i></div>
+     <span class="t">D</span><div class="trk"><i class="bar c" style="left:40.625%;width:25%"></i></div>
+     <span class="t">G</span><div class="trk"><i class="bar" style="left:40.625%;width:15.625%"></i><i class="mg" style="left:56.25%;width:21.875%"></i></div>
+     <span class="t">H</span><div class="trk"><i class="bar" style="left:40.625%;width:31.25%"></i><i class="mg" style="left:71.875%;width:6.25%"></i></div>
+     <span class="t">I</span><div class="trk"><i class="bar c" style="left:65.625%;width:12.5%"></i></div>
+     <span class="t">L</span><div class="trk"><i class="bar" style="left:65.625%;width:6.25%"></i><i class="mg" style="left:71.875%;width:6.25%"></i></div>
+     <span class="t">M</span><div class="trk"><i class="bar c" style="left:78.125%;width:6.25%"></i></div>
+     <span class="t">K</span><div class="trk"><i class="bar c" style="left:84.375%;width:3.125%"></i></div>
+     <span class="t">F</span><div class="trk"><i class="bar c" style="left:87.5%;width:6.25%"></i></div>
+     <span class="t">C</span><div class="trk"><i class="bar c" style="left:93.75%;width:6.25%"></i></div>
+     <span></span><div class="ax"><span>0</span><span>8</span><span>16</span><span>24</span><span>32</span></div>
+    </div>
+    <p class="small">Gantt au plus tôt. En rose, le chemin critique ; en pointillés, la marge totale.</p>
+   </div>
+  </div>
+  <div class="scroll">
+   <table class="num">
+    <thead><tr><th>Tâche</th><th>B</th><th>E</th><th>A</th><th>J</th><th>D</th><th>G</th><th>H</th><th>I</th><th>L</th><th>M</th><th>K</th><th>F</th><th>C</th></tr></thead>
+    <tbody>
+     <tr><td>Début au plus tôt</td><td>0</td><td>0</td><td>6</td><td>8</td><td>13</td><td>13</td><td>13</td><td>21</td><td>21</td><td>25</td><td>27</td><td>28</td><td>30</td></tr>
+     <tr><td>Début au plus tard</td><td>0</td><td>3</td><td>6</td><td>8</td><td>13</td><td>20</td><td>15</td><td>21</td><td>23</td><td>25</td><td>27</td><td>28</td><td>30</td></tr>
+     <tr><td>Marge totale</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>7</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <h3>2. PERT-COST : frais généraux de 65 par unité de temps</h3>
+  <div class="grid2">
+   <div>
+    <div class="scroll">
+     <table class="num">
+      <thead><tr><th>Tâche</th><th>Après</th><th>D<sub>N</sub> → D<sub>A</sub></th><th>C<sub>N</sub> → C<sub>A</sub></th><th>b<sub>k</sub></th></tr></thead>
+      <tbody>
+       <tr><td>A</td><td>–</td><td>2 → 1</td><td>80 → 130</td><td>50</td></tr>
+       <tr><td>B</td><td>–</td><td>3 → 1</td><td>70 → 190</td><td>60</td></tr>
+       <tr><td>C</td><td>–</td><td>6 → 5</td><td>110 → 135</td><td>25</td></tr>
+       <tr><td>D</td><td>B</td><td>4 → 3</td><td>60 → 100</td><td>40</td></tr>
+       <tr><td>E</td><td>B</td><td>2 → 1</td><td>90 → 100</td><td>10</td></tr>
+       <tr><td>F</td><td>B</td><td>7 → 6</td><td>85 → 115</td><td>30</td></tr>
+       <tr><td>G</td><td>A, D</td><td>4 → 3</td><td>105 → 175</td><td>70</td></tr>
+       <tr><td>H</td><td>E, C</td><td>3 → 2</td><td>50 → 70</td><td>20</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p><b>Chemins</b> en durées normales : A-G 6 ; <span class="k">B-D-G 11</span> ; B-F 10 ; C-H 9 ; B-E-H 8. Coût normal : \(\sum C_N=650\), plus \(65\times11=715\) de frais généraux, soit <b>1 365</b>.</p>
+   </div>
+   <div>
+    <div class="scroll">
+     <table class="num">
+      <thead><tr><th>Durée</th><th>Réduction</th><th>Coût marg.</th><th>Direct</th><th>Fr. gén.</th><th>Total</th></tr></thead>
+      <tbody>
+       <tr><td>11</td><td>durées normales</td><td>–</td><td>650</td><td>715</td><td>1 365</td></tr>
+       <tr><td>10</td><td>D −1</td><td>40</td><td>690</td><td>650</td><td>1 340</td></tr>
+       <tr class="opt"><td>9</td><td>B −1</td><td>60</td><td>750</td><td>585</td><td>1 335</td></tr>
+       <tr class="no"><td>8</td><td>B −1 et H −1</td><td>80 &gt; 65</td><td>830</td><td>520</td><td>1 350</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <ol class="steps">
+     <li><b>11 → 10</b> : seul B-D-G est critique. La tâche la moins chère est D (40 &lt; 65) ; elle passe à sa durée accélérée. B-F devient critique.</li>
+     <li><b>10 → 9</b> : il faut raccourcir B-D-G et B-F en même temps. D est déjà au minimum : B seul coûte 60, G + F coûte 100. On réduit B (60 &lt; 65). C-H devient critique.</li>
+     <li><b>9 → 8</b> : trois chemins critiques. B + H = 80, B + C = 85, G + F + H = 120. Tout dépasse 65 : <b>on s'arrête</b>.</li>
+    </ol>
+    <p class="res">Optimum : durée 9, coût 1 335</p>
+    <p>Durées retenues : A 2, B 2, C 6, D 3, E 2, F 7, G 4, H 3. Bilan : surcoût direct \(40+60=100\), gain sur les frais généraux \(2\times65=130\), soit une économie de <b>30</b> (bilan −30 au sens de l'annexe 7).</p>
+   </div>
+  </div>
+
+  <h3>3. PL : électricité renouvelable</h3>
+  <div class="grid2">
+   <div>
+    <p><b>Variables</b> : \(x_1,x_2,x_3\) = TWh achetés aux producteurs 1, 2 et 3. Les marges sont en k€/TWh.</p>
+    <div class="f">
+     <p>\[\max\ z=900x_1+700x_2+500x_3\quad[\text{k€}]\]</p>
+     <p>\[\text{SCQ}\quad x_1+x_2+x_3=18\qquad\text{(marché)}\]</p>
+     <p>\[0{,}10x_1+0{,}46x_2+x_3\ge0{,}25\times18=4{,}5\qquad\text{(renouvelable)}\]</p>
+     <p>\[x_1\le25,\quad x_2\le6,\quad x_3\le4,\quad x\ge0\]</p>
+    </div>
+    <p><b>Ramener à deux variables.</b> Avec \(x_1=18-x_2-x_3\) :</p>
+    <p>\[z=16\,200-200x_2-400x_3\quad\text{SCQ}\quad 0{,}36x_2+0{,}9x_3\ge2{,}7\]</p>
+   </div>
+   <div>
+    <p><b>Raisonnement.</b> Remplacer du P1 par du renouvelable coûte, par TWh renouvelable gagné, \(200/0{,}36=556\) avec P2 et \(400/0{,}9=444\) avec P3. On prend donc P3 : \(0{,}9x_3=2{,}7\) donne \(x_3=3\le4\).</p>
+    <div class="scroll">
+     <table class="num">
+      <thead><tr><th>Sommet \((x_2;x_3)\)</th><th>\(x_1\)</th><th>\(z\) [k€]</th></tr></thead>
+      <tbody>
+       <tr class="opt"><td>(0 ; 3)</td><td>15</td><td>15 000</td></tr>
+       <tr><td>(6 ; 0,6)</td><td>11,4</td><td>14 760</td></tr>
+       <tr><td>(0 ; 4)</td><td>14</td><td>14 600</td></tr>
+       <tr><td>(6 ; 4)</td><td>8</td><td>13 400</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="res">15 TWh chez P1, 3 TWh chez P3 : 15 000 k€</p>
+    <p>Rien n'est acheté chez P2. Les contraintes de marché et de renouvelable sont saturées ; P1 (15/25) et P3 (3/4) ne le sont pas. Prix dual du renouvelable : <b>444 k€</b>. Chaque TWh renouvelable exigé en plus fait perdre 444 k€ de marge.</p>
+<pre>f = -[900 700 500];  A = [-0.10 -0.46 -1];  b = -4.5;
+[x, fval] = linprog(f, A, b, [1 1 1], 18, [0 0 0], [25 6 4]);
+% x = [15 0 3],  z = -fval = 15000</pre>
+   </div>
   </div>
  </div>
 </section>
